@@ -8,6 +8,7 @@ import { DashIcons } from "./ui";
 
 const NAV = [
   { href: "/login", label: "Overview", icon: "overview" },
+  { href: "/login/leads", label: "All Leads", icon: "leads" },
   { href: "/login/bookings", label: "Bookings", icon: "bookings", badge: "newBookings" },
   { href: "/login/messages", label: "Messages", icon: "messages", badge: "unread" },
   { href: "/login/emails", label: "Emails", icon: "emails" },

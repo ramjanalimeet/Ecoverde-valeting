@@ -63,22 +63,26 @@ export async function POST(req: Request) {
 
   const label = serviceLabel(fields.service, str("service_detail").slice(0, 80));
 
-  // 1) Save the request so it appears in the dashboard (even if email fails).
-  let bookingId: number | null = null;
+  // Only acknowledge a request after it has been saved to the dashboard.
   const db = await getDB();
-  if (db) {
-    try {
-      const res = await db
-        .prepare(
-          `INSERT INTO bookings (name, phone, address, email, car, pets, service, service_label, message, photos_count)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
-        )
-        .bind(fields.name, fields.phone, fields.address, fields.email || null, fields.car, fields.pets || null, fields.service, label, fields.message || null, photos.length)
-        .run();
-      bookingId = Number(res.meta.last_row_id) || null;
-    } catch (e) {
-      console.error("[quote] failed to save booking", e);
-    }
+  let bookingId: number;
+  try {
+    if (!db) throw new Error("D1 binding unavailable");
+    const result = await db
+      .prepare(
+        `INSERT INTO bookings (name, phone, address, email, car, pets, service, service_label, message, photos_count)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+      )
+      .bind(fields.name, fields.phone, fields.address, fields.email || null, fields.car, fields.pets || null, fields.service, label, fields.message || null, photos.length)
+      .run();
+    if (!result.success || !result.meta.last_row_id) throw new Error("D1 insert did not return a booking ID");
+    bookingId = result.meta.last_row_id;
+  } catch (error) {
+    console.error("[quote] failed to save booking", error);
+    return NextResponse.json(
+      { ok: false, message: "Sorry — we couldn't save your request just now. Please try again, call, or WhatsApp us." },
+      { status: 503 }
+    );
   }
 
   // 2) Email the business (with photos attached).
@@ -87,7 +91,6 @@ export async function POST(req: Request) {
   const from = (await getEnv("QUOTE_FROM_EMAIL")) || "Ecoverde Website <quotes@ecoverdevaleting.co.uk>";
   const subject = `New quote request — ${fields.name} (${fields.car}, ${label})`;
   const logEmail = async (status: string, error?: string) => {
-    if (!db) return;
     await db
       .prepare("INSERT INTO email_log (booking_id, to_addr, subject, status, error) VALUES (?, ?, ?, ?, ?)")
       .bind(bookingId, to, subject, status, error ?? null)
@@ -108,7 +111,6 @@ export async function POST(req: Request) {
     ["Photos", photos.length ? `${photos.length} attached` : "None"],
   ];
 
-  let emailed = false;
   if (!apiKey) {
     console.error("[quote] RESEND_API_KEY is not set — notification email skipped.");
     await logEmail("skipped", "RESEND_API_KEY is not set");
@@ -139,7 +141,6 @@ export async function POST(req: Request) {
         }),
       });
       if (!res.ok) throw new Error(`Resend ${res.status}: ${(await res.text()).slice(0, 300)}`);
-      emailed = true;
       await logEmail("sent");
     } catch (e) {
       console.error("[quote] email send failed", e);
@@ -147,14 +148,5 @@ export async function POST(req: Request) {
     }
   }
 
-  // Success if the request reached John by at least one route (dashboard or email).
-  if (bookingId || emailed) return NextResponse.json({ ok: true, id: bookingId });
-
-  return NextResponse.json(
-    {
-      ok: false,
-      message: "Sorry — we couldn't send your request just now. Please call or WhatsApp us and we'll quote you straight away.",
-    },
-    { status: 503 }
-  );
+  return NextResponse.json({ ok: true, id: bookingId });
 }
