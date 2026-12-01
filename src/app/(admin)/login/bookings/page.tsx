@@ -15,7 +15,7 @@ const TABS = [
   { value: "contacted", label: "Contacted" },
   { value: "booked", label: "Booked" },
   { value: "completed", label: "Completed" },
-  { value: "cancelled", label: "Cancelled" },
+  { value: "cancelled", label: "Spam" },
   { value: "", label: "All" },
 ] as const;
 
@@ -24,7 +24,7 @@ const EMPTY: Record<string, string> = {
   contacted: "No contacted leads yet.",
   booked: "Nothing booked in yet.",
   completed: "No completed jobs yet.",
-  cancelled: "No cancelled requests.",
+  cancelled: "No spam requests.",
   "": "No requests yet — they'll appear here as soon as someone uses the quote form.",
 };
 

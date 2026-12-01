@@ -110,6 +110,6 @@ export const STATUSES = [
   { value: "quoted", label: "Quoted" },
   { value: "booked", label: "Booked" },
   { value: "completed", label: "Completed" },
-  { value: "cancelled", label: "Cancelled" },
+  { value: "cancelled", label: "Spam" },
 ] as const;
 export const statusLabel = (s: string) => STATUSES.find((x) => x.value === s)?.label ?? s;
