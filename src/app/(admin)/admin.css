@@ -398,37 +398,6 @@
 .pill--published { background: #e1f3e8; color: #136a46; }
 
 /* Filters / toolbar ------------------------------------------------------ */
-.toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-.tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-}
-.tabs a {
-  padding: 5px 10px;
-  border-radius: 999px;
-  border: 1px solid var(--a-border);
-  background: #fff;
-  font-size: 0.68rem;
-  font-weight: 600;
-  color: var(--text);
-  text-decoration: none;
-}
-.tabs a[aria-current="true"] {
-  background: var(--deep);
-  border-color: var(--deep);
-  color: #fff;
-}
-.tabs a span {
-  margin-left: 4px;
-  opacity: 0.6;
-}
 .search {
   display: flex;
   gap: 6px;
@@ -875,26 +844,6 @@
 }
 .an-head h1 {
   margin-bottom: 2px;
-}
-.seg {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-}
-.seg a {
-  padding: 6px 11px;
-  border-radius: 8px;
-  border: 1px solid var(--a-border);
-  background: #fff;
-  font-size: 0.66rem;
-  font-weight: 600;
-  color: var(--text);
-  text-decoration: none;
-}
-.seg a[aria-current="true"] {
-  background: var(--deep);
-  border-color: var(--deep);
-  color: #fff;
 }
 .an-title {
   display: flex;
@@ -1490,6 +1439,14 @@
   /* Status filters: small round pills, scroll sideways if needed */
   .bookings-page .main__hello {
     display: none;
+  }
+  .main__head > .main__hello {
+    flex-basis: 100%;
+    margin: -10px 0 0;
+  }
+  .an-head .an-range {
+    flex: 0 0 calc(100% + 28px);
+    margin-bottom: 0;
   }
   .seg-tabs {
     display: flex;
