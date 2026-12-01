@@ -66,11 +66,8 @@ export function FooterPhones() {
           </span>
           <span>
             <span className="ft__area">
-              <Link href={p.page} className="ft__area-link">
-                {/* "Ladbroke Grove (W10)" → white name, green postcode — same as the Service Areas column */}
-                {p.area.replace(/\s*\(.*\)$/, "")}{" "}
-                <span className="ft__postcode">{p.area.match(/\(([^)]+)\)/)?.[1]}</span>
-                <ArrowRight width={12} height={12} />
+              <Link href={p.page} className="ft__more">
+                {p.area} <ArrowRight width={13} height={13} />
               </Link>
             </span>
             <a href={`tel:${p.tel}`}>{p.display}</a>
