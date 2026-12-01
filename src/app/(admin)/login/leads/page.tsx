@@ -2,6 +2,7 @@ import { requireAuth } from "@/lib/auth";
 import Link from "next/link";
 import { getDB, STATUSES, type Booking } from "@/lib/db";
 import { DbMissing } from "../ui";
+import { DownloadIcon, FilterIcon, SearchIcon } from "../LeadList";
 import { LeadList, Pager } from "../LeadList";
 import { CONTACTS, leadHref, leadSql, parseLeadQuery, PERIODS, SORTS } from "./query";
 
@@ -65,11 +66,12 @@ export default async function Leads({ searchParams }: { searchParams: Promise<Re
           <p className="main__hello">Every enquiry and lead you&apos;ve saved, in one place.</p>
         </div>
         <div className="leads-head__actions">
-          <a className="abtn abtn--ghost" href={leadHref(`${PATH}/export`, f)} download>
-            Export CSV
+          <a className="abtn abtn--ghost" href={leadHref(`${PATH}/export`, f)} download aria-label="Export CSV">
+            <DownloadIcon />
+            <span>Export CSV</span>
           </a>
           <Link className="abtn" href="/login/leads/new">
-            + Add lead
+            + <span>Add lead</span>
           </Link>
         </div>
       </div>
@@ -96,12 +98,14 @@ export default async function Leads({ searchParams }: { searchParams: Promise<Re
       <form className="lead-bar" action={PATH} role="search" key={leadHref(PATH, f)}>
         {f.status && <input type="hidden" name="status" value={f.status} />}
         <div className="lead-bar__search">
-          <input type="search" name="q" defaultValue={f.q} placeholder="Search name, phone, email, car, postcode…" aria-label="Search leads" />
+          <SearchIcon />
+          <input type="search" name="q" defaultValue={f.q} placeholder="Search leads…" aria-label="Search leads" />
           <button className="abtn" type="submit">Search</button>
         </div>
         <details className="lead-bar__more" open={extra > 0 || undefined}>
-          <summary className="abtn abtn--ghost">
-            Filters{extra > 0 && <span className="lead-bar__count">{extra}</span>}
+          <summary className="abtn abtn--ghost" aria-label="Filters">
+            <FilterIcon />
+            <span className="lead-bar__label">Filters</span>{extra > 0 && <span className="lead-bar__count">{extra}</span>}
           </summary>
           <div className="lead-bar__fields">
             <label>

@@ -19,6 +19,10 @@ const Pin = icon("M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 12
 const Car = icon("M5 16H3v-4l2-5h14l2 5v4h-2M5 16a2 2 0 1 0 4 0 2 2 0 1 0-4 0M15 16a2 2 0 1 0 4 0 2 2 0 1 0-4 0M9 16h6M4 12h16");
 const Chat = icon("M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z");
 
+export const SearchIcon = icon("M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4");
+export const FilterIcon = icon("M4 6h16M7 12h10M10 18h4");
+export const DownloadIcon = icon("M12 4v11M7 10l5 5 5-5M5 20h14");
+
 const tel = (phone: string) => phone.replace(/[^\d+]/g, "");
 
 /** Card-style list of leads/bookings: a table-like row on desktop, a stacked card on phones. */
@@ -48,7 +52,8 @@ export function LeadList({ items, empty }: { items: Booking[]; empty: React.Reac
               {b.email && (
                 <a href={`mailto:${b.email}`}>
                   <Mail />
-                  <span>{b.email}</span>
+                  <span className="lrow__full">{b.email}</span>
+                  <span className="lrow__short">Email</span>
                 </a>
               )}
             </div>

@@ -2,7 +2,7 @@ import { requireAuth } from "@/lib/auth";
 import Link from "next/link";
 import { getDB, type Booking } from "@/lib/db";
 import { DbMissing } from "../ui";
-import { LeadList, Pager } from "../LeadList";
+import { LeadList, Pager, SearchIcon } from "../LeadList";
 
 export const metadata = { title: "Bookings" };
 
@@ -103,7 +103,8 @@ export default async function Bookings({ searchParams }: { searchParams: Promise
 
       <form className="lead-bar__search bookings-search" action={PATH} role="search" key={href({})}>
         {status && <input type="hidden" name="status" value={status} />}
-        <input type="search" name="q" defaultValue={q} placeholder="Search name, phone, car, postcode…" aria-label="Search bookings" />
+        <SearchIcon />
+        <input type="search" name="q" defaultValue={q} placeholder="Search bookings…" aria-label="Search bookings" />
         <button className="abtn" type="submit">Search</button>
       </form>
 

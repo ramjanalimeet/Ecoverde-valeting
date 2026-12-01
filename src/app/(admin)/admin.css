@@ -1304,6 +1304,9 @@
 .lrow__state .pill {
   font-size: 0.62rem;
 }
+.lrow__short {
+  display: none;
+}
 .lrow__msg {
   display: inline-flex;
   align-items: center;
@@ -1388,110 +1391,295 @@
   }
 }
 
+/* Search field icon (all sizes) */
+.lead-bar__search {
+  position: relative;
+}
+.lead-bar__search > svg {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  width: 16px;
+  height: 16px;
+  transform: translateY(-50%);
+  color: var(--a-muted);
+  pointer-events: none;
+}
+:is(.lead-bar, .bookings-search) input[type="search"] {
+  padding-left: 36px;
+}
+.leads-head__actions .abtn svg,
+.lead-bar__more summary svg {
+  width: 15px;
+  height: 15px;
+}
+
 @media (max-width: 640px) {
+  .leads-page,
+  .bookings-page {
+    margin-top: -4px;
+  }
+  /* Header: title on the left, compact actions on the right */
   .leads-head {
-    flex-direction: column;
-    align-items: stretch;
-  }
-  .leads-head__actions {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-  .leads-head__actions .abtn {
-    min-height: 44px;
+    flex-wrap: nowrap;
+    align-items: center;
+    margin-bottom: 12px;
   }
   .leads-head .main__hello {
-    margin-left: 0;
+    display: none;
   }
+  .leads-head__actions {
+    flex: none;
+    gap: 6px;
+  }
+  .leads-head__actions .abtn {
+    min-height: 40px;
+    padding: 0 12px;
+    border-radius: 10px;
+  }
+  .leads-head__actions .abtn--ghost {
+    width: 40px;
+    padding: 0;
+  }
+  .leads-head__actions .abtn--ghost span {
+    display: none;
+  }
+  .bookings-page .main__hello {
+    margin: 2px 0 0;
+  }
+
+  /* Stats: one compact card, four columns */
   .lead-stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    margin-bottom: 12px;
+    border: 1px solid var(--a-border);
+    border-radius: 14px;
+    background: var(--a-card);
   }
   .lead-stats > div {
-    padding: 10px 12px;
+    padding: 10px 4px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    text-align: center;
+  }
+  .lead-stats > div + div {
+    border-left: 1px solid var(--a-border);
   }
   .lead-stats strong {
-    font-size: 1.3rem;
+    font-size: 1.2rem;
   }
+  .lead-stats span {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.6rem;
+    line-height: 1.25;
+  }
+
+  /* Status chips run edge to edge and scroll sideways */
   .chips {
-    margin-inline: -14px;
-    padding-inline: 14px;
+    margin: 0 -14px 10px;
+    padding: 0 14px;
+    scroll-padding-inline: 14px;
   }
-  /* Bookings tabs: all five fit on a phone, with the count under the label. */
+  .chips a {
+    min-height: 36px;
+  }
+
+  /* Bookings tabs: all five fit, count under the label */
   .seg-tabs {
     gap: 2px;
     padding: 3px;
+    border-radius: 14px;
   }
   .seg-tabs a {
     flex-direction: column;
     gap: 3px;
-    min-height: 54px;
+    min-height: 52px;
     padding: 6px 2px;
-    font-size: 0.68rem;
+    border-radius: 11px;
+    font-size: 0.66rem;
+  }
+
+  /* Search + filter in one row; icon-only buttons */
+  .lead-bar {
+    flex-wrap: wrap;
+    gap: 8px;
   }
   .lead-bar__search {
-    flex-basis: 100%;
+    flex: 1 1 0;
+  }
+  :is(.lead-bar, .bookings-search) .lead-bar__search,
+  .bookings-search {
+    gap: 0;
+  }
+  :is(.lead-bar__search, .bookings-search) .abtn {
+    display: none; /* the keyboard's Go/Search key submits */
   }
   .lead-bar__more summary {
-    flex: 1;
+    position: relative;
+    width: 44px;
     min-height: 44px;
+    padding: 0;
+    border-radius: 10px;
+  }
+  .lead-bar__more summary::after,
+  .lead-bar__label {
+    display: none;
+  }
+  .lead-bar__count {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    border: 2px solid var(--a-bg);
+    min-width: 20px;
+    height: 20px;
+  }
+  .lead-bar__more[open] summary {
+    background: var(--deep);
+    border-color: var(--deep);
+    color: #fff;
   }
   :is(.lead-bar, .bookings-search) :is(input, select) {
     min-height: 44px;
+    border-radius: 10px;
     font-size: 16px; /* stops iOS zooming into the field */
   }
-  :is(.lead-bar, .bookings-search) .abtn {
+  .lead-bar__fields {
+    gap: 10px;
+    padding: 12px;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px -18px rgba(13, 66, 48, 0.5);
+  }
+  .lead-bar__fields label {
+    font-size: 0.66rem;
+  }
+  .lead-bar__btns .abtn {
     min-height: 44px;
   }
-  .lead-bar__fields {
-    padding: 12px;
+
+  .request-results {
+    margin-bottom: 10px;
+    font-size: 0.72rem;
   }
-  /* Each lead becomes a stacked card. */
+
+  /* Leads become separate cards */
+  .leads-page .panel,
+  .bookings-page .panel {
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+  .leads {
+    display: grid;
+    gap: 10px;
+  }
   .lrow {
     grid-template-columns: minmax(0, 1fr) auto;
-    gap: 8px 12px;
+    gap: 10px 12px;
     padding: 14px;
+    border: 1px solid var(--a-border);
+    border-radius: 14px;
+    background: var(--a-card);
+    box-shadow: 0 1px 2px rgba(13, 66, 48, 0.04);
+  }
+  .lrow + .lrow {
+    border-top: 1px solid var(--a-border);
+  }
+  .lrow:hover {
+    background: var(--a-card);
+  }
+  .lrow:active {
+    background: #f8fbf9;
   }
   .lrow__who {
     grid-column: 1;
     grid-row: 1;
+    gap: 2px;
   }
   .lrow__state {
     grid-column: 2;
     grid-row: 1;
+    align-self: start;
   }
+  .lrow__name {
+    font-size: 0.98rem;
+    white-space: normal;
+  }
+  .lrow__date {
+    font-size: 0.68rem;
+  }
+  /* "Full Valet · BMW 3 Series" on one line, address below */
   .lrow__job {
     grid-column: 1 / -1;
     grid-row: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--a-border);
   }
+  .lrow__job > span {
+    font-size: 0.78rem;
+    white-space: normal;
+  }
+  .lrow__job > span:last-child:not(:nth-child(2)) {
+    flex-basis: 100%;
+  }
+  .lrow__job > span:nth-child(2)::before {
+    content: "·";
+    margin-right: 8px;
+    color: var(--a-muted);
+  }
+  .lrow__job > span:nth-child(2) svg {
+    display: none;
+  }
+  /* Call / email as equal-width buttons */
   .lrow__contact {
     grid-column: 1 / -1;
     grid-row: 3;
     display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .lrow__name {
-    font-size: 0.95rem;
-    white-space: normal;
-  }
-  .lrow__job > span {
-    font-size: 0.76rem;
-    white-space: normal;
+    gap: 8px;
   }
   .lrow__contact a {
-    min-height: 36px;
+    flex: 1 1 0;
+    justify-content: center;
+    width: auto;
+    min-width: 0;
+    min-height: 40px;
     padding: 0 12px;
     border: 1px solid var(--a-border);
-    border-radius: 999px;
+    border-radius: 10px;
     background: var(--a-bg);
     font-size: 0.76rem;
-    font-weight: 600;
+    font-weight: 650;
+  }
+  .lrow__contact a:has(.lrow__full) .lrow__full {
+    display: none;
+  }
+  .lrow__contact a:has(.lrow__full) .lrow__short {
+    display: inline;
+  }
+  .lrow__contact a:first-child {
+    background: #e9f5ee;
+    border-color: #cfe7d9;
+    color: #136a46;
   }
   .lrow__contact a:hover span {
     text-decoration: none;
   }
   .lrow__contact a svg {
     color: var(--a-green);
+  }
+  .lrow__state .pill {
+    padding: 3px 9px;
+    font-size: 0.64rem;
+  }
+
+  .pager {
+    margin-top: 14px;
   }
 }
