@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { AREA_BASES, REVIEWS, SITE, SOCIAL, areaHref, quoteHref, slugify } from "@/data/site";
-import { ArrowRight, ClockIcon, Logo, MailIcon, SocialIcon, StarIcon, WhatsAppIcon } from "./Icons";
-import { CallLink, FooterBusinessName, FooterPhones, WhatsAppLink } from "./LocalContact";
+import { ArrowRight, ClockIcon, Logo, MailIcon, PinIcon, SocialIcon, StarIcon, WhatsAppIcon } from "./Icons";
+import { FooterPhones, WhatsAppLink } from "./LocalContact";
 
 const SERVICES_LINKS = [
   { label: "Valeting Service", href: "/services/valeting-service" },
@@ -23,7 +23,45 @@ const COMPANY_LINKS = [
   { label: "Contact", href: "/contact" },
 ];
 
-const POPULAR_AREAS = ["Chiswick", "Notting Hill", "Kensington", "Ealing", "Richmond"];
+/** Footer "Service Areas": each base's location page, then three of the areas it covers. */
+const FEATURED_AREAS: Record<string, string[]> = {
+  "ladbroke-grove": ["Notting Hill", "Kensington", "Chelsea"],
+  brentford: ["Chiswick", "Ealing", "Richmond"],
+};
+
+function ServiceAreas() {
+  return (
+    <nav className="ft__col" aria-label="Service Areas">
+      <h2 className="ft__title">Service Areas</h2>
+      <ul className="ft__bases">
+        {AREA_BASES.map((b) => (
+          <li key={b.slug} className="ft__base">
+            <Link href={areaHref(b.slug)} className="ft__base-link">
+              <span className="ft__pin" aria-hidden="true">
+                <PinIcon width={14} height={14} />
+              </span>
+              <span className="ft__base-name">
+                {b.name} <span className="ft__postcode">{b.postcode}</span>
+              </span>
+            </Link>
+            <ul className="ft__subs">
+              {(FEATURED_AREAS[b.slug] ?? b.areas.slice(0, 3)).map((a) => (
+                <li key={a}>
+                  <Link href={areaHref(slugify(a))}>{a}</Link>
+                </li>
+              ))}
+              <li>
+                <Link href="/#areas" className="ft__more" aria-label={`View all areas covered from ${b.name}`}>
+                  View all <ArrowRight width={13} height={13} />
+                </Link>
+              </li>
+            </ul>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
 
 function Column({ title, links, more }: { title: string; links: { label: string; href: string }[]; more?: { label: string; href: string } }) {
   return (
@@ -48,11 +86,6 @@ function Column({ title, links, more }: { title: string; links: { label: string;
 }
 
 export default function Footer() {
-  const areaLinks = [
-    ...AREA_BASES.map((a) => ({ label: `${a.name} (${a.postcode})`, href: areaHref(a.slug) })),
-    ...POPULAR_AREAS.map((a) => ({ label: a, href: areaHref(slugify(a)) })),
-  ];
-
   return (
     <footer className="ft">
       <div className="ft__wrap">
@@ -108,7 +141,7 @@ export default function Footer() {
 
           <Column title="Services" links={SERVICES_LINKS} more={{ label: "All services", href: "/services" }} />
           <Column title="Company" links={COMPANY_LINKS} />
-          <Column title="Service Areas" links={areaLinks} more={{ label: "All areas", href: "/areas" }} />
+          <ServiceAreas />
 
           {/* Contact */}
           <div className="ft__col">
@@ -145,9 +178,6 @@ export default function Footer() {
         </div>
 
         <div className="ft__bottom">
-          <p>
-            © {new Date().getFullYear()} <FooterBusinessName />. All rights reserved.
-          </p>
           <ul className="ft__legal">
             <li>
               <Link href="/privacy-policy">Privacy Policy</Link>
@@ -158,10 +188,10 @@ export default function Footer() {
             <li>
               <Link href="/quality-checklist">Quality Checklist</Link>
             </li>
-            <li>
-              <CallLink />
-            </li>
           </ul>
+          <p className="ft__copy">
+            © {new Date().getFullYear()} {SITE.legalName}. All rights reserved.
+          </p>
         </div>
       </div>
     </footer>
