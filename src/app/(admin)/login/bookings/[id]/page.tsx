@@ -1,15 +1,17 @@
 import { requireAuth } from "@/lib/auth";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getDB, STATUSES, statusLabel, type Booking, type EmailLog } from "@/lib/db";
-import { completeAndRequestReview, deleteBooking, markMessageRead, updateBooking } from "../../actions";
+import { getDB, STATUSES, statusLabel, type Booking } from "@/lib/db";
+import { completeAndRequestReview, deleteBooking, setBookingStatus, updateBooking } from "../../actions";
 import { ConfirmSubmit, DbMissing, StatusPill, fmtDateTime } from "../../ui";
 
 export const metadata = { title: "Request" };
 
-const waNumber = (phone: string) => {
-  const d = phone.replace(/\D/g, "");
-  return d.startsWith("44") ? d : d.startsWith("0") ? `44${d.slice(1)}` : d;
+const REVIEW: Record<string, { ok: boolean; text: string }> = {
+  sent: { ok: true, text: "Marked as completed — review request emailed to the customer." },
+  noemail: { ok: false, text: "Marked as completed. There's no email on this request, so no review email was sent." },
+  skipped: { ok: false, text: "Marked as completed. Review email not sent — email sending isn't switched on yet (RESEND_API_KEY)." },
+  failed: { ok: false, text: "Marked as completed, but the review email failed to send — see Emails." },
 };
 
 export default async function BookingDetail({
@@ -26,113 +28,83 @@ export default async function BookingDetail({
   if (!db) return <DbMissing />;
   const b = await db.prepare("SELECT * FROM bookings WHERE id = ?").bind(Number(id)).first<Booking>();
   if (!b) notFound();
-  const emails = await db.prepare("SELECT * FROM email_log WHERE booking_id = ? ORDER BY created_at DESC").bind(b.id).all<EmailLog>();
 
   // Opening a request marks its message as read.
   if (b.message && !b.message_read) await db.prepare("UPDATE bookings SET message_read = 1 WHERE id = ?").bind(b.id).run();
 
-  const first = b.name.split(/\s+/)[0];
-  const wa = `https://wa.me/${waNumber(b.phone)}?text=${encodeURIComponent(
-    `Hi ${first}, it's John from Ecoverde Valeting about your ${b.service_label.toLowerCase()} request for your ${b.car}.`
-  )}`;
+  const review = sp.review ? REVIEW[sp.review] ?? REVIEW.failed : null;
+  const rows: [string, React.ReactNode][] = [
+    ["Phone", b.phone ? <a href={`tel:${b.phone.replace(/[^\d+]/g, "")}`}>{b.phone}</a> : "—"],
+    ["Email", b.email || "—"],
+    ["Address", b.address || "—"],
+    ["Car", b.car || "—"],
+    ["Pets", b.pets || "—"],
+    ["Service", b.service_label],
+    ...(b.photos_count ? [["Photos", `${b.photos_count} — attached to the notification email`] as [string, React.ReactNode]] : []),
+    ["Notes", b.message || "—"],
+  ];
 
   return (
     <>
       <Link href="/login/bookings" className="back">
-        ← All bookings
+        ← All requests
       </Link>
-      <div className="main__head">
+      <div className="req-head">
         <h1>{b.name}</h1>
         <StatusPill status={b.status} label={statusLabel(b.status)} />
+        <span className="main__hello">{fmtDateTime(b.created_at)}</span>
       </div>
       {sp.saved && <p className="flash">Saved.</p>}
-      {sp.review && (
-        <p className={`flash${sp.review === "sent" ? "" : " flash--err"}`}>
-          {sp.review === "sent"
-            ? "Marked as completed — review request emailed to the customer."
-            : sp.review === "noemail"
-              ? "Marked as completed. No email address on this request, so no review email was sent — try WhatsApp instead."
-              : sp.review === "skipped"
-                ? "Marked as completed. Review email not sent — email sending isn't switched on yet (RESEND_API_KEY)."
-                : "Marked as completed, but the review email failed to send — see Emails."}
-        </p>
-      )}
       {sp.error && <p className="flash flash--err">Couldn&apos;t save — please try again.</p>}
+      {review && <p className={`flash${review.ok ? "" : " flash--err"}`}>{review.text}</p>}
 
-      <div className="detail">
+      <div className="req-grid">
         <section className="panel">
           <div className="panel__head">
             <h2>Request details</h2>
-            <span className="main__hello">#{b.id} · {fmtDateTime(b.created_at)}</span>
           </div>
-          <div className="panel__body">
-            <dl className="kv">
-              <dt>Phone</dt>
-              <dd>
-                {b.phone ? <a href={`tel:${b.phone}`}>{b.phone}</a> : "—"}
-              </dd>
-              <dt>Email</dt>
-              <dd>{b.email ? <a href={`mailto:${b.email}`}>{b.email}</a> : "—"}</dd>
-              <dt>Address / postcode</dt>
-              <dd>
-                {b.address ? (
-                  <a href={`https://www.google.com/maps/search/${encodeURIComponent(b.address)}`} target="_blank" rel="noopener noreferrer">
-                    {b.address}
-                  </a>
-                ) : "—"}
-              </dd>
-              <dt>Car</dt>
-              <dd>{b.car || "—"}</dd>
-              <dt>Service</dt>
-              <dd>{b.service_label}</dd>
-              <dt>Pets</dt>
-              <dd>{b.pets || "—"}</dd>
-              <dt>Photos</dt>
-              <dd>{b.photos_count ? `${b.photos_count} — attached to the notification email` : "None"}</dd>
-            </dl>
-            {b.message && (
-              <>
-                <p className="main__hello" style={{ margin: "14px 0 6px" }}>
-                  Message
-                </p>
-                <p className="msg">{b.message}</p>
-              </>
-            )}
-            <form action={completeAndRequestReview} className="review-cta">
-              <input type="hidden" name="id" value={b.id} />
-              <button className="abtn abtn--lg" type="submit">
-                ★ Complete &amp; request review
-              </button>
-              <span className="main__hello">
-                {b.email ? `Marks the job completed and emails ${b.email} a Google review request.` : "Marks the job completed (no email on file for a review request)."}
-              </span>
-            </form>
-            <div className="quick">
-              {b.phone && (
-                <>
-                  <a className="abtn" href={`tel:${b.phone}`}>
-                    Call {first}
-                  </a>
-                  <a className="abtn abtn--wa" href={wa} target="_blank" rel="noopener noreferrer">
-                    WhatsApp
-                  </a>
-                </>
-              )}
-              {b.email && (
-                <a className="abtn abtn--ghost" href={`mailto:${b.email}?subject=${encodeURIComponent("Your Ecoverde Valeting quote")}`}>
-                  Email
-                </a>
-              )}
-            </div>
-          </div>
+          <dl className="req-table">
+            {rows.map(([k, v]) => (
+              <div key={k}>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))}
+          </dl>
         </section>
 
-        <div>
-          <section className="panel">
-            <div className="panel__head">
-              <h2>Status &amp; notes</h2>
-            </div>
-            <form action={updateBooking} className="panel__body form-a">
+        <div className="req-side">
+          <section className="panel req-review">
+            <h2>Complete &amp; request review</h2>
+            <p>Emails the customer a thank-you with a link to leave a Google review, and marks this request complete.</p>
+            <form action={completeAndRequestReview}>
+              <input type="hidden" name="id" value={b.id} />
+              <button className="abtn req-btn" type="submit" disabled={!b.email}>
+                ✓ Complete &amp; request review
+              </button>
+            </form>
+            <p>{b.email ? <>Will email <strong>{b.email}</strong>.</> : "No email on this request — use “Mark complete” below."}</p>
+          </section>
+
+          <form action={setBookingStatus}>
+            <input type="hidden" name="id" value={b.id} />
+            <input type="hidden" name="status" value="completed" />
+            <button className="abtn abtn--ghost req-btn" type="submit">
+              Mark complete (no email)
+            </button>
+          </form>
+          <form action={setBookingStatus}>
+            <input type="hidden" name="id" value={b.id} />
+            <input type="hidden" name="status" value="cancelled" />
+            <button className="abtn abtn--ghost req-btn req-btn--spam" type="submit">
+              Mark as spam
+            </button>
+          </form>
+          <p className="req-hint">Use this to remove test or junk submissions — it keeps your analytics accurate.</p>
+
+          <details className="req-more">
+            <summary>More options</summary>
+            <form action={updateBooking} className="form-a">
               <input type="hidden" name="id" value={b.id} />
               <label>
                 Status
@@ -145,53 +117,20 @@ export default async function BookingDetail({
                 </select>
               </label>
               <label>
-                Private notes <span className="hint">(quote given, booking date, anything to remember)</span>
-                <textarea name="notes" defaultValue={b.notes ?? ""} rows={5} />
+                Private notes
+                <textarea name="notes" defaultValue={b.notes ?? ""} rows={4} />
               </label>
-              <div className="form-a__row">
-                <button className="abtn" type="submit">
-                  Save
-                </button>
-                <span className="main__hello">Last updated {fmtDateTime(b.updated_at)}</span>
-              </div>
+              <button className="abtn" type="submit">
+                Save
+              </button>
             </form>
-          </section>
-
-          <section className="panel">
-            <div className="panel__head">
-              <h2>Notification email</h2>
-            </div>
-            <div className="panel__body">
-              {emails.results.length ? (
-                emails.results.map((e) => (
-                  <p key={e.id} className="main__hello">
-                    <StatusPill status={e.status} /> {fmtDateTime(e.created_at)} → {e.to_addr}
-                    {e.error ? ` — ${e.error}` : ""}
-                  </p>
-                ))
-              ) : (
-                <p className="main__hello">No email recorded.</p>
-              )}
-            </div>
-          </section>
-
-          <div className="form-a__row">
-            {b.message && (
-              <form action={markMessageRead}>
-                <input type="hidden" name="id" value={b.id} />
-                <input type="hidden" name="read" value="0" />
-                <button className="abtn abtn--ghost" type="submit">
-                  Mark message unread
-                </button>
-              </form>
-            )}
             <form action={deleteBooking}>
               <input type="hidden" name="id" value={b.id} />
               <ConfirmSubmit className="abtn abtn--danger" message={`Delete the request from ${b.name}? This can't be undone.`}>
                 Delete request
               </ConfirmSubmit>
             </form>
-          </div>
+          </details>
         </div>
       </div>
     </>
