@@ -44,16 +44,13 @@ export function LeadList({ items, empty }: { items: Booking[]; empty: React.Reac
             </div>
             <div className="lrow__contact">
               {b.phone && (
-                <a href={`tel:${tel(b.phone)}`} aria-label={`Call ${b.name}`} className="lrow__call">
+                <a href={`tel:${tel(b.phone)}`} className="lrow__call" aria-label={`Call ${b.name} on ${b.phone}`} title={b.phone}>
                   <Phone />
-                  <span>{b.phone}</span>
                 </a>
               )}
               {b.email && (
-                <a href={`mailto:${b.email}`} aria-label={`Email ${b.name}`} className="lrow__mail">
+                <a href={`mailto:${b.email}`} className="lrow__mail" aria-label={`Email ${b.name}`} title={b.email}>
                   <Mail />
-                  <span className="lrow__full">{b.email}</span>
-                  <span className="lrow__short">Email</span>
                 </a>
               )}
             </div>

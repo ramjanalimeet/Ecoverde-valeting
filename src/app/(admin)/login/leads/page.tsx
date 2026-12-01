@@ -84,6 +84,7 @@ export default async function Leads({ searchParams }: { searchParams: Promise<Re
         <div><strong>{conversion}%</strong><span>Booked or done</span></div>
       </div>
 
+      <div className="list-bar">
       <nav className="chips" aria-label="Filter by status">
         <Link href={leadHref(PATH, f, { status: "" })} aria-current={!f.status ? "true" : undefined}>
           All <span>{tabAll}</span>
@@ -142,6 +143,7 @@ export default async function Leads({ searchParams }: { searchParams: Promise<Re
           </div>
         </details>
       </form>
+      </div>
 
       <div className="request-results">
         <p>
