@@ -78,9 +78,3 @@ export function FooterPhones() {
     </>
   );
 }
-
-/** © line: on location pages, that base's exact Google Business Profile name. */
-export function FooterBusinessName() {
-  const local = useLocationPhone();
-  return <>{local?.googleName ?? SITE.name}</>;
-}

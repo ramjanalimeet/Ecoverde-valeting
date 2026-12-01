@@ -2462,17 +2462,79 @@ textarea:where(:not(.lv *)) {
   color: rgba(255, 255, 255, 0.6);
 }
 
-/* Bottom bar */
+/* Service Areas: the two bases, each with three of its areas */
+.ft__bases {
+  display: grid;
+  gap: 16px;
+}
+.ft__base-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: #fff !important;
+  line-height: 1.25;
+  transition: color 200ms var(--ease);
+}
+.ft__base-link:hover {
+  color: var(--green-light) !important;
+}
+.ft__pin {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--grad);
+  color: #fff;
+}
+.ft__pin svg:where(:not(.lv *)) {
+  width: 11px;
+  height: 11px;
+}
+.ft__base-name {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 5px;
+}
+.ft__postcode {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--green-light);
+}
+.ft__subs {
+  display: grid;
+  gap: 2px;
+  margin: 4px 0 0;
+  padding-left: 28px;
+}
+.ft__subs a:where(:not(.lv *)) {
+  display: inline-block;
+  padding: 2px 0;
+  color: rgba(255, 255, 255, 0.78);
+  transition: color 200ms var(--ease);
+}
+.ft__subs a:hover:where(:not(.lv *)) {
+  color: var(--green-light);
+}
+.ft__subs .ft__more {
+  font-size: 0.74rem;
+}
+
+/* Bottom bar: policy links, then the copyright line */
 .ft__bottom {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px 24px;
-  flex-wrap: wrap;
-  padding: 20px 0 26px;
+  gap: 12px;
+  padding: 22px 0 28px;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
   font-size: 0.72rem;
   color: rgba(255, 255, 255, 0.6);
+  text-align: center;
 }
 .ft__bottom p:where(:not(.lv *)) {
   margin: 0;
@@ -2480,11 +2542,21 @@ textarea:where(:not(.lv *)) {
 .ft__legal {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 22px;
+  justify-content: center;
+  gap: 4px 22px;
+}
+.ft__legal a:where(:not(.lv *)) {
+  display: inline-block;
+  padding: 3px 0;
+  color: rgba(255, 255, 255, 0.82);
+  font-weight: 600;
 }
 .ft__legal a:hover:where(:not(.lv *)) {
   color: #fff;
   text-decoration: underline;
+}
+.ft__copy {
+  color: rgba(255, 255, 255, 0.55);
 }
 .ft :focus-visible:where(:not(.lv *)) {
   outline-color: var(--green-light);
@@ -2569,9 +2641,13 @@ textarea:where(:not(.lv *)) {
     height: 40px;
   }
   .ft__bottom {
-    flex-direction: column;
-    align-items: flex-start;
-    padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  }
+  .ft__legal {
+    gap: 2px 16px;
+  }
+  .ft__legal a:where(:not(.lv *)) {
+    font-size: 0.7rem;
   }
 }
 
@@ -2653,9 +2729,6 @@ textarea:where(:not(.lv *)) {
   .wa-fab {
     display: none !important;
   }
-  .ft__bottom {
-    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important;
-  }
   html.modal-open .mbar {
     display: none;
   }
@@ -2671,7 +2744,7 @@ textarea:where(:not(.lv *)) {
 @media (max-width: 960px) {
   [data-ti-float] {
     z-index: 40 !important;
-    transition: bottom 400ms var(--ease) !important;
+    transition: bottom 400ms var(--ease), opacity 250ms var(--ease) !important;
   }
   html.mbar-on [data-ti-float] {
     bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important;
@@ -2679,6 +2752,14 @@ textarea:where(:not(.lv *)) {
   html.modal-open [data-ti-float] {
     display: none !important;
   }
+}
+/* …and on every screen size, the badge and the WhatsApp pill step aside once the footer is in view. */
+html.ft-on [data-ti-float],
+html.ft-on .wa-fab {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transition: opacity 250ms var(--ease), visibility 0s linear 250ms !important;
 }
 
 /* Floating WhatsApp */
@@ -2708,12 +2789,6 @@ textarea:where(:not(.lv *)) {
 }
 .wa-fab:hover {
   transform: translateY(-2px) scale(1.03);
-}
-/* Desktop: room under the footer's bottom row so the WhatsApp pill never covers its links */
-@media (min-width: 961px) {
-  .ft__bottom {
-    padding-bottom: 72px;
-  }
 }
 
 /* ==========================================================================
@@ -3405,6 +3480,19 @@ textarea:where(:not(.lv *)) {
       visibility 0s;
   }
 }
+/* Footer in view (html.ft-on, MobileBarReveal.tsx): tuck the sticky bar away again. */
+@media (max-width: 960px) {
+  html.ft-on .mbar {
+    transform: translateY(calc(100% + 24px));
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      transform 350ms var(--ease),
+      opacity 250ms var(--ease),
+      visibility 0s linear 350ms;
+  }
+}
 @media (max-width: 960px) and (prefers-reduced-motion: reduce) {
   .mbar,
   html.mbar-on .mbar {
@@ -3476,5 +3564,50 @@ html.is-resizing *::after {
   .quote-modal.is-closing,
   .quote-modal.is-closing::backdrop {
     animation: none;
+  }
+}
+
+/* ==========================================================================
+   Smooth scrolling
+   ========================================================================== */
+/* `overflow-x: hidden` on <body> doesn't stop iOS Safari from panning sideways when something
+   (the review marquee, a wide table…) pokes past the edge, which makes vertical scrolling wobble.
+   `clip` cuts the overflow off without creating a scroll container, so sticky elements keep working. */
+html,
+body {
+  overflow-x: hidden;
+}
+@supports (overflow: clip) {
+  html,
+  body {
+    overflow-x: clip;
+  }
+}
+/* The page-wide gradient + grain behind cloned pages is `position: fixed`: give it its own
+   compositor layer so it isn't repainted on every scrolled frame. */
+.lv::before,
+.lv::after {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+@media (max-width: 960px) {
+  /* The grain is invisible on a phone screen but costs a full-screen repaint. */
+  .lv::after {
+    display: none;
+  }
+  /* A live blur under a fixed element is re-computed for every scrolled frame — the main cause of
+     stutter on phones. Near-opaque backgrounds look the same without it. */
+  .header__inner {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(250, 248, 238, 0.97);
+  }
+  .site-header.is-scrolled .header__inner {
+    background: rgba(255, 255, 255, 0.98);
+  }
+  .mbar {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(9, 40, 30, 0.97);
   }
 }
