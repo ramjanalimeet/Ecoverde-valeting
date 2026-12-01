@@ -121,7 +121,7 @@ export function RequestRows({ items }: { items: Booking[] }) {
             </span>
             <span className="row__main">
               <strong>{b.name}</strong>
-              {b.car} · {b.service_label}
+              {[b.car, b.service_label].filter(Boolean).join(" · ")}
             </span>
             <StatusPill status={b.status} label={statusLabel(b.status)} />
           </Link>

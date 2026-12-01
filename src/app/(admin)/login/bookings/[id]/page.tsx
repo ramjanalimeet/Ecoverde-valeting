@@ -69,18 +69,20 @@ export default async function BookingDetail({
             <dl className="kv">
               <dt>Phone</dt>
               <dd>
-                <a href={`tel:${b.phone}`}>{b.phone}</a>
+                {b.phone ? <a href={`tel:${b.phone}`}>{b.phone}</a> : "—"}
               </dd>
               <dt>Email</dt>
               <dd>{b.email ? <a href={`mailto:${b.email}`}>{b.email}</a> : "—"}</dd>
               <dt>Address / postcode</dt>
               <dd>
-                <a href={`https://www.google.com/maps/search/${encodeURIComponent(b.address)}`} target="_blank" rel="noopener noreferrer">
-                  {b.address}
-                </a>
+                {b.address ? (
+                  <a href={`https://www.google.com/maps/search/${encodeURIComponent(b.address)}`} target="_blank" rel="noopener noreferrer">
+                    {b.address}
+                  </a>
+                ) : "—"}
               </dd>
               <dt>Car</dt>
-              <dd>{b.car}</dd>
+              <dd>{b.car || "—"}</dd>
               <dt>Service</dt>
               <dd>{b.service_label}</dd>
               <dt>Pets</dt>
@@ -106,12 +108,16 @@ export default async function BookingDetail({
               </span>
             </form>
             <div className="quick">
-              <a className="abtn" href={`tel:${b.phone}`}>
-                Call {first}
-              </a>
-              <a className="abtn abtn--wa" href={wa} target="_blank" rel="noopener noreferrer">
-                WhatsApp
-              </a>
+              {b.phone && (
+                <>
+                  <a className="abtn" href={`tel:${b.phone}`}>
+                    Call {first}
+                  </a>
+                  <a className="abtn abtn--wa" href={wa} target="_blank" rel="noopener noreferrer">
+                    WhatsApp
+                  </a>
+                </>
+              )}
               {b.email && (
                 <a className="abtn abtn--ghost" href={`mailto:${b.email}?subject=${encodeURIComponent("Your Ecoverde Valeting quote")}`}>
                   Email
