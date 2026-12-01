@@ -1487,72 +1487,59 @@
     min-height: 36px;
   }
 
-  /* Bookings tabs: five mini stat tiles, number on top */
+  /* Status filters: small round pills, scroll sideways if needed */
   .bookings-page .main__hello {
     display: none;
   }
   .seg-tabs {
-    gap: 6px;
-    padding: 0;
+    display: flex;
+    gap: 3px;
+    margin: 0 -14px 12px;
+    padding: 2px 14px;
+    overflow-x: auto;
     border: 0;
+    border-radius: 0;
     background: none;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
   }
+  .seg-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .chips a,
   .seg-tabs a {
-    --tone: var(--a-green);
-    position: relative;
-    flex-direction: column;
-    gap: 1px;
-    min-height: 60px;
-    padding: 8px 2px 7px;
-    overflow: hidden;
+    flex: 0 0 auto;
+    gap: 3px;
+    min-height: 30px;
+    padding: 0 3px 0 8px;
     border: 1px solid var(--a-border);
-    border-radius: 12px;
-    background: var(--a-card);
-    font-size: 0.62rem;
-    font-weight: 600;
-    color: var(--a-muted);
-    box-shadow: 0 1px 2px rgba(13, 66, 48, 0.04);
-  }
-  .seg-tabs a::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto;
-    height: 3px;
-    background: var(--tone);
-    opacity: 0.85;
-  }
-  .seg-tabs a:hover {
-    background: var(--a-card);
-  }
-  .seg-tabs b,
-  .seg-tabs__new b,
-  .seg-tabs__booked b,
-  .seg-tabs__cancelled b {
-    min-width: 0;
-    padding: 0;
-    background: none;
-    font-family: var(--serif);
-    font-size: 1.15rem;
-    font-weight: 600;
-    line-height: 1.15;
+    border-radius: 999px;
+    background: #fff;
+    font-size: 0.64rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
     color: var(--text);
   }
-  .seg-tabs__booked { --tone: #6b5bd2 !important; }
-  .seg-tabs__completed { --tone: #8fa39a !important; }
-  .seg-tabs__cancelled { --tone: #d0574a !important; }
-  .seg-tabs__all { --tone: var(--deep) !important; }
+  .chips a span,
+  .seg-tabs b {
+    min-width: 17px;
+    padding: 2px 4px;
+    border-radius: 999px;
+    font-size: 0.6rem;
+    line-height: 1.2;
+    text-align: center;
+  }
+  .seg-tabs a:hover {
+    background: #fff;
+  }
+  .chips a[aria-current="true"],
   .seg-tabs a[aria-current="page"] {
     border-color: var(--deep);
     background: var(--deep);
-    color: rgba(255, 255, 255, 0.78);
-    box-shadow: 0 8px 18px -12px rgba(13, 66, 48, 0.8);
-  }
-  .seg-tabs a[aria-current="page"]::before {
-    background: var(--green-bright);
-  }
-  .seg-tabs a[aria-current="page"] b {
-    background: none;
     color: #fff;
+  }
+  .chips {
+    margin-bottom: 12px;
   }
 
   /* Search + filter in one row; icon-only buttons */
