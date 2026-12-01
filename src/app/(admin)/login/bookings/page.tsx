@@ -95,8 +95,8 @@ export default async function Bookings({ searchParams }: { searchParams: Promise
             aria-current={status === t.value ? "page" : undefined}
             className={`seg-tabs__${t.value || "all"}`}
           >
-            <span>{t.label}</span>
             <b>{count(t.value)}</b>
+            <span>{t.label}</span>
           </Link>
         ))}
       </nav>

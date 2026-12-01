@@ -44,13 +44,13 @@ export function LeadList({ items, empty }: { items: Booking[]; empty: React.Reac
             </div>
             <div className="lrow__contact">
               {b.phone && (
-                <a href={`tel:${tel(b.phone)}`}>
+                <a href={`tel:${tel(b.phone)}`} aria-label={`Call ${b.name}`} className="lrow__call">
                   <Phone />
                   <span>{b.phone}</span>
                 </a>
               )}
               {b.email && (
-                <a href={`mailto:${b.email}`}>
+                <a href={`mailto:${b.email}`} aria-label={`Email ${b.name}`} className="lrow__mail">
                   <Mail />
                   <span className="lrow__full">{b.email}</span>
                   <span className="lrow__short">Email</span>
@@ -60,13 +60,13 @@ export function LeadList({ items, empty }: { items: Booking[]; empty: React.Reac
             <div className="lrow__job">
               <span className="lrow__service">{b.service_label}</span>
               {b.car && (
-                <span>
+                <span className="lrow__car">
                   <Car />
                   {b.car}
                 </span>
               )}
               {b.address && (
-                <span>
+                <span className="lrow__addr">
                   <Pin />
                   {b.address}
                 </span>

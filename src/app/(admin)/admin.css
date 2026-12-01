@@ -1487,19 +1487,72 @@
     min-height: 36px;
   }
 
-  /* Bookings tabs: all five fit, count under the label */
+  /* Bookings tabs: five mini stat tiles, number on top */
+  .bookings-page .main__hello {
+    display: none;
+  }
   .seg-tabs {
-    gap: 2px;
-    padding: 3px;
-    border-radius: 14px;
+    gap: 6px;
+    padding: 0;
+    border: 0;
+    background: none;
   }
   .seg-tabs a {
+    --tone: var(--a-green);
+    position: relative;
     flex-direction: column;
-    gap: 3px;
-    min-height: 52px;
-    padding: 6px 2px;
-    border-radius: 11px;
-    font-size: 0.66rem;
+    gap: 1px;
+    min-height: 60px;
+    padding: 8px 2px 7px;
+    overflow: hidden;
+    border: 1px solid var(--a-border);
+    border-radius: 12px;
+    background: var(--a-card);
+    font-size: 0.62rem;
+    font-weight: 600;
+    color: var(--a-muted);
+    box-shadow: 0 1px 2px rgba(13, 66, 48, 0.04);
+  }
+  .seg-tabs a::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 3px;
+    background: var(--tone);
+    opacity: 0.85;
+  }
+  .seg-tabs a:hover {
+    background: var(--a-card);
+  }
+  .seg-tabs b,
+  .seg-tabs__new b,
+  .seg-tabs__booked b,
+  .seg-tabs__cancelled b {
+    min-width: 0;
+    padding: 0;
+    background: none;
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--text);
+  }
+  .seg-tabs__booked { --tone: #6b5bd2 !important; }
+  .seg-tabs__completed { --tone: #8fa39a !important; }
+  .seg-tabs__cancelled { --tone: #d0574a !important; }
+  .seg-tabs__all { --tone: var(--deep) !important; }
+  .seg-tabs a[aria-current="page"] {
+    border-color: var(--deep);
+    background: var(--deep);
+    color: rgba(255, 255, 255, 0.78);
+    box-shadow: 0 8px 18px -12px rgba(13, 66, 48, 0.8);
+  }
+  .seg-tabs a[aria-current="page"]::before {
+    background: var(--green-bright);
+  }
+  .seg-tabs a[aria-current="page"] b {
+    background: none;
+    color: #fff;
   }
 
   /* Search + filter in one row; icon-only buttons */
@@ -1564,7 +1617,7 @@
     font-size: 0.72rem;
   }
 
-  /* Leads become separate cards */
+  /* Leads become compact cards */
   .leads-page .panel,
   .bookings-page .panel {
     overflow: visible;
@@ -1574,14 +1627,18 @@
   }
   .leads {
     display: grid;
-    gap: 10px;
+    gap: 8px;
   }
   .lrow {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 10px 12px;
-    padding: 14px;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "name name contact"
+      "state date contact"
+      "job job job";
+    gap: 3px 8px;
+    padding: 11px 12px 11px 14px;
     border: 1px solid var(--a-border);
-    border-radius: 14px;
+    border-radius: 12px;
     background: var(--a-card);
     box-shadow: 0 1px 2px rgba(13, 66, 48, 0.04);
   }
@@ -1595,88 +1652,103 @@
     background: #f8fbf9;
   }
   .lrow__who {
-    grid-column: 1;
-    grid-row: 1;
-    gap: 2px;
-  }
-  .lrow__state {
-    grid-column: 2;
-    grid-row: 1;
-    align-self: start;
+    display: contents;
   }
   .lrow__name {
-    font-size: 0.98rem;
-    white-space: normal;
+    grid-area: name;
+    font-size: 0.92rem;
+    line-height: 1.3;
   }
   .lrow__date {
-    font-size: 0.68rem;
+    grid-area: date;
+    align-self: center;
+    overflow: hidden;
+    font-size: 0.66rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
-  /* "Full Valet · BMW 3 Series" on one line, address below */
-  .lrow__job {
-    grid-column: 1 / -1;
-    grid-row: 2;
+  .lrow__state {
+    grid-area: state;
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: 4px 8px;
-    padding-top: 10px;
+    gap: 6px;
+  }
+  .lrow__state .pill {
+    padding: 2px 8px;
+    font-size: 0.6rem;
+  }
+  /* Unread message: just a green dot next to the pill */
+  .lrow__msg {
+    font-size: 0;
+    gap: 0;
+  }
+  .lrow__msg svg {
+    width: 13px;
+    height: 13px;
+  }
+  /* Call / email: round icon buttons on the right */
+  .lrow__contact {
+    grid-area: contact;
+    display: flex;
+    align-self: center;
+    gap: 6px;
+  }
+  .lrow__contact a {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 1px solid var(--a-border);
+    border-radius: 50%;
+    background: var(--a-bg);
+  }
+  .lrow__contact a span {
+    display: none !important;
+  }
+  .lrow__contact svg {
+    width: 16px;
+    height: 16px;
+    color: var(--a-green);
+  }
+  .lrow__contact .lrow__call {
+    border-color: var(--a-green);
+    background: var(--a-green);
+  }
+  .lrow__contact .lrow__call svg {
+    color: #fff;
+  }
+  /* "Full Valet · BMW 3 Series" / address, one line each */
+  .lrow__job {
+    grid-area: job;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 2px 0;
+    margin-top: 6px;
+    padding-top: 8px;
     border-top: 1px dashed var(--a-border);
   }
   .lrow__job > span {
-    font-size: 0.78rem;
-    white-space: normal;
+    font-size: 0.74rem;
+    line-height: 1.4;
+    white-space: nowrap;
   }
-  .lrow__job > span:last-child:not(:nth-child(2)) {
-    flex-basis: 100%;
+  .lrow__job > .lrow__service {
+    max-width: 55vw;
   }
-  .lrow__job > span:nth-child(2)::before {
+  .lrow__job > .lrow__car {
+    padding-left: 8px;
+  }
+  .lrow__job > .lrow__car::before {
     content: "·";
-    margin-right: 8px;
+    margin-right: 6px;
     color: var(--a-muted);
   }
-  .lrow__job > span:nth-child(2) svg {
+  .lrow__job > .lrow__car svg {
     display: none;
   }
-  /* Call / email as equal-width buttons */
-  .lrow__contact {
+  .lrow__job > .lrow__addr {
     grid-column: 1 / -1;
-    grid-row: 3;
-    display: flex;
-    gap: 8px;
-  }
-  .lrow__contact a {
-    flex: 1 1 0;
-    justify-content: center;
-    width: auto;
-    min-width: 0;
-    min-height: 40px;
-    padding: 0 12px;
-    border: 1px solid var(--a-border);
-    border-radius: 10px;
-    background: var(--a-bg);
-    font-size: 0.76rem;
-    font-weight: 650;
-  }
-  .lrow__contact a:has(.lrow__full) .lrow__full {
-    display: none;
-  }
-  .lrow__contact a:has(.lrow__full) .lrow__short {
-    display: inline;
-  }
-  .lrow__contact a:first-child {
-    background: #e9f5ee;
-    border-color: #cfe7d9;
-    color: #136a46;
-  }
-  .lrow__contact a:hover span {
-    text-decoration: none;
-  }
-  .lrow__contact a svg {
-    color: var(--a-green);
-  }
-  .lrow__state .pill {
-    padding: 3px 9px;
-    font-size: 0.64rem;
   }
 
   .pager {
