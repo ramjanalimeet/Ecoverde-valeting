@@ -2457,6 +2457,24 @@ textarea:where(:not(.lv *)) {
   font-weight: 700;
   text-decoration: none;
 }
+.ft__contact .ft__area-link:where(:not(.lv *)) {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 5px;
+  color: #fff;
+}
+.ft__contact .ft__area-link:hover:where(:not(.lv *)) {
+  color: var(--green-light);
+}
+.ft__area-link svg:where(:not(.lv *)) {
+  align-self: center;
+  color: var(--green-light);
+  transition: transform 200ms var(--ease);
+}
+.ft__area-link:hover svg:where(:not(.lv *)) {
+  transform: translateX(3px);
+}
 .ft__contact small:where(:not(.lv *)) {
   font-size: 0.72rem;
   color: rgba(255, 255, 255, 0.6);
