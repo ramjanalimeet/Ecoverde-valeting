@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getDB, type Post } from "@/lib/db";
 import { DbMissing, StatusPill, fmtDate } from "../ui";
 
-export const metadata = { title: "Blog" };
+export const metadata = { title: "Journal" };
 
 export default async function Blog({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   await requireAuth();
@@ -15,7 +15,7 @@ export default async function Blog({ searchParams }: { searchParams: Promise<Rec
   return (
     <>
       <div className="main__head">
-        <h1>Blog</h1>
+        <h1>Journal</h1>
         <Link className="abtn" href="/login/blog/new">
           + New post
         </Link>

@@ -19,14 +19,14 @@ export async function updateBooking(form: FormData) {
   await requireAuth();
   const id = Number(form.get("id"));
   const status = str(form, "status", 20);
-  if (!id || !STATUSES.some((s) => s.value === status)) redirect(`/login/bookings/${id}?error=1`);
+  if (!id || !STATUSES.some((s) => s.value === status)) redirect(`/login/leads/${id}?error=1`);
   const db = await requireDB();
   await db
     .prepare("UPDATE bookings SET status = ?, notes = ?, updated_at = ? WHERE id = ?")
     .bind(status, str(form, "notes") || null, now(), id)
     .run();
   revalidatePath("/login", "layout");
-  redirect(`/login/bookings/${id}?saved=1`);
+  redirect(`/login/leads/${id}?saved=1`);
 }
 
 export async function setBookingStatus(form: FormData) {
@@ -45,7 +45,7 @@ export async function completeAndRequestReview(form: FormData) {
   const id = Number(form.get("id"));
   const db = await requireDB();
   const b = await db.prepare("SELECT * FROM bookings WHERE id = ?").bind(id).first<Booking>();
-  if (!b) redirect("/login/bookings");
+  if (!b) redirect("/login/leads");
   await db.prepare("UPDATE bookings SET status = 'completed', updated_at = ? WHERE id = ?").bind(now(), id).run();
   let result = "noemail";
   if (b.email) {
@@ -53,7 +53,7 @@ export async function completeAndRequestReview(form: FormData) {
     result = await sendEmail({ to: b.email, ...mail, bookingId: id });
   }
   revalidatePath("/login", "layout");
-  redirect(`/login/bookings/${id}?review=${result}`);
+  redirect(`/login/leads/${id}?review=${result}`);
 }
 
 export async function deleteBooking(form: FormData) {
@@ -62,7 +62,7 @@ export async function deleteBooking(form: FormData) {
   const db = await requireDB();
   await db.prepare("DELETE FROM bookings WHERE id = ?").bind(id).run();
   revalidatePath("/login", "layout");
-  redirect("/login/bookings?deleted=1");
+  redirect("/login/leads?deleted=1");
 }
 
 export async function markMessageRead(form: FormData) {

@@ -1,141 +1,127 @@
-import { requireAuth } from "@/lib/auth";
 import Link from "next/link";
-import { getDB, STATUSES, type Booking } from "@/lib/db";
-import { DbMissing, RequestRows } from "../ui";
+import { requireAuth } from "@/lib/auth";
+import { getDB, STATUSES } from "@/lib/db";
+import { LeadRows, type LeadRow } from "../LeadRows";
+import { DbMissing, Icons, Pager } from "../ui";
+import { ensureCsvTable, IMPORTED_SQL } from "./data";
 
-type RequestSearchParams = Record<string, string | string[] | undefined>;
+export const metadata = { title: "Leads" };
 
 const PAGE = 25;
+const PATH = "/login/leads";
+const SOURCES = [
+  { value: "", label: "All sources" },
+  { value: "website", label: "Website & added" },
+  { value: "csv", label: "Imported CSV" },
+] as const;
 
-export const metadata = { title: "All Leads" };
+type Params = Record<string, string | string[] | undefined>;
 
-export default async function Leads({ searchParams }: { searchParams: Promise<RequestSearchParams> }) {
+export default async function Leads({ searchParams }: { searchParams: Promise<Params> }) {
   await requireAuth();
   const sp = await searchParams;
   const db = await getDB();
   if (!db) return <DbMissing />;
+  await ensureCsvTable(db);
 
-  const path = "/login/leads";
-  const param = (name: string) => typeof sp[name] === "string" ? sp[name] : undefined;
-  const status = STATUSES.find((item) => item.value === param("status"))?.value ?? "";
-  const q = (param("q") ?? "").trim().slice(0, 80);
-  const service = (param("service") ?? "").slice(0, 120);
-  const period = [7, 30, 90].find((days) => String(days) === param("period"));
-  const source = param("source") === "csv" ? "csv" : "";
-  const requestedPage = Number(param("page"));
-  const page = Number.isSafeInteger(requestedPage) ? Math.max(1, requestedPage) : 1;
+  const get = (k: string) => (typeof sp[k] === "string" ? (sp[k] as string) : "");
+  const status = STATUSES.find((s) => s.value === get("status"))?.value ?? "";
+  const unread = get("view") === "unread";
+  const source = SOURCES.find((s) => s.value && s.value === get("source"))?.value ?? "";
+  const q = get("q").trim().slice(0, 80);
+  const requested = Number(get("page"));
 
-  const where: string[] = [];
+  // Filters shared by the list and the tab counts (everything except status).
+  const base: string[] = [];
   const binds: unknown[] = [];
-  if (status) {
-    where.push("status = ?");
-    binds.push(status);
-  }
   if (q) {
-    where.push("(name LIKE ? OR phone LIKE ? OR email LIKE ? OR car LIKE ? OR address LIKE ? OR service_label LIKE ?)");
-    binds.push(...Array(6).fill(`%${q}%`));
+    base.push("(name LIKE ? OR phone LIKE ? OR email LIKE ? OR car LIKE ? OR address LIKE ? OR service_label LIKE ? OR message LIKE ? OR notes LIKE ?)");
+    binds.push(...Array(8).fill(`%${q}%`));
   }
-  if (service) {
-    where.push("service = ?");
-    binds.push(service);
-  }
-  if (source) where.push("id IN (SELECT booking_id FROM csv_leads)");
-  if (period) {
-    where.push("created_at >= ?");
-    binds.push(new Date(Date.now() - period * 86_400_000).toISOString());
-  }
-  const w = where.length ? `WHERE ${where.join(" AND ")}` : "";
+  if (source === "csv") base.push(IMPORTED_SQL);
+  if (source === "website") base.push(`NOT ${IMPORTED_SQL}`);
+  if (unread) base.push("message IS NOT NULL AND message != '' AND message_read = 0");
 
-  const [total, counts, services] = await Promise.all([
-    db.prepare(`SELECT COUNT(*) AS n FROM bookings ${w}`).bind(...binds).first<{ n: number }>(),
-    db.prepare("SELECT status, COUNT(*) AS n FROM bookings GROUP BY status").all<{ status: string; n: number }>(),
-    db.prepare("SELECT service, MIN(service_label) AS label FROM bookings GROUP BY service ORDER BY label")
-      .all<{ service: string; label: string }>(),
+  // "All" leaves spam out; the Spam tab shows it.
+  const statusSql = status ? "status = ?" : "status != 'cancelled'";
+  const where = `WHERE ${[...base, statusSql].join(" AND ")}`;
+  const allBinds = status ? [...binds, status] : binds;
+  const baseWhere = base.length ? `WHERE ${base.join(" AND ")}` : "";
+
+  const [total, counts] = await Promise.all([
+    db.prepare(`SELECT COUNT(*) AS n FROM bookings ${where}`).bind(...allBinds).first<{ n: number }>(),
+    db.prepare(`SELECT status, COUNT(*) AS n FROM bookings ${baseWhere} GROUP BY status`).bind(...binds).all<{ status: string; n: number }>(),
   ]);
   const count = (s: string) => counts.results.find((c) => c.status === s)?.n ?? 0;
-  const all = counts.results.reduce((a, c) => a + c.n, 0);
-  const pages = Math.max(1, Math.ceil((total?.n ?? 0) / PAGE));
-  const currentPage = Math.min(page, pages);
+  const allCount = counts.results.filter((c) => c.status !== "cancelled").reduce((a, c) => a + c.n, 0);
+  const found = total?.n ?? 0;
+  const pages = Math.max(1, Math.ceil(found / PAGE));
+  const page = Math.min(Number.isSafeInteger(requested) && requested > 0 ? requested : 1, pages);
   const rows = await db
-    .prepare(`SELECT * FROM bookings ${w} ORDER BY created_at DESC, id DESC LIMIT ? OFFSET ?`)
-    .bind(...binds, PAGE, (currentPage - 1) * PAGE)
-    .all<Booking>();
-  const filtered = Boolean(status || q || service || period || source);
-  const href = (o: Record<string, string | number | undefined>) => {
+    .prepare(`SELECT *, ${IMPORTED_SQL} AS imported FROM bookings ${where} ORDER BY created_at DESC, id DESC LIMIT ? OFFSET ?`)
+    .bind(...allBinds, PAGE, (page - 1) * PAGE)
+    .all<LeadRow>();
+
+  const href = (o: { status?: string; q?: string; source?: string; view?: string; page?: number }) => {
     const p = new URLSearchParams();
-    const merged = { status, q, service, period, source, ...o };
-    Object.entries(merged).forEach(([k, v]) => v && p.set(k, String(v)));
+    const v = { status, q, source, view: unread ? "unread" : "", ...o };
+    for (const k of ["status", "source", "view", "q"] as const) if (v[k]) p.set(k, v[k]!);
+    if (o.page && o.page > 1) p.set("page", String(o.page));
     const s = p.toString();
-    return `${path}${s ? `?${s}` : ""}`;
+    return `${PATH}${s ? `?${s}` : ""}`;
   };
+  const filtered = Boolean(status || q || source || unread);
+  const flash = get("added") ? "Lead saved." : get("deleted") ? "Lead deleted." : "";
 
   return (
     <>
-      <div className="main__head"><h1>All Leads</h1></div>
-      {param("added") && <p className="flash" role="status">Leads saved.</p>}
-      <nav className="tabs lead-sources" aria-label="Filter by lead source">
-        <Link href={href({ source: undefined, page: undefined })} aria-current={!source ? "true" : undefined}>All sources</Link>
-        <Link href={href({ source: "csv", page: undefined })} aria-current={source ? "true" : undefined}>Imported from leads.csv</Link>
-      </nav>
-      <form className="lead-tools" action={path} role="search" key={href({})}>
-        {source && <input type="hidden" name="source" value={source} />}
-        <details className="lead-filters" open={Boolean(status || service || period) || undefined}>
-          <summary className="abtn abtn--ghost">Filters</summary>
-          <div className="panel request-filters lead-filters__fields">
-            <label>
-              <span>Status</span>
-              <select name="status" defaultValue={status}>
-                <option value="">All statuses ({all})</option>
-                {STATUSES.map((item) => <option key={item.value} value={item.value}>{item.label} ({count(item.value)})</option>)}
-              </select>
-            </label>
-            <label>
-              <span>Service</span>
-              <select name="service" defaultValue={service}>
-                <option value="">All services</option>
-                {services.results.map((item) => <option key={item.service} value={item.service}>{item.label}</option>)}
-              </select>
-            </label>
-            <label>
-              <span>Received</span>
-              <select name="period" defaultValue={period ?? ""}>
-                <option value="">Any time</option>
-                {[7, 30, 90].map((days) => <option key={days} value={days}>Last {days} days</option>)}
-              </select>
-            </label>
-            <button className="abtn" type="submit">Apply filters</button>
-          </div>
-        </details>
-        <div className="lead-search">
-          <input type="search" name="q" defaultValue={q} placeholder="Search leads" aria-label="Search leads" />
-          <button className="abtn abtn--ghost" type="submit">Search</button>
+      <div className="main__head">
+        <h1>Leads</h1>
+        <div className="head-actions">
+          <Link className="abtn abtn--ghost" href="/login/leads/import"><Icons.upload width={16} height={16} /> Import CSV</Link>
+          <Link className="abtn" href="/login/leads/new"><Icons.plus width={16} height={16} /> Add lead</Link>
         </div>
-        <Link className="abtn lead-add" href="/login/leads/new">+ Add New</Link>
+        <p className="main__hello">Every quote request from the website, plus leads you add or import.</p>
+      </div>
+      {flash && <p className="flash" role="status">{flash}</p>}
+
+      <div className="toolbar">
+        <nav className="chips" aria-label="Filter by status">
+          <Link href={href({ status: "" })} aria-current={!status ? "true" : undefined}>All <b>{allCount}</b></Link>
+          {STATUSES.map((s) => (
+            <Link key={s.value} href={href({ status: s.value })} aria-current={status === s.value ? "true" : undefined}>
+              {s.label} <b>{count(s.value)}</b>
+            </Link>
+          ))}
+        </nav>
+      </div>
+      <form className="toolbar" action={PATH} role="search" key={href({})}>
+        {status && <input type="hidden" name="status" value={status} />}
+        {unread && <input type="hidden" name="view" value="unread" />}
+        <nav className="chips" aria-label="More filters">
+          <Link href={href({ view: unread ? "" : "unread" })} aria-current={unread ? "true" : undefined}>Unread messages</Link>
+        </nav>
+        <select className="select" name="source" defaultValue={source} aria-label="Source">
+          {SOURCES.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
+        </select>
+        <label className="search">
+          <Icons.search width={16} height={16} />
+          <input type="search" name="q" defaultValue={q} placeholder="Search name, phone, car, postcode…" aria-label="Search leads" />
+        </label>
+        <button className="abtn abtn--ghost" type="submit">Apply</button>
       </form>
-      <div className="request-results">
-        <p>{total?.n ?? 0} {(total?.n ?? 0) === 1 ? "lead" : "leads"}{filtered ? " found" : ""}</p>
-        {filtered && <Link href={path}>Clear filters</Link>}
+
+      <div className="results">
+        <span><strong>{found}</strong> {found === 1 ? "lead" : "leads"}{pages > 1 ? ` · page ${page} of ${pages}` : ""}</span>
+        {filtered && <Link href={PATH}>Clear filters</Link>}
       </div>
       <section className="panel" aria-label="Leads">
-        {filtered && !rows.results.length ? <p className="empty-state">No requests match these filters.</p> : <RequestRows items={rows.results} />}
+        <LeadRows
+          items={rows.results}
+          empty={filtered ? "No leads match these filters." : <>No leads yet. <Link href="/login/leads/import">Import your leads.csv</Link> or wait for the quote form.</>}
+        />
       </section>
-      {pages > 1 && (
-        <div className="form-a__row">
-          {currentPage > 1 && (
-            <Link className="abtn abtn--ghost" href={href({ page: currentPage - 1 })}>
-              ← Newer
-            </Link>
-          )}
-          <span className="main__hello">
-            Page {currentPage} of {pages}
-          </span>
-          {currentPage < pages && (
-            <Link className="abtn abtn--ghost" href={href({ page: currentPage + 1 })}>
-              Older →
-            </Link>
-          )}
-        </div>
-      )}
+      <Pager page={page} pages={pages} href={(n) => href({ page: n })} />
     </>
   );
 }

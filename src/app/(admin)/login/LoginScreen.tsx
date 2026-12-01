@@ -14,7 +14,7 @@ export default function LoginScreen() {
           </span>
         </div>
         <h1>Welcome back</h1>
-        <p className="login__sub">Sign in to your bookings dashboard</p>
+        <p className="login__sub">Sign in to your dashboard</p>
         <LoginForm />
         <Link href="/" className="login__back">
           ← Back to website

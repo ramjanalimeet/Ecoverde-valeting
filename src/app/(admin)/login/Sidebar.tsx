@@ -2,83 +2,80 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { signOut } from "./actions";
-import { DashIcons } from "./ui";
+import { Icons } from "./ui";
 
 const NAV = [
   { href: "/login", label: "Overview", icon: "overview" },
-  { href: "/login/leads", label: "All Leads", icon: "leads" },
-  { href: "/login/bookings", label: "Bookings", icon: "bookings", badge: "newBookings" },
-  { href: "/login/messages", label: "Messages", icon: "messages", badge: "unread" },
-  { href: "/login/emails", label: "Emails", icon: "emails" },
-  { href: "/login/blog", label: "Blog", icon: "blog" },
+  { href: "/login/leads", label: "Leads", icon: "leads", badge: true },
   { href: "/login/analytics", label: "Analytics", icon: "analytics" },
+  { href: "/login/blog", label: "Journal", icon: "journal" },
   { href: "/login/settings", label: "Settings", icon: "settings" },
-  { href: "/login/support", label: "Support", icon: "support" },
 ] as const;
 
-export default function Shell({ children, counts }: { children: ReactNode; counts: { newBookings: number; unread: number } }) {
-  const pathname = usePathname();
-  const [open, setOpen] = useState(false);
-  useEffect(() => setOpen(false), [pathname]);
+function Brand() {
+  return (
+    <Link href="/login" className="brand">
+      <span>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/images/logo.png" alt="" />
+      </span>
+      <strong>ecoverde</strong>
+    </Link>
+  );
+}
 
+/** Dashboard frame: a sidebar on desktop, a top bar and bottom tab bar on phones. */
+export default function Shell({ children, newLeads }: { children: ReactNode; newLeads: number }) {
+  const pathname = usePathname();
   const active = (href: string) => (href === "/login" ? pathname === href : pathname.startsWith(href));
+  const items = NAV.map((n) => ({ ...n, Icon: Icons[n.icon], count: "badge" in n && newLeads > 0 ? newLeads : 0 }));
 
   return (
-    <div className={`dash${open ? " is-open" : ""}`}>
+    <div className="shell">
       <aside className="side" aria-label="Dashboard">
-        <Link href="/login" className="side__brand">
-          <span>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/logo.png" alt="" />
-          </span>
-          <strong>ecoverde</strong>
-        </Link>
-        <nav>
-          <ul>
-            {NAV.map((n) => {
-              const Icon = DashIcons[n.icon];
-              const badge = "badge" in n ? counts[n.badge] : 0;
-              return (
-                <li key={n.href}>
-                  <Link href={n.href} aria-current={active(n.href) ? "page" : undefined}>
-                    <Icon /> {n.label}
-                    {badge > 0 && <span className="side__badge">{badge}</span>}
-                  </Link>
-                </li>
-              );
-            })}
+        <Brand />
+        <nav aria-label="Main">
+          <ul className="snav">
+            {items.map(({ href, label, Icon, count }) => (
+              <li key={href}>
+                <Link href={href} aria-current={active(href) ? "page" : undefined}>
+                  <Icon /> {label}
+                  {count > 0 && <span className="nav__badge" aria-label={`${count} new`}>{count}</span>}
+                </Link>
+              </li>
+            ))}
           </ul>
         </nav>
-        <div className="side__sep" />
-        <form action={signOut}>
-          <button type="submit">
-            <DashIcons.signout /> Sign out
-          </button>
-        </form>
-        <p className="side__foot">
-          <a href="/" target="_blank" rel="noopener" className="side__site">
-            View website ↗
-          </a>
-        </p>
+        <div className="side__foot">
+          <a href="/" target="_blank" rel="noopener">View website ↗</a>
+          <form action={signOut}>
+            <button type="submit" className="side__out">
+              <Icons.signout /> Sign out
+            </button>
+          </form>
+        </div>
       </aside>
-      {open && <button type="button" className="dash-scrim" aria-label="Close menu" onClick={() => setOpen(false)} />}
-      <div className="main">
-        <header className="mtop">
-          <Link href="/login" className="mtop__brand">
-            <span>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/logo.png" alt="" />
-            </span>
-            <strong>ecoverde</strong>
+
+      <header className="topbar">
+        <Brand />
+        <a href="/" target="_blank" rel="noopener" className="topbar__site">Website ↗</a>
+      </header>
+
+      <main className="main">
+        <div className="page">{children}</div>
+      </main>
+
+      <nav className="tabbar" aria-label="Main">
+        {items.map(({ href, label, Icon, count }) => (
+          <Link key={href} href={href} aria-current={active(href) ? "page" : undefined}>
+            <Icon />
+            {label}
+            {count > 0 && <span className="nav__badge" aria-label={`${count} new`}>{count}</span>}
           </Link>
-          <button type="button" className="mtop__menu" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen((o) => !o)}>
-            <DashIcons.menu /> Menu
-          </button>
-        </header>
-        <div className="main__body">{children}</div>
-      </div>
+        ))}
+      </nav>
     </div>
   );
 }
