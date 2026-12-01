@@ -180,13 +180,19 @@ export default function Footer() {
         <div className="ft__bottom">
           <ul className="ft__legal">
             <li>
-              <Link href="/privacy-policy">Privacy Policy</Link>
+              <Link href="/privacy-policy">
+                Privacy Policy <ArrowRight width={12} height={12} />
+              </Link>
             </li>
             <li>
-              <Link href="/cancellation-refund-policy">Cancellation &amp; Refund Policy</Link>
+              <Link href="/cancellation-refund-policy">
+                Cancellation &amp; Refund Policy <ArrowRight width={12} height={12} />
+              </Link>
             </li>
             <li>
-              <Link href="/quality-checklist">Quality Checklist</Link>
+              <Link href="/quality-checklist">
+                Quality Checklist <ArrowRight width={12} height={12} />
+              </Link>
             </li>
           </ul>
           <p className="ft__copy">
