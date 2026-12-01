@@ -11,7 +11,7 @@ export default async function NewLead({ searchParams }: { searchParams: Promise<
     <div className="lead-entry">
       <Link className="back" href="/login/leads">← All Leads</Link>
       <div className="main__head"><h1>Add New</h1></div>
-      <nav className="tabs lead-entry__modes" aria-label="How to add leads">
+      <nav className="chips lead-entry__modes" aria-label="How to add leads">
         <Link href="/login/leads/new" aria-current={!bulk ? "true" : undefined}>Single lead</Link>
         <Link href="/login/leads/new?mode=bulk" aria-current={bulk ? "true" : undefined}>Bulk import</Link>
       </nav>

@@ -398,37 +398,6 @@
 .pill--published { background: #e1f3e8; color: #136a46; }
 
 /* Filters / toolbar ------------------------------------------------------ */
-.toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-.tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-}
-.tabs a {
-  padding: 5px 10px;
-  border-radius: 999px;
-  border: 1px solid var(--a-border);
-  background: #fff;
-  font-size: 0.68rem;
-  font-weight: 600;
-  color: var(--text);
-  text-decoration: none;
-}
-.tabs a[aria-current="true"] {
-  background: var(--deep);
-  border-color: var(--deep);
-  color: #fff;
-}
-.tabs a span {
-  margin-left: 4px;
-  opacity: 0.6;
-}
 .search {
   display: flex;
   gap: 6px;
@@ -875,26 +844,6 @@
 }
 .an-head h1 {
   margin-bottom: 2px;
-}
-.seg {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-}
-.seg a {
-  padding: 6px 11px;
-  border-radius: 8px;
-  border: 1px solid var(--a-border);
-  background: #fff;
-  font-size: 0.66rem;
-  font-weight: 600;
-  color: var(--text);
-  text-decoration: none;
-}
-.seg a[aria-current="true"] {
-  background: var(--deep);
-  border-color: var(--deep);
-  color: #fff;
 }
 .an-title {
   display: flex;
@@ -1487,19 +1436,67 @@
     min-height: 36px;
   }
 
-  /* Bookings tabs: all five fit, count under the label */
-  .seg-tabs {
-    gap: 2px;
-    padding: 3px;
-    border-radius: 14px;
+  /* Status filters: small round pills, scroll sideways if needed */
+  .bookings-page .main__hello {
+    display: none;
   }
-  .seg-tabs a {
-    flex-direction: column;
+  .main__head > .main__hello {
+    flex-basis: 100%;
+    margin: -10px 0 0;
+  }
+  .an-head .an-range {
+    flex: 0 0 calc(100% + 28px);
+    margin-bottom: 0;
+  }
+  .seg-tabs {
+    display: flex;
     gap: 3px;
-    min-height: 52px;
-    padding: 6px 2px;
-    border-radius: 11px;
-    font-size: 0.66rem;
+    margin: 0 -14px 12px;
+    padding: 2px 14px;
+    overflow-x: auto;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .seg-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .chips a,
+  .seg-tabs a {
+    flex: 0 0 auto;
+    gap: 3px;
+    min-height: 30px;
+    padding: 0 3px 0 8px;
+    border: 1px solid var(--a-border);
+    border-radius: 999px;
+    background: #fff;
+    font-size: 0.64rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+  .chips a span,
+  .seg-tabs b {
+    min-width: 17px;
+    padding: 2px 4px;
+    border-radius: 999px;
+    font-size: 0.6rem;
+    line-height: 1.2;
+    text-align: center;
+  }
+  .seg-tabs a:hover {
+    background: #fff;
+  }
+  .chips a[aria-current="true"],
+  .seg-tabs a[aria-current="page"] {
+    border-color: var(--deep);
+    background: var(--deep);
+    color: #fff;
+  }
+  .chips {
+    margin-bottom: 12px;
   }
 
   /* Search + filter in one row; icon-only buttons */
@@ -1564,7 +1561,7 @@
     font-size: 0.72rem;
   }
 
-  /* Leads become separate cards */
+  /* Leads become compact cards */
   .leads-page .panel,
   .bookings-page .panel {
     overflow: visible;
@@ -1574,14 +1571,18 @@
   }
   .leads {
     display: grid;
-    gap: 10px;
+    gap: 8px;
   }
   .lrow {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 10px 12px;
-    padding: 14px;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "name name contact"
+      "state date contact"
+      "job job job";
+    gap: 3px 8px;
+    padding: 11px 12px 11px 14px;
     border: 1px solid var(--a-border);
-    border-radius: 14px;
+    border-radius: 12px;
     background: var(--a-card);
     box-shadow: 0 1px 2px rgba(13, 66, 48, 0.04);
   }
@@ -1595,88 +1596,103 @@
     background: #f8fbf9;
   }
   .lrow__who {
-    grid-column: 1;
-    grid-row: 1;
-    gap: 2px;
-  }
-  .lrow__state {
-    grid-column: 2;
-    grid-row: 1;
-    align-self: start;
+    display: contents;
   }
   .lrow__name {
-    font-size: 0.98rem;
-    white-space: normal;
+    grid-area: name;
+    font-size: 0.92rem;
+    line-height: 1.3;
   }
   .lrow__date {
-    font-size: 0.68rem;
+    grid-area: date;
+    align-self: center;
+    overflow: hidden;
+    font-size: 0.66rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
-  /* "Full Valet · BMW 3 Series" on one line, address below */
-  .lrow__job {
-    grid-column: 1 / -1;
-    grid-row: 2;
+  .lrow__state {
+    grid-area: state;
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: 4px 8px;
-    padding-top: 10px;
+    gap: 6px;
+  }
+  .lrow__state .pill {
+    padding: 2px 8px;
+    font-size: 0.6rem;
+  }
+  /* Unread message: just a green dot next to the pill */
+  .lrow__msg {
+    font-size: 0;
+    gap: 0;
+  }
+  .lrow__msg svg {
+    width: 13px;
+    height: 13px;
+  }
+  /* Call / email: round icon buttons on the right */
+  .lrow__contact {
+    grid-area: contact;
+    display: flex;
+    align-self: center;
+    gap: 6px;
+  }
+  .lrow__contact a {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 1px solid var(--a-border);
+    border-radius: 50%;
+    background: var(--a-bg);
+  }
+  .lrow__contact a span {
+    display: none !important;
+  }
+  .lrow__contact svg {
+    width: 16px;
+    height: 16px;
+    color: var(--a-green);
+  }
+  .lrow__contact .lrow__call {
+    border-color: var(--a-green);
+    background: var(--a-green);
+  }
+  .lrow__contact .lrow__call svg {
+    color: #fff;
+  }
+  /* "Full Valet · BMW 3 Series" / address, one line each */
+  .lrow__job {
+    grid-area: job;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 2px 0;
+    margin-top: 6px;
+    padding-top: 8px;
     border-top: 1px dashed var(--a-border);
   }
   .lrow__job > span {
-    font-size: 0.78rem;
-    white-space: normal;
+    font-size: 0.74rem;
+    line-height: 1.4;
+    white-space: nowrap;
   }
-  .lrow__job > span:last-child:not(:nth-child(2)) {
-    flex-basis: 100%;
+  .lrow__job > .lrow__service {
+    max-width: 55vw;
   }
-  .lrow__job > span:nth-child(2)::before {
+  .lrow__job > .lrow__car {
+    padding-left: 8px;
+  }
+  .lrow__job > .lrow__car::before {
     content: "·";
-    margin-right: 8px;
+    margin-right: 6px;
     color: var(--a-muted);
   }
-  .lrow__job > span:nth-child(2) svg {
+  .lrow__job > .lrow__car svg {
     display: none;
   }
-  /* Call / email as equal-width buttons */
-  .lrow__contact {
+  .lrow__job > .lrow__addr {
     grid-column: 1 / -1;
-    grid-row: 3;
-    display: flex;
-    gap: 8px;
-  }
-  .lrow__contact a {
-    flex: 1 1 0;
-    justify-content: center;
-    width: auto;
-    min-width: 0;
-    min-height: 40px;
-    padding: 0 12px;
-    border: 1px solid var(--a-border);
-    border-radius: 10px;
-    background: var(--a-bg);
-    font-size: 0.76rem;
-    font-weight: 650;
-  }
-  .lrow__contact a:has(.lrow__full) .lrow__full {
-    display: none;
-  }
-  .lrow__contact a:has(.lrow__full) .lrow__short {
-    display: inline;
-  }
-  .lrow__contact a:first-child {
-    background: #e9f5ee;
-    border-color: #cfe7d9;
-    color: #136a46;
-  }
-  .lrow__contact a:hover span {
-    text-decoration: none;
-  }
-  .lrow__contact a svg {
-    color: var(--a-green);
-  }
-  .lrow__state .pill {
-    padding: 3px 9px;
-    font-size: 0.64rem;
   }
 
   .pager {
