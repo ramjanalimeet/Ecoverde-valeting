@@ -1,99 +1,126 @@
 import { requireAuth } from "@/lib/auth";
 import Link from "next/link";
-import { getDB, STATUSES, type Booking } from "@/lib/db";
-import { DbMissing, RequestRows } from "../ui";
+import { getDB, type Booking } from "@/lib/db";
+import { DbMissing } from "../ui";
+import { LeadList, Pager, SearchIcon } from "../LeadList";
 
 export const metadata = { title: "Bookings" };
 
 const PAGE = 25;
+const PATH = "/login/bookings";
 
-export default async function Bookings({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
+/** The tabs on this page, in order. "All" (no status) comes last. */
+const TABS = [
+  { value: "new", label: "New" },
+  { value: "booked", label: "Booked" },
+  { value: "completed", label: "Completed" },
+  { value: "cancelled", label: "Cancelled" },
+  { value: "", label: "All" },
+] as const;
+
+const EMPTY: Record<string, string> = {
+  new: "No new requests — you're all caught up.",
+  booked: "Nothing booked in yet.",
+  completed: "No completed jobs yet.",
+  cancelled: "No cancelled requests.",
+  "": "No requests yet — they'll appear here as soon as someone uses the quote form.",
+};
+
+export default async function Bookings({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   await requireAuth();
   const sp = await searchParams;
   const db = await getDB();
   if (!db) return <DbMissing />;
 
-  const status = STATUSES.some((s) => s.value === sp.status) ? sp.status! : "";
-  const q = (sp.q ?? "").trim().slice(0, 80);
-  const page = Math.max(1, Number(sp.page) || 1);
+  const param = (name: string) => (typeof sp[name] === "string" ? (sp[name] as string) : "");
+  const status = TABS.find((t) => t.value && t.value === param("status"))?.value ?? "";
+  const q = param("q").trim().slice(0, 80);
+  const requested = Number(param("page"));
 
-  const where: string[] = [];
+  const search: string[] = [];
   const binds: unknown[] = [];
-  if (status) {
-    where.push("status = ?");
-    binds.push(status);
-  }
   if (q) {
-    where.push("(name LIKE ? OR phone LIKE ? OR email LIKE ? OR car LIKE ? OR address LIKE ? OR service_label LIKE ?)");
+    search.push("(name LIKE ? OR phone LIKE ? OR email LIKE ? OR car LIKE ? OR address LIKE ? OR service_label LIKE ?)");
     binds.push(...Array(6).fill(`%${q}%`));
   }
+  const where = [...search, ...(status ? ["status = ?"] : [])];
   const w = where.length ? `WHERE ${where.join(" AND ")}` : "";
+  const allBinds = status ? [...binds, status] : binds;
 
-  const [rows, total, counts] = await Promise.all([
+  const [total, counts] = await Promise.all([
+    db.prepare(`SELECT COUNT(*) AS n FROM bookings ${w}`).bind(...allBinds).first<{ n: number }>(),
     db
-      .prepare(`SELECT * FROM bookings ${w} ORDER BY created_at DESC LIMIT ? OFFSET ?`)
-      .bind(...binds, PAGE, (page - 1) * PAGE)
-      .all<Booking>(),
-    db.prepare(`SELECT COUNT(*) AS n FROM bookings ${w}`).bind(...binds).first<{ n: number }>(),
-    db.prepare("SELECT status, COUNT(*) AS n FROM bookings GROUP BY status").all<{ status: string; n: number }>(),
+      .prepare(`SELECT status, COUNT(*) AS n FROM bookings ${search.length ? `WHERE ${search.join(" AND ")}` : ""} GROUP BY status`)
+      .bind(...binds)
+      .all<{ status: string; n: number }>(),
   ]);
-  const count = (s: string) => counts.results.find((c) => c.status === s)?.n ?? 0;
-  const all = counts.results.reduce((a, c) => a + c.n, 0);
-  const pages = Math.max(1, Math.ceil((total?.n ?? 0) / PAGE));
-  const href = (o: Record<string, string | number | undefined>) => {
+  const count = (s: string) =>
+    s ? counts.results.find((c) => c.status === s)?.n ?? 0 : counts.results.reduce((a, c) => a + c.n, 0);
+  const found = total?.n ?? 0;
+  const pages = Math.max(1, Math.ceil(found / PAGE));
+  const page = Math.min(Number.isSafeInteger(requested) && requested > 0 ? requested : 1, pages);
+  const rows = await db
+    .prepare(`SELECT * FROM bookings ${w} ORDER BY created_at DESC, id DESC LIMIT ? OFFSET ?`)
+    .bind(...allBinds, PAGE, (page - 1) * PAGE)
+    .all<Booking>();
+
+  const href = (o: { status?: string; q?: string; page?: number }) => {
     const p = new URLSearchParams();
-    const merged = { status, q, ...o };
-    Object.entries(merged).forEach(([k, v]) => v && p.set(k, String(v)));
-    const s = p.toString();
-    return `/login/bookings${s ? `?${s}` : ""}`;
+    const s = o.status ?? status;
+    const query = o.q ?? q;
+    if (s) p.set("status", s);
+    if (query) p.set("q", query);
+    if (o.page && o.page > 1) p.set("page", String(o.page));
+    const str = p.toString();
+    return `${PATH}${str ? `?${str}` : ""}`;
   };
 
   return (
-    <>
+    <div className="bookings-page">
       <div className="main__head">
-        <h1>Bookings</h1>
+        <div>
+          <h1>Bookings</h1>
+          <p className="main__hello">
+            {count("new")} new · {count("booked")} booked
+          </p>
+        </div>
       </div>
       {sp.deleted && <p className="flash">Request deleted.</p>}
-      <div className="toolbar bookings-toolbar">
-        <nav className="tabs" aria-label="Filter by status">
-          <Link href={href({ status: "", page: undefined })} aria-current={!status ? "true" : undefined}>
-            All<span>{all}</span>
+
+      <nav className="seg-tabs" aria-label="Filter by status">
+        {TABS.map((t) => (
+          <Link
+            key={t.label}
+            href={href({ status: t.value, page: 1 })}
+            aria-current={status === t.value ? "page" : undefined}
+            className={`seg-tabs__${t.value || "all"}`}
+          >
+            <span>{t.label}</span>
+            <b>{count(t.value)}</b>
           </Link>
-          {STATUSES.map((s) => (
-            <Link key={s.value} href={href({ status: s.value, page: undefined })} aria-current={status === s.value ? "true" : undefined}>
-              {s.label}
-              <span>{count(s.value)}</span>
-            </Link>
-          ))}
-        </nav>
-        <form className="search" action="/login/bookings" role="search">
-          {status && <input type="hidden" name="status" value={status} />}
-          <input type="search" name="q" defaultValue={q} placeholder="Search name, phone, car, postcode…" aria-label="Search requests" />
-          <button className="abtn abtn--ghost" type="submit">
-            Search
-          </button>
-        </form>
+        ))}
+      </nav>
+
+      <form className="lead-bar__search bookings-search" action={PATH} role="search" key={href({})}>
+        {status && <input type="hidden" name="status" value={status} />}
+        <SearchIcon />
+        <input type="search" name="q" defaultValue={q} placeholder="Search bookings…" aria-label="Search bookings" />
+        <button className="abtn" type="submit">Search</button>
+      </form>
+
+      <div className="request-results">
+        <p>
+          <strong>{found}</strong> {found === 1 ? "request" : "requests"}
+          {q && <> for &ldquo;{q}&rdquo;</>}
+          {pages > 1 && <span> · page {page} of {pages}</span>}
+        </p>
+        {q && <Link href={href({ q: "" })}>Clear search</Link>}
       </div>
-      <section className="panel">
-        <RequestRows items={rows.results} />
+
+      <section className="panel" aria-label="Bookings">
+        <LeadList items={rows.results} empty={q ? "No requests match this search." : EMPTY[status]} />
       </section>
-      {pages > 1 && (
-        <div className="form-a__row">
-          {page > 1 && (
-            <Link className="abtn abtn--ghost" href={href({ page: page - 1 })}>
-              ← Newer
-            </Link>
-          )}
-          <span className="main__hello">
-            Page {page} of {pages}
-          </span>
-          {page < pages && (
-            <Link className="abtn abtn--ghost" href={href({ page: page + 1 })}>
-              Older →
-            </Link>
-          )}
-        </div>
-      )}
-    </>
+      <Pager page={page} pages={pages} href={(n) => href({ page: n })} />
+    </div>
   );
 }
