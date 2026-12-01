@@ -12,6 +12,7 @@ const PATH = "/login/bookings";
 /** The tabs on this page, in order. "All" (no status) comes last. */
 const TABS = [
   { value: "new", label: "New" },
+  { value: "contacted", label: "Contacted" },
   { value: "booked", label: "Booked" },
   { value: "completed", label: "Completed" },
   { value: "cancelled", label: "Cancelled" },
@@ -20,6 +21,7 @@ const TABS = [
 
 const EMPTY: Record<string, string> = {
   new: "No new requests — you're all caught up.",
+  contacted: "No contacted leads yet.",
   booked: "Nothing booked in yet.",
   completed: "No completed jobs yet.",
   cancelled: "No cancelled requests.",
