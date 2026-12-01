@@ -1,0 +1,3 @@
+CREATE TABLE IF NOT EXISTS csv_leads (
+  booking_id INTEGER PRIMARY KEY REFERENCES bookings(id) ON DELETE CASCADE
+);

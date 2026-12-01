@@ -6,9 +6,10 @@ export type LeadQuery = {
   status: string;
   q: string;
   page: number;
+  source: "" | "csv";
 };
 
-/** Reads the leads filters (status, search, page) from search params, ignoring anything unknown. */
+/** Reads the leads filters (status, search, source, page) from search params, ignoring anything unknown. */
 export function parseLeadQuery(sp: Params | URLSearchParams): LeadQuery {
   const get = (name: string) => {
     const v = sp instanceof URLSearchParams ? sp.get(name) : sp[name];
@@ -17,6 +18,7 @@ export function parseLeadQuery(sp: Params | URLSearchParams): LeadQuery {
   const page = Number(get("page"));
   return {
     status: STATUSES.find((s) => s.value === get("status"))?.value ?? "",
+    source: get("source") === "csv" ? "csv" : "",
     q: get("q").trim().slice(0, 80),
     page: Number.isSafeInteger(page) && page > 0 ? page : 1,
   };
@@ -30,6 +32,7 @@ export function leadSql(f: LeadQuery, { withStatus = true } = {}) {
     where.push("status = ?");
     binds.push(f.status);
   }
+  if (f.source === "csv") where.push("id IN (SELECT booking_id FROM csv_leads)");
   if (f.q) {
     where.push("(name LIKE ? OR phone LIKE ? OR email LIKE ? OR car LIKE ? OR address LIKE ? OR service_label LIKE ? OR notes LIKE ?)");
     binds.push(...Array(7).fill(`%${f.q}%`));
@@ -45,7 +48,7 @@ export function leadSql(f: LeadQuery, { withStatus = true } = {}) {
 export function leadHref(path: string, f: LeadQuery, over: Partial<Record<keyof LeadQuery, string | number>> = {}) {
   const merged: Record<string, string | number> = { ...f, page: "", ...over };
   const p = new URLSearchParams();
-  for (const key of ["status", "q", "page"]) {
+  for (const key of ["status", "q", "source", "page"]) {
     const v = merged[key];
     if (v === "" || v === undefined || (key === "page" && Number(v) <= 1)) continue;
     p.set(key, String(v));

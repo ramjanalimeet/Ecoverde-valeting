@@ -40,7 +40,7 @@ export default async function Leads({ searchParams }: { searchParams: Promise<Re
     .bind(...binds, PAGE, (page - 1) * PAGE)
     .all<Booking>();
 
-  const filtered = Boolean(f.status || f.q);
+  const filtered = Boolean(f.status || f.q || f.source);
 
   return (
     <div className="leads-page">
@@ -61,6 +61,11 @@ export default async function Leads({ searchParams }: { searchParams: Promise<Re
       </div>
       {typeof sp.added === "string" && <p className="flash" role="status">Leads saved.</p>}
 
+      <nav className="chips" aria-label="Filter by lead source">
+        <Link href={leadHref(PATH, f, { source: "" })} aria-current={!f.source ? "true" : undefined}>All sources</Link>
+        <Link href={leadHref(PATH, f, { source: "csv" })} aria-current={f.source === "csv" ? "true" : undefined}>Imported from leads.csv</Link>
+      </nav>
+
       <div className="list-bar">
       <nav className="chips" aria-label="Filter by status">
         <Link href={leadHref(PATH, f, { status: "" })} aria-current={!f.status ? "true" : undefined}>
@@ -74,6 +79,7 @@ export default async function Leads({ searchParams }: { searchParams: Promise<Re
       </nav>
 
       <form className="lead-bar" action={PATH} role="search" key={leadHref(PATH, f)}>
+        {f.source && <input type="hidden" name="source" value={f.source} />}
         {f.status && <input type="hidden" name="status" value={f.status} />}
         <div className="lead-bar__search">
           <SearchIcon />
