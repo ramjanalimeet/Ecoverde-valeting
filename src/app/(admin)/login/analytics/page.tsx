@@ -140,7 +140,7 @@ export default async function Analytics({ searchParams }: { searchParams: Promis
           <h1>Analytics</h1>
           <span className="main__hello">Website &amp; booking insights</span>
         </div>
-        <nav className="chips an-range" aria-label="Date range">
+        <nav className="seg" aria-label="Date range">
           {RANGES.map((r) => (
             <Link key={r.key} href={`/login/analytics?range=${r.key}`} aria-current={r.key === range.key ? "true" : undefined}>
               {r.label}
@@ -230,7 +230,7 @@ export default async function Analytics({ searchParams }: { searchParams: Promis
       <section className="panel">
         <div className="panel__head">
           <h2>Visitors over time</h2>
-          <span className="main__hello">per {bucket}</span>
+          <span className="main__hello">for the selected period</span>
         </div>
         <div className="panel__body">
           {hasTraffic ? (

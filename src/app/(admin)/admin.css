@@ -1436,3 +1436,149 @@
     height: 38px;
   }
 }
+
+/* Analytics date range: small square buttons */
+.seg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.seg a {
+  padding: 6px 11px;
+  border: 1px solid var(--a-border);
+  border-radius: 8px;
+  background: #fff;
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+}
+.seg a[aria-current="true"] {
+  border-color: var(--deep);
+  background: var(--deep);
+  color: #fff;
+}
+
+/* Request detail */
+.req-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.req-head h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.req-head .main__hello {
+  margin-left: auto;
+}
+.req-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1.35fr);
+  gap: 14px;
+  align-items: start;
+}
+.req-table {
+  margin: 0;
+  padding: 4px 14px 10px;
+}
+.req-table > div {
+  display: grid;
+  grid-template-columns: 87px minmax(0, 1fr);
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--a-border);
+  font-size: 0.7rem;
+}
+.req-table dt {
+  color: var(--a-muted);
+}
+.req-table dd {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.req-table a {
+  color: var(--a-green);
+  text-decoration: none;
+}
+.req-side {
+  display: grid;
+  gap: 10px;
+}
+.req-side .panel {
+  margin-bottom: 0;
+}
+.req-review {
+  padding: 16px;
+}
+.req-review h2 {
+  margin: 0 0 6px;
+  font-family: var(--serif);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.req-review p {
+  margin: 0 0 10px;
+  font-size: 0.64rem;
+  line-height: 1.5;
+  color: var(--a-muted);
+}
+.req-review p:last-child {
+  margin: 8px 0 0;
+}
+.req-review strong {
+  color: var(--text);
+}
+.req-btn {
+  width: 100%;
+  height: 32px;
+}
+.req-review .req-btn {
+  height: 32px;
+}
+.req-btn--spam {
+  border-color: #f2c4bf;
+}
+.req-btn--spam:hover {
+  background: #fdf3f2;
+}
+.req-hint {
+  margin: -4px 0 0;
+  font-size: 0.62rem;
+  color: var(--a-muted);
+}
+.req-more {
+  margin-top: 6px;
+  font-size: 0.7rem;
+}
+.req-more summary {
+  color: var(--a-muted);
+  cursor: pointer;
+}
+.req-more[open] {
+  display: grid;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--a-border);
+  border-radius: 12px;
+  background: var(--a-card);
+}
+@media (max-width: 860px) {
+  .req-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .req-head {
+    flex-wrap: wrap;
+  }
+  .req-head .main__hello {
+    flex-basis: 100%;
+    margin: -4px 0 0;
+  }
+  .req-btn {
+    height: 44px;
+  }
+}
