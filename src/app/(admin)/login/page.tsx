@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getDB, getSetting, type Booking } from "@/lib/db";
-import { DbMissing, RequestRows } from "./ui";
+import { DbMissing } from "./ui";
+import { LeadList } from "./LeadList";
 import LoginScreen from "./LoginScreen";
 import { isAuthenticated } from "@/lib/auth";
 
@@ -52,12 +53,12 @@ export default async function LoginOrOverview() {
           <span>Completed</span>
         </div>
       </div>
-      <section className="panel">
+      <section className="panel latest">
         <div className="panel__head">
           <h2>Latest requests</h2>
           <Link href="/login/bookings">View all →</Link>
         </div>
-        <RequestRows items={latest.results} />
+        <LeadList items={latest.results} empty="No requests yet — they'll appear here as soon as someone uses the quote form." />
       </section>
     </>
   );

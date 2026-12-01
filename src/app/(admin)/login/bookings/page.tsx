@@ -87,26 +87,25 @@ export default async function Bookings({ searchParams }: { searchParams: Promise
       </div>
       {sp.deleted && <p className="flash">Request deleted.</p>}
 
-      <nav className="seg-tabs" aria-label="Filter by status">
-        {TABS.map((t) => (
-          <Link
-            key={t.label}
-            href={href({ status: t.value, page: 1 })}
-            aria-current={status === t.value ? "page" : undefined}
-            className={`seg-tabs__${t.value || "all"}`}
-          >
-            <span>{t.label}</span>
-            <b>{count(t.value)}</b>
-          </Link>
-        ))}
-      </nav>
-
-      <form className="lead-bar__search bookings-search" action={PATH} role="search" key={href({})}>
-        {status && <input type="hidden" name="status" value={status} />}
-        <SearchIcon />
-        <input type="search" name="q" defaultValue={q} placeholder="Search bookings…" aria-label="Search bookings" />
-        <button className="abtn" type="submit">Search</button>
-      </form>
+      <div className="list-bar">
+        <nav className="chips" aria-label="Filter by status">
+          {TABS.map((t) => (
+            <Link
+              key={t.label}
+              href={href({ status: t.value, page: 1 })}
+              aria-current={status === t.value ? "true" : undefined}
+            >
+              {t.label} <span>{count(t.value)}</span>
+            </Link>
+          ))}
+        </nav>
+        <form className="lead-bar__search" action={PATH} role="search" key={href({})}>
+          {status && <input type="hidden" name="status" value={status} />}
+          <SearchIcon />
+          <input type="search" name="q" defaultValue={q} placeholder="Search bookings…" aria-label="Search bookings" />
+          <button className="abtn" type="submit">Search</button>
+        </form>
+      </div>
 
       <div className="request-results">
         <p>
