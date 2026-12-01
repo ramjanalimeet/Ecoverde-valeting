@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { SITE } from "@/data/site";
 import { getDB, getEnv, getSetting } from "@/lib/db";
+import { savePhotos } from "@/lib/photos";
 import { serviceLabel, validatePhotos, validateQuote, type QuoteFields } from "@/lib/quote";
 
 export const runtime = "nodejs";
@@ -84,6 +85,9 @@ export async function POST(req: Request) {
       { status: 503 }
     );
   }
+
+  // Keep the photos for the dashboard too (best effort — the request is already saved).
+  await savePhotos(db, bookingId, photos);
 
   // 2) Email the business (with photos attached).
   const apiKey = await getEnv("RESEND_API_KEY");
