@@ -24,6 +24,14 @@
       "migrations_dir": "migrations"
     }
   ],
+  "r2_buckets": [
+    {
+      // Photos customers attach to quote requests, shown on the request page in the dashboard.
+      // Created automatically on deploy if it doesn't exist yet.
+      "binding": "PHOTOS",
+      "bucket_name": "ecoverde-photos"
+    }
+  ],
   "observability": {
     "enabled": true
   },

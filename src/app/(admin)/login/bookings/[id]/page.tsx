@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getDB, STATUSES, statusLabel, type Booking } from "@/lib/db";
 import { completeAndRequestReview, deleteBooking, setBookingStatus, updateBooking } from "../../actions";
+import { listPhotos, SHOWABLE } from "@/lib/photos";
 import { ConfirmSubmit, DbMissing, StatusPill, fmtDateTime } from "../../ui";
 
 export const metadata = { title: "Request" };
@@ -33,6 +34,11 @@ export default async function BookingDetail({
   if (b.message && !b.message_read) await db.prepare("UPDATE bookings SET message_read = 1 WHERE id = ?").bind(b.id).run();
 
   const review = sp.review ? REVIEW[sp.review] ?? REVIEW.failed : null;
+  const photos = await listPhotos(db, b.id).catch(() => []);
+  // Requests sent before photos were kept here only have them in the notification email.
+  const photoNote = photos.length
+    ? `${photos.length} — shown below`
+    : `${b.photos_count} — attached to the notification email`;
   const rows: [string, React.ReactNode][] = [
     ["Phone", b.phone ? <a href={`tel:${b.phone.replace(/[^\d+]/g, "")}`}>{b.phone}</a> : "—"],
     ["Email", b.email || "—"],
@@ -40,7 +46,7 @@ export default async function BookingDetail({
     ["Car", b.car || "—"],
     ["Pets", b.pets || "—"],
     ["Service", b.service_label],
-    ...(b.photos_count ? [["Photos", `${b.photos_count} — attached to the notification email`] as [string, React.ReactNode]] : []),
+    ...(b.photos_count || photos.length ? [["Photos", photoNote] as [string, React.ReactNode]] : []),
     ["Notes", b.message || "—"],
   ];
 
@@ -71,6 +77,29 @@ export default async function BookingDetail({
               </div>
             ))}
           </dl>
+          {photos.length > 0 && (
+            <div className="req-photos">
+              <h3>Photos</h3>
+              <ul>
+                {photos.map((p) => (
+                  <li key={p.id}>
+                    {SHOWABLE.has(p.type) ? (
+                      <a href={`/login/photos/${p.id}`} target="_blank" rel="noopener" title={p.name}>
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={`/login/photos/${p.id}`} alt={`Photo ${p.name} from ${b.name}`} loading="lazy" />
+                      </a>
+                    ) : (
+                      <a href={`/login/photos/${p.id}?download=1`} className="req-photos__file" title={p.name}>
+                        <span>{p.name.split(".").pop()?.toUpperCase()}</span>
+                        Download
+                      </a>
+                    )}
+                    <a className="req-photos__save" href={`/login/photos/${p.id}?download=1`}>Save</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </section>
 
         <div className="req-side">

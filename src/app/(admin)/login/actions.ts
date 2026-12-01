@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { destroySession, hashPassword, requireAuth, checkPassword } from "@/lib/auth";
 import { requireDB, setSetting, STATUSES, type Booking } from "@/lib/db";
 import { reviewEmail, reviewUrl, sendEmail } from "@/lib/email";
+import { deletePhotos } from "@/lib/photos";
 
 const now = () => new Date().toISOString();
 const str = (f: FormData, k: string, max = 5000) => String(f.get(k) ?? "").trim().slice(0, max);
@@ -60,6 +61,7 @@ export async function deleteBooking(form: FormData) {
   await requireAuth();
   const id = Number(form.get("id"));
   const db = await requireDB();
+  await deletePhotos(db, id);
   await db.prepare("DELETE FROM bookings WHERE id = ?").bind(id).run();
   revalidatePath("/login", "layout");
   redirect("/login/bookings?deleted=1");
