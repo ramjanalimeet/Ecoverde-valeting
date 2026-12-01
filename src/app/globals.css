@@ -2550,12 +2550,12 @@ textarea:where(:not(.lv *)) {
   align-items: center;
   gap: 5px;
   padding: 3px 0;
-  color: rgba(255, 255, 255, 0.82);
-  font-weight: 600;
+  /* same as the "Ladbroke Grove (W10) →" links under Get In Touch */
+  color: var(--green-light) !important;
+  font-weight: 700;
 }
 .ft__legal a:hover:where(:not(.lv *)) {
-  color: #fff;
-  text-decoration: underline;
+  color: #fff !important;
 }
 .ft__legal svg:where(:not(.lv *)) {
   flex-shrink: 0;
