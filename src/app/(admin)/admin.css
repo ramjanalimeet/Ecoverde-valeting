@@ -941,35 +941,6 @@
   height: 15px;
 }
 
-/* Stats: one card split into columns */
-.lead-stats {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin-bottom: 14px;
-  border: 1px solid var(--a-border);
-  border-radius: 14px;
-  background: var(--a-card);
-}
-.lead-stats > div {
-  padding: 12px 18px;
-}
-.lead-stats > div + div {
-  border-left: 1px solid var(--a-border);
-}
-.lead-stats strong {
-  display: block;
-  font-family: var(--serif);
-  font-size: 1.35rem;
-  font-weight: 600;
-  line-height: 1.15;
-  color: var(--deep);
-}
-.lead-stats span {
-  display: block;
-  margin-top: 2px;
-  font-size: 0.68rem;
-  color: var(--a-muted);
-}
 
 /* Round pill filters (used across the dashboard) */
 .chips {
@@ -1084,68 +1055,6 @@
   outline: none;
   border-color: var(--green-bright);
   box-shadow: 0 0 0 3px rgba(44, 165, 111, 0.16);
-}
-.lead-bar__more {
-  display: contents;
-}
-.lead-bar__more summary {
-  position: relative;
-  min-height: 36px;
-  padding: 0 14px;
-  border-radius: 999px;
-  list-style: none;
-}
-.lead-bar__more summary::-webkit-details-marker {
-  display: none;
-}
-.lead-bar__more summary svg {
-  width: 15px;
-  height: 15px;
-}
-.lead-bar__more[open] summary {
-  border-color: var(--deep);
-  background: var(--deep);
-  color: #fff;
-}
-.lead-bar__count {
-  display: inline-grid;
-  place-items: center;
-  min-width: 18px;
-  height: 18px;
-  padding: 0 5px;
-  border-radius: 999px;
-  background: var(--a-green);
-  font-size: 0.62rem;
-  color: #fff;
-}
-.lead-bar__more[open] .lead-bar__count {
-  background: var(--green-bright);
-}
-.lead-bar__fields {
-  flex: 1 1 100%;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
-  align-items: end;
-  gap: 10px;
-  padding: 12px;
-  border: 1px solid var(--a-border);
-  border-radius: 14px;
-  background: #fff;
-}
-.lead-bar__fields label {
-  display: grid;
-  gap: 5px;
-  font-size: 0.66rem;
-  font-weight: 700;
-  color: var(--a-muted);
-}
-.lead-bar__btns {
-  display: flex;
-  gap: 6px;
-}
-.lead-bar__btns .abtn {
-  min-height: 36px;
-  border-radius: 10px;
 }
 .request-results {
   display: flex;
@@ -1366,18 +1275,6 @@
   }
 }
 
-@media (max-width: 860px) {
-  .lead-bar__fields {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .lead-bar__btns {
-    grid-column: 1 / -1;
-  }
-  .lead-bar__btns .abtn {
-    flex: 1;
-  }
-}
-
 @media (max-width: 640px) {
   .main__head > .main__hello {
     flex-basis: 100%;
@@ -1419,20 +1316,6 @@
     display: none;
   }
 
-  .lead-stats {
-    margin-bottom: 12px;
-  }
-  .lead-stats > div {
-    padding: 10px 4px;
-    text-align: center;
-  }
-  .lead-stats strong {
-    font-size: 1.2rem;
-  }
-  .lead-stats span {
-    font-size: 0.6rem;
-    line-height: 1.25;
-  }
 
   /* Pills run edge to edge and scroll sideways */
   .chips,
@@ -1468,36 +1351,12 @@
     flex: 1 1 0;
     margin-left: 0;
   }
-  .lead-bar__more summary {
-    width: 44px;
-    min-height: 44px;
-    padding: 0;
-    border-radius: 12px;
-  }
-  .lead-bar__label {
-    display: none;
-  }
-  .lead-bar__count {
-    position: absolute;
-    top: -6px;
-    right: -6px;
-    min-width: 20px;
-    height: 20px;
-    border: 2px solid var(--a-bg);
-  }
   .list-bar :is(input, select) {
     min-height: 44px;
     font-size: 16px; /* stops iOS zooming into the field */
   }
   .list-bar input[type="search"] {
     border-radius: 12px;
-  }
-  .lead-bar__fields {
-    padding: 12px;
-    box-shadow: 0 8px 24px -18px rgba(13, 66, 48, 0.5);
-  }
-  .lead-bar__btns .abtn {
-    min-height: 44px;
   }
 
   /* Leads become separate compact cards */

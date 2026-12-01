@@ -20,7 +20,6 @@ const Car = icon("M5 16H3v-4l2-5h14l2 5v4h-2M5 16a2 2 0 1 0 4 0 2 2 0 1 0-4 0M15
 const Chat = icon("M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z");
 
 export const SearchIcon = icon("M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4");
-export const FilterIcon = icon("M4 6h16M7 12h10M10 18h4");
 export const DownloadIcon = icon("M12 4v11M7 10l5 5 5-5M5 20h14");
 
 const tel = (phone: string) => phone.replace(/[^\d+]/g, "");
