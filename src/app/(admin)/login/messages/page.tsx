@@ -19,12 +19,6 @@ export default async function Messages({ searchParams }: { searchParams: Promise
        ORDER BY created_at DESC LIMIT 100`
     )
     .all<Booking>();
-  const counts = await db
-    .prepare(
-      `SELECT COUNT(*) AS total, SUM(CASE WHEN message_read = 0 THEN 1 ELSE 0 END) AS unread
-       FROM bookings WHERE message IS NOT NULL AND message != ''`
-    )
-    .first<{ total: number; unread: number | null }>();
 
   return (
     <>
@@ -32,14 +26,16 @@ export default async function Messages({ searchParams }: { searchParams: Promise
         <h1>Messages</h1>
         <span className="main__hello">Notes customers added to their quote request</span>
       </div>
-      <nav className="chips" aria-label="Filter messages">
-        <Link href="/login/messages" aria-current={!unreadOnly ? "true" : undefined}>
-          All <span>{counts?.total ?? 0}</span>
-        </Link>
-        <Link href="/login/messages?filter=unread" aria-current={unreadOnly ? "true" : undefined}>
-          Unread <span>{counts?.unread ?? 0}</span>
-        </Link>
-      </nav>
+      <div className="toolbar">
+        <nav className="tabs">
+          <Link href="/login/messages" aria-current={!unreadOnly ? "true" : undefined}>
+            All
+          </Link>
+          <Link href="/login/messages?filter=unread" aria-current={unreadOnly ? "true" : undefined}>
+            Unread
+          </Link>
+        </nav>
+      </div>
       <section className="panel">
         {rows.results.length === 0 ? (
           <div className="empty-state">{unreadOnly ? "You're all caught up." : "No messages yet."}</div>

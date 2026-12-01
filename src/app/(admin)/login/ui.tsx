@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { statusLabel, type Booking } from "@/lib/db";
 import type { SVGProps } from "react";
 
 type P = SVGProps<SVGSVGElement>;
@@ -104,5 +106,30 @@ export function DbMissing() {
     </div>
   );
 }
+
+export function RequestRows({ items }: { items: Booking[] }) {
+  if (!items.length) return <div className="empty-state">No requests yet — they&apos;ll appear here as soon as someone uses the quote form.</div>;
+  return (
+    <ul className="rows">
+      {items.map((b) => (
+        <li key={b.id}>
+          <Link href={`/login/bookings/${b.id}`} className="row">
+            <span className="row__date">
+              {fmtDate(b.created_at)} ·
+              <br />
+              {fmtTime(b.created_at)}
+            </span>
+            <span className="row__main">
+              <strong>{b.name}</strong>
+              {[b.car, b.service_label].filter(Boolean).join(" · ")}
+            </span>
+            <StatusPill status={b.status} label={statusLabel(b.status)} />
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 
 export { default as ConfirmSubmit } from "./ConfirmSubmit";
