@@ -2558,6 +2558,19 @@ textarea:where(:not(.lv *)) {
 .ft__copy {
   color: rgba(255, 255, 255, 0.55);
 }
+/* Desktop: copyright on the left, policy links on the right, one row */
+@media (min-width: 761px) {
+  .ft__bottom {
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    text-align: left;
+  }
+  .ft__legal {
+    justify-content: flex-end;
+  }
+}
 .ft :focus-visible:where(:not(.lv *)) {
   outline-color: var(--green-light);
 }
