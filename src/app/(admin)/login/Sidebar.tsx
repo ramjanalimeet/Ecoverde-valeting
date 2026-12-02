@@ -21,20 +21,6 @@ const NAV = [
 export default function Shell({ children, counts }: { children: ReactNode; counts: { newBookings: number; unread: number } }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [mail, setMail] = useState(0);
-  useEffect(() => {
-    let active = true;
-    const refresh = async () => {
-      if (document.visibilityState !== "visible") return;
-      try {
-        const response = await fetch("/api/admin/mail-unread");
-        if (response.ok && active) setMail((await response.json()).count);
-      } catch { /* Keep the last count while offline. */ }
-    };
-    void refresh();
-    const timer = window.setInterval(refresh, 30000);
-    return () => { active = false; window.clearInterval(timer); };
-  }, [pathname]);
   useEffect(() => setOpen(false), [pathname]);
 
   const active = (href: string) => (href === "/login" ? pathname === href : pathname.startsWith(href));
@@ -53,7 +39,7 @@ export default function Shell({ children, counts }: { children: ReactNode; count
           <ul>
             {NAV.map((n) => {
               const Icon = DashIcons[n.icon];
-              const badge = n.icon === "emails" ? mail : "badge" in n ? counts[n.badge] : 0;
+              const badge = "badge" in n ? counts[n.badge] : 0;
               return (
                 <li key={n.href}>
                   <Link href={n.href} aria-current={active(n.href) ? "page" : undefined}>
@@ -88,7 +74,7 @@ export default function Shell({ children, counts }: { children: ReactNode; count
             <strong>ecoverde</strong>
           </Link>
           <button type="button" className="mtop__menu" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen((o) => !o)}>
-            <DashIcons.menu /> Menu {mail > 0 && <span className="mail-counter" aria-label={`${mail} unread email conversations`}>{mail}</span>}
+            <DashIcons.menu /> Menu
           </button>
         </header>
         <div className="main__body">{children}</div>

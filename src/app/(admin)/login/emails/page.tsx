@@ -1,77 +1,87 @@
 import Link from "next/link";
 import { requireAuth } from "@/lib/auth";
-import { EMAILS, MAILBOX, isMailId, mailboxFolders, resendInbox, threads, unreadThreads, type Draft, type MailList } from "@/lib/inbox";
-import { fmtDateTime } from "../ui";
-import Refresh from "./Refresh";
+import { getDB, getEnv, type EmailLog } from "@/lib/db";
+import { quoteConfirmation, quoteNotification, recentDeliveryStates, reviewEmail, reviewUrl } from "@/lib/email";
+import { StatusPill, fmtDateTime } from "../ui";
 
-const folders = [...mailboxFolders, "drafts", "all"] as const;
-type Params = Record<string, string | string[] | undefined>;
+export const metadata = { title: "Emails" };
 
-export default async function Inbox({ searchParams }: { searchParams: Promise<Params> }) {
+export default async function Emails() {
   await requireAuth();
-  const params = await searchParams;
-  const field = (name: string) => typeof params[name] === "string" ? params[name] as string : "";
-  const folder = folders.find((value) => value === field("folder")) ?? "inbox";
-  const q = field("q").trim().slice(0, 256).split(/\s+/).slice(0,32).join(" ");
-  const to = field("to").slice(0,254);
-  const after = isMailId(field("after")) ? field("after") : "";
-  const query = new URLSearchParams({limit:"25"});
-  if (after) query.set("after",after);
-  if (folder !== "drafts") {
-    query.set("folders",folder === "all" ? "inbox,sent,archive" : folder);
-    if (q) query.set("query", q);
-  }
-  const [unread, result] = await Promise.all([
-    unreadThreads(),
-    (folder === "drafts"
-      ? resendInbox<MailList<Draft>>(`/drafts?${query}`)
-      : threads(query)).catch(() => null),
-  ]);
-  const href = (changes: Record<string,string>) => {
-    const merged = new URLSearchParams();
-    for (const [key, value] of Object.entries({ folder, q, to, ...changes })) if (value) merged.set(key,value);
-    return `${EMAILS}?${merged}`;
-  };
-  return <div className="mailbox">
-    <Refresh />
-    <div className="main__head mail-head">
-      <div><h1>Emails</h1><p className="mail-subtle">{MAILBOX}</p></div>
-      <div className="mail-actions">
-        <Link className="abtn abtn--ghost" href={`${EMAILS}/activity`}>Activity & templates</Link>
-        <Link className="abtn" href={`${EMAILS}/compose${to ? `?to=${encodeURIComponent(to)}` : ""}`}>+ New email</Link>
+  const db = await getDB();
+  const templates = [
+    { title: "New enquiry notification", html: quoteNotification([["Name", "Sarah"], ["Vehicle", "Volkswagen Golf"], ["Service", "Mini / Full Valet"]], "https://ecoverdevaleting.co.uk/login/bookings").html },
+    { title: "Customer enquiry confirmation", html: quoteConfirmation("Mini / Full Valet").html },
+    { title: "Review request", html: reviewEmail("Sarah", await reviewUrl()).html },
+  ];
+  const key = await getEnv("RESEND_API_KEY");
+  const log = db ? (await db.prepare("SELECT * FROM email_log ORDER BY created_at DESC LIMIT 50").all<EmailLog>()).results : [];
+
+  const delivery = key && log.some((e) => e.resend_id) ? await recentDeliveryStates(key) : new Map<string, string>();
+
+  return (
+    <>
+      <div className="main__head">
+        <h1>Emails</h1>
+        <span className="main__hello">The templates currently in use (preview only)</span>
       </div>
-    </div>
-    {field("notice") === "sent" && <p className="flash" role="status">Email sent.</p>}
-    {field("notice") === "draft" && <p className="flash" role="status">Draft saved.</p>}
-    <nav className="chips mail-folders" aria-label="Email folders">
-      {folders.map((name) => <Link key={name} href={href({folder:name,q:""})} aria-current={folder === name ? "true" : undefined}>
-        {name === "all" ? "All mail" : name.charAt(0).toUpperCase() + name.slice(1)}
-        {name === "inbox" && unread.length > 0 && <span className="mail-counter">{unread.length}{unread.length === 100 ? "+" : ""}</span>}
-      </Link>)}
-    </nav>
-    {folder !== "drafts" && <form className="lead-bar mail-search" action={EMAILS} role="search" key={href({})}>
-      <input type="hidden" name="folder" value={folder} />
-      {to && <input type="hidden" name="to" value={to} />}
-      <div className="lead-bar__search"><input type="search" name="q" defaultValue={q} placeholder="Search email" aria-label="Search email" /><button className="abtn" type="submit">Search</button></div>
-    </form>}
-    <section className="panel" aria-label="Messages">
-      {!result ? <p className="empty-state">The mailbox is temporarily unavailable. Refresh to try again.</p>
-        : !result.data.length ? <p className="empty-state">{q && folder !== "drafts" ? "No conversations match this search." : "No messages in this folder."}</p>
-        : <ul className="mail-list">{result.data.map((item) => {
-          const draft = !("from" in item);
-          return <li key={item.id}>
-            <Link href={draft ? `${EMAILS}/compose?draft=${item.id}` : `${EMAILS}/thread/${item.id}`} prefetch={false}
-              className={draft || item.read ? "" : "mail-list__unread"}>
-              <span className="mail-list__sender">{draft ? item.to?.join(", ") || "Draft" : item.folder === "sent" ? item.to?.join(", ") : item.from}</span>
-              <span className="mail-list__subject">{item.subject || "(No subject)"} {(!draft && item.has_attachment) ? <small> · Attachment</small> : null}</span>
-              {!draft && <time dateTime={item.received_at}>{fmtDateTime(item.received_at)}</time>}
-            </Link>
-          </li>;
-        })}</ul>}
-    </section>
-    {(after || result?.has_more) && <div className="mail-actions mail-pagination">
-      {after && <Link className="abtn abtn--ghost" href={href({})}>First page</Link>}
-      {result?.has_more && <Link className="abtn abtn--ghost" href={href({after:result.data.at(-1)?.id ?? ""})}>Next page →</Link>}
-    </div>}
-  </div>;
+      {!key && (
+        <p className="flash flash--err">
+          Email sending isn&apos;t switched on yet — add the <code>RESEND_API_KEY</code> secret on the Cloudflare Worker.
+        </p>
+      )}
+      {templates.map(({ title, html }) => (
+        <section className="panel" key={title}>
+          <div className="panel__head"><h2>{title}</h2></div>
+          <div className="panel__body">
+            <div className="email-prev">
+              <iframe title={title} srcDoc={html} sandbox="" loading="lazy" />
+            </div>
+          </div>
+        </section>
+      ))}
+
+      <section className="panel">
+        <div className="panel__head">
+          <h2>Recently sent</h2>
+        </div>
+        {log.length === 0 ? (
+          <div className="empty-state">No emails sent yet.</div>
+        ) : (
+          <div className="tbl-wrap">
+            <table className="tbl">
+              <thead>
+                <tr>
+                  <th>When</th>
+                  <th>Subject</th>
+                  <th>To</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {log.map((e) => {
+                  const state = (e.resend_id && delivery.get(e.resend_id)) || e.status;
+                  const label = state === "sent" || state === "queued" ? "Accepted" : state.replaceAll("_", " ");
+                  const tone = state === "delivered" ? "sent" : ["bounced", "failed", "suppressed", "complained"].includes(state) ? "failed" : "skipped";
+                  return (
+                  <tr key={e.id}>
+                    <td>{fmtDateTime(e.created_at)}</td>
+                    <td>
+                      {e.booking_id ? <Link href={`/login/bookings/${e.booking_id}`}>{e.subject}</Link> : e.subject}
+                      {e.error && <div className="main__hello">{e.error}</div>}
+                    </td>
+                    <td>{e.to_addr}</td>
+                    <td>
+                      <StatusPill status={tone} label={label.charAt(0).toUpperCase() + label.slice(1)} />
+                    </td>
+                  </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+    </>
+  );
 }

@@ -1,7 +1,6 @@
 import Link from "next/link";
 import type { SVGProps } from "react";
 import { statusLabel, type Booking } from "@/lib/db";
-import { inboxLink, mailboxAddress } from "@/lib/inbox";
 import { fmtDate, fmtTime, StatusPill } from "./ui";
 
 type P = SVGProps<SVGSVGElement>;
@@ -26,13 +25,12 @@ export const DownloadIcon = icon("M12 4v11M7 10l5 5 5-5M5 20h14");
 const tel = (phone: string) => phone.replace(/[^\d+]/g, "");
 
 /** Card-style list of leads/bookings: a table-like row on desktop, a stacked card on phones. */
-export function LeadList({ items, empty, mailCounts = {} }: { items: Booking[]; empty: React.ReactNode; mailCounts?: Record<string, number> }) {
+export function LeadList({ items, empty }: { items: Booking[]; empty: React.ReactNode }) {
   if (!items.length) return <div className="empty-state">{empty}</div>;
   return (
     <ul className="leads">
       {items.map((b) => {
         const unread = Boolean(b.message) && !b.message_read;
-        const mailUnread = b.email ? mailCounts[mailboxAddress(b.email)] ?? 0 : 0;
         return (
           <li key={b.id} className="lrow">
             <div className="lrow__who">
@@ -46,17 +44,15 @@ export function LeadList({ items, empty, mailCounts = {} }: { items: Booking[]; 
             <div className="lrow__contact">
               {b.phone && (
                 <a href={`tel:${tel(b.phone)}`} className="lrow__call" aria-label={`Call ${b.name} on ${b.phone}`} title={b.phone}>
-                  <Phone /><span className="lrow__action-label">{b.phone}</span>
+                  <Phone />
                 </a>
               )}
               {b.email && (
-                <Link href={inboxLink(b.email)} prefetch={false} className="lrow__mail" aria-label={`Email ${b.name}${mailUnread ? `, ${mailUnread} unread` : ""}`} title={b.email}>
-                  <Mail /><span className="lrow__action-label">Email</span>
-                  {mailUnread > 0 && <span className="mail-counter">{mailUnread}</span>}
-                </Link>
+                <a href={`mailto:${b.email}`} className="lrow__mail" aria-label={`Email ${b.name}`} title={b.email}>
+                  <Mail />
+                </a>
               )}
             </div>
-            <Link className="lrow__details abtn" href={`/login/bookings/${b.id}`}>View Details →</Link>
             <div className="lrow__job">
               <span className="lrow__service">{b.service_label}</span>
               {b.car && (

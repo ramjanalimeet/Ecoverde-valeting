@@ -9,7 +9,6 @@ const nextConfig: NextConfig = {
     unoptimized: true,
   },
   poweredByHeader: false,
-  experimental: { serverActions: { bodySizeLimit: "6mb" } },
   // The dashboard now lives at /login — keep old links (incl. notification emails) working.
   async redirects() {
     return [

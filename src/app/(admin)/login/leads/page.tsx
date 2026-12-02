@@ -1,4 +1,3 @@
-import { unreadByAddress, unreadThreads } from "@/lib/inbox";
 import { requireAuth } from "@/lib/auth";
 import Link from "next/link";
 import { getDB, STATUSES, type Booking } from "@/lib/db";
@@ -24,13 +23,12 @@ export default async function Leads({ searchParams }: { searchParams: Promise<Re
   // Tab counts respect every filter except the status itself.
   const tabSql = leadSql(f, { withStatus: false });
 
-  const [total, counts, unreadMail] = await Promise.all([
+  const [total, counts] = await Promise.all([
     db.prepare(`SELECT COUNT(*) AS n FROM bookings ${where}`).bind(...binds).first<{ n: number }>(),
     db
       .prepare(`SELECT status, COUNT(*) AS n FROM bookings ${tabSql.where} GROUP BY status`)
       .bind(...tabSql.binds)
       .all<{ status: string; n: number }>(),
-    unreadThreads(),
   ]);
   const count = (s: string) => counts.results.find((c) => c.status === s)?.n ?? 0;
   const tabAll = counts.results.reduce((a, c) => a + c.n, 0);
@@ -102,7 +100,6 @@ export default async function Leads({ searchParams }: { searchParams: Promise<Re
 
       <section className="panel" aria-label="Leads">
         <LeadList
-          mailCounts={unreadByAddress(unreadMail)}
           items={rows.results}
           empty={filtered ? "No leads match these filters." : "No leads yet — add one or wait for the quote form."}
         />
