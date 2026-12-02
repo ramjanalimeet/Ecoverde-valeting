@@ -92,10 +92,10 @@ export async function POST(req: Request) {
   const to = (await getSetting("notify_email")) || (await getEnv("QUOTE_TO_EMAIL")) || SITE.email;
   const from = (await getEnv("QUOTE_FROM_EMAIL")) || "Ecoverde Website <quotes@ecoverdevaleting.co.uk>";
   const subject = `New quote request — ${fields.name} (${fields.car}, ${label})`;
-  const logEmail = async (status: string, error?: string) => {
+  const logEmail = async (status: string, error?: string, resendId?: string) => {
     await db
-      .prepare("INSERT INTO email_log (booking_id, to_addr, subject, status, error) VALUES (?, ?, ?, ?, ?)")
-      .bind(bookingId, to, subject, status, error ?? null)
+      .prepare("INSERT INTO email_log (booking_id, to_addr, subject, status, error, resend_id) VALUES (?, ?, ?, ?, ?, ?)")
+      .bind(bookingId, to, subject, status, error ?? null, resendId ?? null)
       .run()
       .catch((e: unknown) => console.error("[quote] email log failed", e));
   };
@@ -139,7 +139,8 @@ export async function POST(req: Request) {
         }),
       });
       if (!res.ok) throw new Error(`Resend ${res.status}: ${(await res.text()).slice(0, 300)}`);
-      await logEmail("sent");
+      const { id } = await res.json() as { id?: string };
+      await logEmail("sent", undefined, id);
     } catch (e) {
       console.error("[quote] email send failed", e);
       await logEmail("failed", e instanceof Error ? e.message : String(e));

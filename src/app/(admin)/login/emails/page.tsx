@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { requireAuth } from "@/lib/auth";
 import { getDB, getEnv, type EmailLog } from "@/lib/db";
-import { quoteConfirmation, quoteNotification, reviewEmail, reviewUrl } from "@/lib/email";
+import { quoteConfirmation, quoteNotification, recentDeliveryStates, reviewEmail, reviewUrl } from "@/lib/email";
 import { StatusPill, fmtDateTime } from "../ui";
 
 export const metadata = { title: "Emails" };
@@ -14,8 +14,10 @@ export default async function Emails() {
     { title: "Customer enquiry confirmation", html: quoteConfirmation("Mini / Full Valet").html },
     { title: "Review request", html: reviewEmail("Sarah", await reviewUrl()).html },
   ];
-  const hasKey = Boolean(await getEnv("RESEND_API_KEY"));
+  const key = await getEnv("RESEND_API_KEY");
   const log = db ? (await db.prepare("SELECT * FROM email_log ORDER BY created_at DESC LIMIT 50").all<EmailLog>()).results : [];
+
+  const delivery = key && log.some((e) => e.resend_id) ? await recentDeliveryStates(key) : new Map<string, string>();
 
   return (
     <>
@@ -23,7 +25,7 @@ export default async function Emails() {
         <h1>Emails</h1>
         <span className="main__hello">The templates currently in use (preview only)</span>
       </div>
-      {!hasKey && (
+      {!key && (
         <p className="flash flash--err">
           Email sending isn&apos;t switched on yet — add the <code>RESEND_API_KEY</code> secret on the Cloudflare Worker.
         </p>
@@ -57,7 +59,11 @@ export default async function Emails() {
                 </tr>
               </thead>
               <tbody>
-                {log.map((e) => (
+                {log.map((e) => {
+                  const state = (e.resend_id && delivery.get(e.resend_id)) || e.status;
+                  const label = state === "sent" || state === "queued" ? "Accepted" : state.replaceAll("_", " ");
+                  const tone = state === "delivered" ? "sent" : ["bounced", "failed", "suppressed", "complained"].includes(state) ? "failed" : "skipped";
+                  return (
                   <tr key={e.id}>
                     <td>{fmtDateTime(e.created_at)}</td>
                     <td>
@@ -66,10 +72,11 @@ export default async function Emails() {
                     </td>
                     <td>{e.to_addr}</td>
                     <td>
-                      <StatusPill status={e.status} />
+                      <StatusPill status={tone} label={label.charAt(0).toUpperCase() + label.slice(1)} />
                     </td>
                   </tr>
-                ))}
+                  );
+                })}
               </tbody>
             </table>
           </div>

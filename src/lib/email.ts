@@ -5,7 +5,7 @@ const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 
 /** Where "Leave us a Google review" points. Set GOOGLE_REVIEW_URL on the Worker to your Google "write a review" link. */
 export async function reviewUrl() {
-  return (await getEnv("GOOGLE_REVIEW_URL")) || "https://www.google.com/search?q=Ecoverde+Valeting+Service+reviews";
+  return (await getEnv("GOOGLE_REVIEW_URL")) || "https://search.google.com/local/writereview?placeid=ChIJv4mdCykNdkgRBMaDLJ9M0Cw";
 }
 
 function emailLayout(content: string) {
@@ -56,10 +56,10 @@ export async function sendEmail(opts: { to: string; subject: string; html: strin
   const db = await getDB();
   const key = await getEnv("RESEND_API_KEY");
   const from = opts.from || `Ecoverde Valeting <${SITE.email}>`;
-  const log = async (status: string, error?: string) =>
+  const log = async (status: string, error?: string, resendId?: string) =>
     db
-      ?.prepare("INSERT INTO email_log (booking_id, to_addr, subject, status, error) VALUES (?, ?, ?, ?, ?)")
-      .bind(opts.bookingId ?? null, opts.to, opts.subject, status, error ?? null)
+      ?.prepare("INSERT INTO email_log (booking_id, to_addr, subject, status, error, resend_id) VALUES (?, ?, ?, ?, ?, ?)")
+      .bind(opts.bookingId ?? null, opts.to, opts.subject, status, error ?? null, resendId ?? null)
       .run()
       .catch(() => {});
   if (!key) {
@@ -73,10 +73,34 @@ export async function sendEmail(opts: { to: string; subject: string; html: strin
       body: JSON.stringify({ from, to: [opts.to], reply_to: opts.replyTo || SITE.email, subject: opts.subject, html: opts.html, text: opts.text }),
     });
     if (!res.ok) throw new Error(`Resend ${res.status}: ${(await res.text()).slice(0, 300)}`);
-    await log("sent");
+    const { id } = await res.json() as { id?: string };
+    await log("sent", undefined, id);
     return "sent" as const;
   } catch (e) {
     await log("failed", e instanceof Error ? e.message : String(e));
     return "failed" as const;
   }
+}
+
+
+/** Fetch current delivery states with a single Resend request for the email log. */
+export async function recentDeliveryStates(key: string) {
+  const status = new Map<string, string>();
+  try {
+    const endpoint = new URL((await getEnv("RESEND_API_URL")) || "https://api.resend.com/emails");
+    endpoint.searchParams.set("limit", "100");
+    const response = await fetch(endpoint, {
+      headers: { Authorization: `Bearer ${key}` },
+      cache: "no-store",
+      signal: AbortSignal.timeout(4000),
+    });
+    if (!response.ok) return status;
+    const result = await response.json() as { data?: { id: string; last_event?: string }[] };
+    for (const item of result.data ?? []) {
+      if (item.last_event) status.set(item.id, item.last_event.replace(/^email\./, ""));
+    }
+  } catch {
+    // The log remains usable with its locally recorded status.
+  }
+  return status;
 }

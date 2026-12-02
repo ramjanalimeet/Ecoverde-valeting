@@ -99,6 +99,7 @@ export type EmailLog = {
   created_at: string;
   booking_id: number | null;
   to_addr: string;
+  resend_id: string | null;
   subject: string;
   status: string;
   error: string | null;
