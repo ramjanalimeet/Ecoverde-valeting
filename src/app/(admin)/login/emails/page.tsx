@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { requireAuth } from "@/lib/auth";
 import { getDB, getEnv, type EmailLog } from "@/lib/db";
-import { reviewEmail, reviewUrl } from "@/lib/email";
+import { quoteConfirmation, quoteNotification, reviewEmail, reviewUrl } from "@/lib/email";
 import { StatusPill, fmtDateTime } from "../ui";
 
 export const metadata = { title: "Emails" };
@@ -9,7 +9,11 @@ export const metadata = { title: "Emails" };
 export default async function Emails() {
   await requireAuth();
   const db = await getDB();
-  const preview = reviewEmail("Sarah", await reviewUrl());
+  const templates = [
+    { title: "New enquiry notification", html: quoteNotification([["Name", "Sarah"], ["Vehicle", "Volkswagen Golf"], ["Service", "Mini / Full Valet"]], "https://ecoverdevaleting.co.uk/login/bookings").html },
+    { title: "Customer enquiry confirmation", html: quoteConfirmation("Mini / Full Valet").html },
+    { title: "Review request", html: reviewEmail("Sarah", await reviewUrl()).html },
+  ];
   const hasKey = Boolean(await getEnv("RESEND_API_KEY"));
   const log = db ? (await db.prepare("SELECT * FROM email_log ORDER BY created_at DESC LIMIT 50").all<EmailLog>()).results : [];
 
@@ -24,16 +28,16 @@ export default async function Emails() {
           Email sending isn&apos;t switched on yet — add the <code>RESEND_API_KEY</code> secret on the Cloudflare Worker.
         </p>
       )}
-      <section className="panel">
-        <div className="panel__head">
-          <h2>Review request — sent when you click &ldquo;Complete &amp; request review&rdquo;</h2>
-        </div>
-        <div className="panel__body">
-          <div className="email-prev">
-            <iframe title="Review request email preview" srcDoc={preview.html} sandbox="" loading="lazy" />
+      {templates.map(({ title, html }) => (
+        <section className="panel" key={title}>
+          <div className="panel__head"><h2>{title}</h2></div>
+          <div className="panel__body">
+            <div className="email-prev">
+              <iframe title={title} srcDoc={html} sandbox="" loading="lazy" />
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      ))}
 
       <section className="panel">
         <div className="panel__head">

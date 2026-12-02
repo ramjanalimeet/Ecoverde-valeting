@@ -1,4 +1,4 @@
-import { PRIMARY_PHONE, SITE } from "@/data/site";
+import { SITE } from "@/data/site";
 import { getDB, getEnv } from "./db";
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
@@ -8,40 +8,54 @@ export async function reviewUrl() {
   return (await getEnv("GOOGLE_REVIEW_URL")) || "https://www.google.com/search?q=Ecoverde+Valeting+Service+reviews";
 }
 
-/** The review-request email (HTML + text). Also used for the dashboard preview. */
-export function reviewEmail(firstName: string, url: string) {
-  const name = esc(firstName || "there");
-  const site = SITE.url.replace(/^https?:\/\//, "");
-  const html = `<!doctype html><html><body style="margin:0;padding:24px;background:#f4f7f5;font-family:Arial,Helvetica,sans-serif;color:#1b2a24">
-<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:460px;margin:0 auto;background:#fff;border:1px solid #e1ebe5;border-radius:14px;overflow:hidden">
-<tr><td style="padding:22px 22px;background:#0e4a35;background:linear-gradient(110deg,#0e4a35,#1b7a54);color:#fff;font-size:20px;font-weight:bold">ecoverde Valeting</td></tr>
-<tr><td style="padding:24px 22px 8px;font-size:14px;line-height:1.6">
-<p style="margin:0 0 14px">Hi ${name},</p>
-<p style="margin:0 0 14px">Thank you for choosing <strong>Ecoverde Valeting</strong> — it was a pleasure taking care of your car. We hope you're delighted with the results!</p>
-<p style="margin:0 0 20px">If you have a moment, a quick Google review would mean the world to us and helps other drivers find an eco-friendly valet they can trust.</p>
-<p style="margin:0 0 24px"><a href="${esc(url)}" style="display:inline-block;padding:12px 20px;border-radius:8px;background:#1b7a54;color:#fff;text-decoration:none;font-weight:bold">Leave us a Google review &#9733;</a></p>
-<p style="margin:0">Thanks again,<br><strong>John — Ecoverde Valeting</strong></p>
-</td></tr>
-<tr><td style="padding:14px 22px 22px;font-size:11px;color:#6a7f75">${esc(PRIMARY_PHONE.display)} · ${esc(site)}</td></tr>
+function emailLayout(content: string) {
+  return `<!doctype html><html><body style="margin:0;padding:20px 12px;background:#f4f7f5;font-family:Arial,Helvetica,sans-serif;color:#1b2a24">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:520px;margin:0 auto;background:#fff;border:1px solid #e1ebe5;border-radius:14px;overflow:hidden">
+<tr><td style="padding:20px 24px;background:#0e4a35;color:#fff;font-size:20px;font-weight:bold">Ecoverde Valeting</td></tr>
+<tr><td style="padding:24px;font-size:14px;line-height:1.65">${content}</td></tr>
 </table></body></html>`;
-  const text = `Hi ${firstName || "there"},
+}
 
-Thank you for choosing Ecoverde Valeting — it was a pleasure taking care of your car. We hope you're delighted with the results!
+function emailButton(url: string, label: string) {
+  return `<p style="margin:20px 0 0"><a href="${esc(url)}" style="display:inline-block;padding:12px 18px;border-radius:8px;background:#1b7a54;color:#fff;text-decoration:none;font-weight:bold">${esc(label)}</a></p>`;
+}
 
-If you have a moment, a quick Google review would mean the world to us and helps other drivers find an eco-friendly valet they can trust:
-${url}
+export function quoteNotification(rows: [string, string][], dashboardUrl: string) {
+  const html = emailLayout(`<h1 style="font-size:21px;line-height:1.3;margin:0 0 14px">New quote request</h1>
+<table width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse">
+${rows.map(([label, value]) => `<tr><th align="left" valign="top" style="width:30%;padding:8px 8px 8px 0;border-bottom:1px solid #e1ebe5;color:#36594a">${esc(label)}</th><td style="padding:8px 0;border-bottom:1px solid #e1ebe5;overflow-wrap:anywhere">${esc(value).replace(/\n/g, "<br>")}</td></tr>`).join("")}
+</table>${emailButton(dashboardUrl, "Open request in dashboard")}`);
+  return { html, text: `New quote request\n\n${rows.map(([label, value]) => `${label}: ${value}`).join("\n")}\n\nOpen request: ${dashboardUrl}` };
+}
 
-Thanks again,
-John — Ecoverde Valeting
-${PRIMARY_PHONE.display} · ${site}`;
+export function quoteConfirmation(service: string) {
+  return {
+    subject: "We've received your quote request | Ecoverde Valeting",
+    html: emailLayout(`<h1 style="font-size:21px;line-height:1.3;margin:0 0 14px">We've received your request</h1>
+<p style="margin:0 0 14px">Thank you for contacting Ecoverde Valeting about <strong>${esc(service)}</strong>. John will be in touch to discuss your vehicle and confirm the next steps.</p>
+<p style="margin:0 0 14px">If you’d like to add anything, just reply to this email.</p>
+<p style="margin:0">Thanks,<br><strong>John — Ecoverde Valeting</strong></p>`),
+    text: `Thank you for contacting Ecoverde Valeting about ${service}. John will be in touch to discuss your vehicle and confirm the next steps.\n\nIf you’d like to add anything, just reply to this email.\n\nThanks,\nJohn — Ecoverde Valeting`,
+  };
+}
+
+/** Also used for the dashboard preview. */
+export function reviewEmail(firstName: string, url: string) {
+  const name = firstName || "there";
+  const html = emailLayout(`<p style="margin:0 0 14px">Hi ${esc(name)},</p>
+<p style="margin:0 0 14px">Thank you for choosing Ecoverde Valeting. It was a pleasure taking care of your car.</p>
+<p style="margin:0">If you have a moment, we’d appreciate a quick Google review.</p>
+${emailButton(url, "Leave us a Google review")}
+<p style="margin:20px 0 0">Thanks again,<br><strong>John — Ecoverde Valeting</strong></p>`);
+  const text = `Hi ${name},\n\nThank you for choosing Ecoverde Valeting. It was a pleasure taking care of your car.\n\nIf you have a moment, we’d appreciate a quick Google review: ${url}\n\nThanks again,\nJohn — Ecoverde Valeting`;
   return { subject: "Thank you from Ecoverde Valeting — how did we do?", html, text };
 }
 
 /** Send via Resend and record it in the email log. Returns "sent" | "skipped" | "failed". */
-export async function sendEmail(opts: { to: string; subject: string; html: string; text: string; replyTo?: string; bookingId?: number | null }) {
+export async function sendEmail(opts: { to: string; subject: string; html: string; text: string; replyTo?: string; from?: string; bookingId?: number | null }) {
   const db = await getDB();
   const key = await getEnv("RESEND_API_KEY");
-  const from = (await getEnv("QUOTE_FROM_EMAIL")) || "Ecoverde Website <quotes@ecoverdevaleting.co.uk>";
+  const from = opts.from || `Ecoverde Valeting <${SITE.email}>`;
   const log = async (status: string, error?: string) =>
     db
       ?.prepare("INSERT INTO email_log (booking_id, to_addr, subject, status, error) VALUES (?, ?, ?, ?, ?)")

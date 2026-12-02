@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { SITE } from "@/data/site";
 import { getDB, getEnv, getSetting } from "@/lib/db";
+import { quoteConfirmation, quoteNotification, sendEmail } from "@/lib/email";
 import { savePhotos } from "@/lib/photos";
 import { serviceLabel, validatePhotos, validateQuote, type QuoteFields } from "@/lib/quote";
 
@@ -16,9 +17,6 @@ function rateLimited(ip: string) {
   hits.set(ip, recent);
   return recent.length > 5;
 }
-
-const esc = (s: string) =>
-  s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
 export async function POST(req: Request) {
   const ip =
@@ -87,7 +85,7 @@ export async function POST(req: Request) {
   }
 
   // Keep the photos for the dashboard too (best effort — the request is already saved).
-  await savePhotos(db, bookingId, photos);
+  const savedPhotos = await savePhotos(db, bookingId, photos);
 
   // 2) Email the business (with photos attached).
   const apiKey = await getEnv("RESEND_API_KEY");
@@ -106,13 +104,12 @@ export async function POST(req: Request) {
     ["Name", fields.name],
     ["Phone", fields.phone],
     ["Address / postcode", fields.address],
-    ["Email", fields.email || "—"],
+    ["Email", fields.email],
     ["Car", fields.car],
-    ["Pets", fields.pets || "—"],
+    ["Pets", fields.pets],
     ["Service", label],
-    ["Message", fields.message || "—"],
-    ["Consent", "Agreed to Cancellation & Refund Policy; asked for service within 14 days"],
-    ["Photos", photos.length ? `${photos.length} attached` : "None"],
+    ["Message", fields.message],
+    ["Photos", savedPhotos ? `${savedPhotos} available in the dashboard` : ""],
   ];
 
   if (!apiKey) {
@@ -127,7 +124,7 @@ export async function POST(req: Request) {
         }))
       );
       const site = (await getEnv("NEXT_PUBLIC_SITE_URL")) || SITE.url;
-      const link = bookingId ? `<p><a href="${site}/login/bookings/${bookingId}">Open in dashboard</a></p>` : "";
+      const content = quoteNotification(rows.filter(([, value]) => Boolean(value)), `${site}/login/bookings/${bookingId}`);
       // Resend HTTP API — works on Cloudflare Workers (no raw SMTP sockets needed).
       const res = await fetch((await getEnv("RESEND_API_URL")) || "https://api.resend.com/emails", {
         method: "POST",
@@ -137,10 +134,7 @@ export async function POST(req: Request) {
           to: [to],
           reply_to: fields.email || undefined,
           subject,
-          text: rows.map(([k, v]) => `${k}: ${v}`).join("\n"),
-          html: `<h2>New quote request</h2><table cellpadding="6" style="border-collapse:collapse">${rows
-            .map(([k, v]) => `<tr><th align="left" valign="top">${esc(k)}</th><td>${esc(v).replace(/\n/g, "<br>")}</td></tr>`)
-            .join("")}</table>${link}`,
+          ...content,
           attachments: attachments.length ? attachments : undefined,
         }),
       });
@@ -150,6 +144,10 @@ export async function POST(req: Request) {
       console.error("[quote] email send failed", e);
       await logEmail("failed", e instanceof Error ? e.message : String(e));
     }
+  }
+
+  if (fields.email && ![SITE.email, to].some((address) => address.toLowerCase() === fields.email.toLowerCase())) {
+    await sendEmail({ to: fields.email, ...quoteConfirmation(label), bookingId });
   }
 
   return NextResponse.json({ ok: true, id: bookingId });
