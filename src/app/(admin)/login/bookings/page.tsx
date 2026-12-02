@@ -1,3 +1,4 @@
+import { unreadByAddress, unreadThreads } from "@/lib/inbox";
 import { requireAuth } from "@/lib/auth";
 import Link from "next/link";
 import { getDB, type Booking } from "@/lib/db";
@@ -49,12 +50,13 @@ export default async function Bookings({ searchParams }: { searchParams: Promise
   const w = where.length ? `WHERE ${where.join(" AND ")}` : "";
   const allBinds = status ? [...binds, status] : binds;
 
-  const [total, counts] = await Promise.all([
+  const [total, counts, unreadMail] = await Promise.all([
     db.prepare(`SELECT COUNT(*) AS n FROM bookings ${w}`).bind(...allBinds).first<{ n: number }>(),
     db
       .prepare(`SELECT status, COUNT(*) AS n FROM bookings ${search.length ? `WHERE ${search.join(" AND ")}` : ""} GROUP BY status`)
       .bind(...binds)
       .all<{ status: string; n: number }>(),
+    unreadThreads(),
   ]);
   const count = (s: string) =>
     s ? counts.results.find((c) => c.status === s)?.n ?? 0 : counts.results.reduce((a, c) => a + c.n, 0);
@@ -119,7 +121,7 @@ export default async function Bookings({ searchParams }: { searchParams: Promise
       </div>
 
       <section className="panel" aria-label="Bookings">
-        <LeadList items={rows.results} empty={q ? "No requests match this search." : EMPTY[status]} />
+        <LeadList mailCounts={unreadByAddress(unreadMail)} items={rows.results} empty={q ? "No requests match this search." : EMPTY[status]} />
       </section>
       <Pager page={page} pages={pages} href={(n) => href({ page: n })} />
     </div>
