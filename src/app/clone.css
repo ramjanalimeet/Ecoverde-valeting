@@ -934,3 +934,10 @@
 .lv img{height:auto}
 .lv > section:nth-of-type(-n+2) .reveal{opacity:1;transform:none;transition:none}
 .lv picture{display:contents}
+
+.lv .business-contact { font-style: normal; }
+.lv .business-contact p + p { margin-top: 0.7rem; }
+.lv .service-answer { margin: 0 0 1rem; padding: 0.9rem 1rem; border: 1px solid #dce7de; border-radius: 0.75rem; }
+.lv .service-answer h3 { margin: 0 0 0.35rem; font-size: 1.05rem; }
+.lv .service-answer p { margin: 0; }
+.service-review-date { margin: 1rem auto; width: min(90%, 72rem); color: #49605a; font-size: 0.875rem; }

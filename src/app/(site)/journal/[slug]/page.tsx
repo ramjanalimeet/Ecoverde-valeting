@@ -109,7 +109,7 @@ export default async function JournalPost({ params }: { params: Promise<{ slug: 
               <Image src={PHOTOS.john.src} alt="" width={44} height={44} />
               <span>
                 <strong>By {SITE.founder}</strong>
-                <small>Founder, Ecoverde Valeting · 8+ years valeting in West London</small>
+                <small>Founder, Ecoverde Valeting &amp; Detailing · Serving West London since 2019, full-time since the pandemic</small>
               </span>
             </div>
           </div>

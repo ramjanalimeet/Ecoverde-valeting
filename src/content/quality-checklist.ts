@@ -235,7 +235,7 @@ const html = `<section class="page-hero"><div class="page-hero-bg">${picture(
   <div id="ti-widget" class="ti-embed reveal d1" data-ti-widget="https://cdn.trustindex.io/loader.js?6effddf72c6e965f375f3be470">
     <noscript><a href="https://www.trustindex.io/reviews/www.ecoverdevaleting.co.uk" target="_blank" rel="noopener">Read all our reviews on Trustindex →</a></noscript>
   </div>
-  <p class="qc-review-line reveal d2">Over 600 five-star reviews across Google, Checkatrade, Bark, Facebook and Yell.</p>
+  <p class="qc-review-line reveal d2">600+ five-star reviews across Google, Checkatrade, Bark, Facebook and Yell.</p>
 </div></section>
 
 <section class="block" id="faq"><div class="wrap">

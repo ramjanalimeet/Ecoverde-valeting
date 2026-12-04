@@ -104,8 +104,7 @@ export function Hero() {
             Eco-Friendly <em>Mobile Car Valeting &amp; Detailing</em> for West London Drivers
           </h1>
           <p className="hero__lead">
-            Ecoverde Valeting brings premium car care to your door: biodegradable products, an electric van, steam
-            cleaning and a meticulous showroom finish. We come to you across West London, 7 days a week.
+            Ecoverde brings eco-friendly valeting and detailing to busy professionals, families and luxury car owners across West London, at home or at work.
           </p>
           <div className="hero__ctas">
             <Link className="btn btn--primary" href={quoteHref()}>
@@ -127,11 +126,11 @@ export function Hero() {
                 target="_blank"
                 rel="noopener"
                 title="Read all our reviews on Trustindex"
-                aria-label={`${REVIEWS.rating} from ${REVIEWS.total} reviews. Read them all on Trustindex`}
+                aria-label={`${REVIEWS.rating} from ${REVIEWS.total} five-star reviews. Read them all on Trustindex`}
               >
                 <span className="hero__wide">
                   <strong>
-                    {REVIEWS.rating} from {REVIEWS.total} reviews
+                    {REVIEWS.rating} from {REVIEWS.total} five-star reviews
                   </strong>
                   <small>Google · Checkatrade · Bark</small>
                 </span>
@@ -140,7 +139,7 @@ export function Hero() {
                   <b className="tile-stat__num">{REVIEWS.rating}</b>
                   <span className="tile-stat__label">
                     <Stars size={10} className="stars tile-stat__stars" />
-                    <small>{REVIEWS.total} reviews</small>
+                    <small>{REVIEWS.total} five-star reviews</small>
                   </span>
                 </span>
               </a>
@@ -150,17 +149,17 @@ export function Hero() {
                 <FeatureIcon name="award" width={18} height={18} />
               </span>
               <span className="hero__wide">
-                <strong>8+ years&apos; experience</strong>
+                <strong>Serving West London since 2019, full-time since the pandemic</strong>
                 <small>Fully insured &amp; verified</small>
               </span>
               <span className="hero__narrow tile-stat">
-                <b className="tile-stat__num">8+</b>
+                <b className="tile-stat__num">2019</b>
                 <span className="tile-stat__label">
                   <em>
                     <FeatureIcon name="award" width={12} height={12} className="tile-stat__icon" />
-                    Years
+                    Since
                   </em>
-                  <small>experience</small>
+                  <small>West London</small>
                 </span>
               </span>
             </li>

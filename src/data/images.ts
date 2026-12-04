@@ -33,7 +33,7 @@ export const PHOTOS = {
   fiat: p("fiat-500-eco-valet-driveway.webp", 540, 1200, "White Fiat 500 gleaming on a gravel driveway after a full eco valet", "Fiat 500 after an eco valet"),
   softTopBA: p("soft-top-roof-before-after.webp", 800, 601, "Convertible soft-top roof half cleaned, showing the before and after", "Soft-top before & after"),
   taycan: p("porsche-taycan-valet-at-home.webp", 800, 450, "Red Porsche Taycan valeted on a residential street beside the Ecoverde van", "Porsche Taycan valeted at home"),
-  bmwI3: p("bmw-i3-snow-foam-ecoverde-van.webp", 800, 360, "BMW i3 covered in snow foam beside the Ecoverde electric van", "BMW i3 snow foam wash"),
+  bmwI3: p("bmw-i3-snow-foam-ecoverde-van.webp", 800, 360, "BMW i3 covered in snow foam beside the Ecoverde hybrid van", "BMW i3 snow foam wash"),
   defender: p("land-rover-defender-snow-foam.webp", 1000, 449, "Land Rover Defender being snow-foamed on a driveway beside the Ecoverde van", "Defender snow foam wash"),
   toyota4x4: p("toyota-4x4-mobile-valet-snow-foam.webp", 1000, 450, "Toyota 4x4 covered in snow foam during a mobile valet on the street", "4x4 mobile valet"),
 

@@ -4,7 +4,7 @@ import { LIVE_AREA_URLS, LIVE_SERVICE_URLS } from "./live-urls";
 // contact details with the business before publishing — see README.
 
 export const SITE = {
-  name: "Ecoverde Valeting",
+  name: "Ecoverde Valeting & Detailing",
   legalName: "Ecoverde Valeting & Detailing Service",
   tagline: "Eco-friendly mobile car valeting & detailing · West London",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://ecoverdevaleting.co.uk",
@@ -295,7 +295,7 @@ export const SERVICES: ServiceCard[] = [
   },
   {
     title: "Mould & Odour Removal",
-    price: "Quote on request",
+    price: "From £189",
     category: "Interior",
     description:
       "Mould thrives in damp cabins — we remove it at the source with eco-friendly steam sanitisation, stain treatment and ozone for stubborn, deeply embedded odours.",
@@ -362,7 +362,7 @@ export const WHY = [
   },
   {
     icon: "bolt",
-    title: "Electric van — zero generator",
+    title: "Hybrid van — self-contained",
     text: "We arrive fully self-powered and emission-free, so there's no noisy generator on your driveway.",
   },
   {
@@ -398,7 +398,7 @@ export const STEPS = [
 export const STATS = [
   { value: "600+", label: "Verified reviews" },
   { value: "5.0★", label: "Average rating" },
-  { value: "8+", label: "Years' experience" },
+  { value: "2019", label: "Serving West London since" },
   { value: "100%", label: "Mobile & eco-friendly" },
 ];
 
@@ -407,7 +407,7 @@ export const GALLERY = [
   { src: "/images/fiat-500-eco-valet-driveway.webp", alt: "White Fiat 500 after a full eco valet", caption: "Car interior deep clean after an eco valet in West London", span: "tall" },
   { src: "/images/soft-top-roof-before-after.webp", alt: "Convertible soft-top roof, half cleaned, showing before and after", caption: "Soft-top roof clean before and after in West London", span: "wide" },
   { src: "/images/porsche-taycan-valet-at-home.webp", alt: "Red Porsche Taycan valeted on a residential street beside the Ecoverde van", caption: "Porsche valeted at home by Ecoverde's mobile van", span: "" },
-  { src: "/images/bmw-i3-snow-foam-ecoverde-van.webp", alt: "BMW i3 covered in snow foam beside the Ecoverde electric van", caption: "Eco-friendly snow foam car wash beside the Ecoverde van", span: "wide" },
+  { src: "/images/bmw-i3-snow-foam-ecoverde-van.webp", alt: "BMW i3 covered in snow foam beside the Ecoverde hybrid van", caption: "Eco-friendly snow foam car wash beside the Ecoverde van", span: "wide" },
   { src: "/images/land-rover-defender-snow-foam.webp", alt: "Land Rover Defender being snow-foamed on a driveway", caption: "Exterior car detailing result in West London", span: "" },
   { src: "/images/toyota-4x4-mobile-valet-snow-foam.webp", alt: "Toyota SUV covered in snow foam during a mobile valet", caption: "Mobile car valeting in progress", span: "" },
   { src: "/images/mould-car-interior-before-cleaning.webp", alt: "Car interior covered in mould before a deep clean", caption: "Interior mould removal and deep clean", span: "wide" },

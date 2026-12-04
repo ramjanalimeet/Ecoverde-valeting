@@ -115,7 +115,7 @@ export default function Footer() {
             </Link>
             <p>
               West London&apos;s most trusted eco-friendly mobile car valeting &amp; detailing service. Biodegradable products,
-              electric van, meticulous results.
+              hybrid van, meticulous results.
             </p>
             <p className="ft__rating">
               <span className="ft__stars" aria-hidden="true">
@@ -124,7 +124,7 @@ export default function Footer() {
                 ))}
               </span>
               <span>
-                <strong>{REVIEWS.rating}</strong> from {REVIEWS.total} reviews
+                <strong>{REVIEWS.rating}</strong> from {REVIEWS.total} five-star reviews
               </span>
             </p>
             <p className="ft__follow">Follow us</p>
@@ -196,7 +196,7 @@ export default function Footer() {
             </li>
           </ul>
           <p className="ft__copy">
-            © {new Date().getFullYear()} {SITE.legalName}. All rights reserved.
+            © {new Date().getFullYear()} {SITE.name}. All rights reserved.
           </p>
         </div>
       </div>

@@ -14,7 +14,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/dashboard", destination: "/login", permanent: true },
       { source: "/dashboard/:path*", destination: "/login/:path*", permanent: true },
-      ...LEGACY_REDIRECTS.map((r) => ({ ...r, permanent: true })),
+      ...LEGACY_REDIRECTS.map((r) => ({ ...r, statusCode: 301 as const })),
     ];
   },
   async headers() {
