@@ -19,14 +19,20 @@ export const businessSchema = {
   "@id": `${SITE.url}/#business`,
   name: SITE.name,
   alternateName: [SITE.legalName, "Ecoverde Valeting Service", "Ecoverde Valeting", "Ecoverde"],
-  description: "Eco-friendly mobile car valeting and detailing in West London. We come to your home or workplace, using biodegradable products, low-water methods and a hybrid van. IGL Coatings certified installer with 600+ five-star reviews.",
+  description: "Eco-friendly mobile car valeting and detailing in West London. We come to your home or workplace, using biodegradable products, low-water methods and a hybrid van. IGL Coatings certified installer with 600+ five-star reviews. The mailing address is for postal correspondence only.",
   url: `${SITE.url}/`,
   logo: `${SITE.url}/images/logo.png`,
   image: `${SITE.url}/assets/img/eco-band.webp`,
   email: SITE.email,
   telephone: PRIMARY_PHONE.tel,
-  // The brand is mobile. Keep street addresses on the corresponding location pages.
-  address: { "@type": "PostalAddress", addressLocality: "London", addressCountry: "GB" },
+  address: {
+    "@type": "PostalAddress",
+    name: "Postal correspondence only",
+    streetAddress: "87 West Row",
+    addressLocality: "London",
+    postalCode: "W10 5AX",
+    addressCountry: "GB",
+  },
   foundingDate: "2019",
   founder: { "@type": "Person", name: SITE.founder },
   areaServed: [
