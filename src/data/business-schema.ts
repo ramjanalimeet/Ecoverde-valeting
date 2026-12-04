@@ -25,6 +25,8 @@ export const businessSchema = {
   image: `${SITE.url}/assets/img/eco-band.webp`,
   email: SITE.email,
   telephone: PRIMARY_PHONE.tel,
+  // The brand is mobile. Keep street addresses on the corresponding location pages.
+  address: { "@type": "PostalAddress", addressLocality: "London", addressCountry: "GB" },
   foundingDate: "2019",
   founder: { "@type": "Person", name: SITE.founder },
   areaServed: [
