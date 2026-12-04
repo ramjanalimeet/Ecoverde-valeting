@@ -15,7 +15,7 @@ const offers = [
 
 export const businessSchema = {
   "@context": "https://schema.org",
-  "@type": "AutomotiveBusiness",
+  "@type": "Organization",
   "@id": `${SITE.url}/#business`,
   name: SITE.name,
   alternateName: [SITE.legalName, "Ecoverde Valeting Service", "Ecoverde Valeting", "Ecoverde"],
@@ -27,7 +27,6 @@ export const businessSchema = {
   telephone: PRIMARY_PHONE.tel,
   foundingDate: "2019",
   founder: { "@type": "Person", name: SITE.founder },
-  priceRange: "££",
   areaServed: [
     "Brentford", "Chiswick", "Ealing", "Acton", "Hounslow", "Richmond", "Kew",
     "Twickenham", "Teddington", "Kingston upon Thames", "Putney", "Fulham",
