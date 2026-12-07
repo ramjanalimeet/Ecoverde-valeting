@@ -26,7 +26,7 @@ export function Eyebrow({ children, center = false, light = false }: { children:
 const TRUST_LINKS = {
   reviews: "https://www.trustindex.io/reviews/www.ecoverdevaleting.co.uk",
   chambers: "https://www.westlondonchambers.org.uk/",
-  checkatrade: "https://www.checkatrade.com/trades/ecoverdevaletingservice",
+  checkatrade: "https://www.checkatrade.com/trades/ecoverdevaletingdetailing",
 };
 const HERO = {
   src: "/images/hero-green-bmw-valeted-west-london-1440.webp",

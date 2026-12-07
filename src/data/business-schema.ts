@@ -54,7 +54,7 @@ export const businessSchema = {
   sameAs: [
     "https://maps.google.com/maps?cid=3229165179354990084",
     "https://maps.google.com/maps?cid=8099284669386707780",
-    "https://www.checkatrade.com/trades/ecoverdevaletingservice",
+    "https://www.checkatrade.com/trades/ecoverdevaletingdetailing",
     "https://www.facebook.com/profile.php?id=61579096980560",
     "https://instagram.com/ecoverdevaletingservice/",
   ],
