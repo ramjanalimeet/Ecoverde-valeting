@@ -363,7 +363,7 @@ export const WHY = [
   {
     icon: "bolt",
     title: "Hybrid van — self-contained",
-    text: "We arrive fully self-powered and emission-free, so there's no noisy generator on your driveway.",
+    text: "We arrive fully self-contained in our hybrid van, so there's no noisy generator on your driveway.",
   },
   {
     icon: "sparkle",

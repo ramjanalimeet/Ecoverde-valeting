@@ -99,11 +99,11 @@ const html = `<section class="page-hero"><div class="page-hero-bg">${picture(
     1200,
     900,
     [480, 640, 800, 1200],
-    "John Muriel, owner of Ecoverde Valeting, standing beside his branded Ecoverde van on a West London street",
+    "John Muriel, owner of Ecoverde Valeting & Detailing, standing beside his branded Ecoverde van on a West London street",
     "(max-width: 640px) calc(100vw - 40px), 50vw",
   )}</div>
   <div>
-    <p class="lead reveal">I'm John, and I run Ecoverde Valeting, an eco-friendly mobile car valeting and detailing service in West London, with bases in Brentford (TW8) and Ladbroke Grove (W10). I do the work myself, so the person who cleans your car is the person who signs it off.</p>
+    <p class="lead reveal">I'm John, and I run Ecoverde Valeting &amp; Detailing, an eco-friendly mobile car valeting and detailing service in West London, with bases in Brentford (TW8) and Ladbroke Grove (W10). I do the work myself, so the person who cleans your car is the person who signs it off.</p>
     <p class="lead reveal d1" style="margin-top:14px">I've published this checklist because I think you should know exactly what you're paying for. It's also how I keep my standards the same on the 600th car as on the first.</p>
   </div>
 </div></div></section>
@@ -254,7 +254,7 @@ const html = `<section class="page-hero"><div class="page-hero-bg">${picture(
     <li>Email: <a href="mailto:info@ecoverdevaleting.co.uk">info@ecoverdevaleting.co.uk</a></li>
   </ul>
   <div class="reveal d3" style="margin-top:24px"><button class="btn btn-primary" data-book="">Book online ${ARROW}</button></div>
-  <p class="qc-byline reveal d3">Written by <a href="/about">John Muriel</a>, owner of Ecoverde Valeting. Last updated: <time datetime="${QUALITY_CHECKLIST_PUBLISHED}">${UPDATED_LABEL}</time>.</p>
+  <p class="qc-byline reveal d3">Written by <a href="/about">John Muriel</a>, owner of Ecoverde Valeting &amp; Detailing. Last updated: <time datetime="${QUALITY_CHECKLIST_PUBLISHED}">${UPDATED_LABEL}</time>.</p>
 </div></section>`;
 
 const schema = {
@@ -265,7 +265,7 @@ const schema = {
       "@id": `${URL}#webpage`,
       url: URL,
       name: H1,
-      description: "The checklist every Ecoverde Valeting car is signed off against, plus a 7-day put-it-right promise.",
+      description: "The checklist every Ecoverde Valeting & Detailing car is signed off against, plus a 7-day put-it-right promise.",
       inLanguage: "en-GB",
       isPartOf: { "@id": `${BASE}/#website` },
       about: { "@id": `${BASE}/#organization` },
@@ -305,7 +305,7 @@ export const QUALITY_CHECKLIST_PAGE: ClonePage = {
     description: DESCRIPTION,
     url: URL,
     image: `${BASE}/assets/img/og-cover.jpg`,
-    site_name: "Ecoverde Valeting",
+    site_name: "Ecoverde Valeting & Detailing",
   },
   twitter: { card: "summary_large_image" },
   jsonLd: [JSON.stringify(schema), JSON.stringify(breadcrumbs)],

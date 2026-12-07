@@ -51,7 +51,7 @@ We are a fully mobile, eco-friendly service across West London, so we come to yo
 | [Ceramic coating](/services/ceramic-coating) | From £289 | Includes prep and polish |
 | [Lease return valet](/services/lease-return-valet) | From £289 | Book 1–3 days before handback |
 
-Why do we sit above the cheapest quotes you will find? Because every valet includes steam sanitisation of the interior, biodegradable and solvent-free products, a hand finish and our electric, generator-free setup — no noise, no fumes and no run-off on your street.
+Why do we sit above the cheapest quotes you will find? Because every valet includes steam sanitisation of the interior, biodegradable and solvent-free products, a hand finish and our hybrid van and generator-free setup — no noise, no fumes and no run-off on your street.
 
 ## Mobile valet vs hand car wash: is it worth paying more?
 
@@ -83,7 +83,7 @@ A full mobile valet in London typically costs £70–£145 depending on the size
 UK mini valets usually cost £35–£65. Ecoverde's mini valet starts from £109 and takes around 60–90 minutes, including a snow foam hand wash, wheels, a full vacuum, dash wipe-down and glass inside and out.
 
 ### Is mobile car valeting more expensive?
-Usually slightly, because the valeter travels to you with water, power and equipment. You save the drive, the queue and the time — and with an electric van like ours there is no generator noise outside your home.
+Usually slightly, because the valeter travels to you with water, power and equipment. You save the drive, the queue and the time — and with a hybrid van like ours there is no generator noise outside your home.
 
 ### How often should I get my car valeted?
 Most drivers book a full valet every three to six months, with a mini valet or wash in between. Our [maintenance packages](/services/maintenance-packages) schedule visits weekly, fortnightly or monthly.

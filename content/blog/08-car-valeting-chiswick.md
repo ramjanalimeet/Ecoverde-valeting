@@ -9,12 +9,12 @@ Chiswick is one of our busiest areas. Tree-lined streets, period terraces, river
 
 We cover all of W4 from our nearby [Brentford (TW8) base](/areas/brentford), so we are usually just a few minutes away.
 
-![John Muriel, founder of Ecoverde Valeting, beside the Ecoverde van](/images/john-muriel-founder-ecoverde-van.webp "John and the Ecoverde van — usually just minutes from Chiswick.")
+![John Muriel, founder of Ecoverde Valeting & Detailing, beside the Ecoverde van](/images/john-muriel-founder-ecoverde-van.webp "John and the Ecoverde van — usually just minutes from Chiswick.")
 
 ## Why Chiswick drivers choose a mobile valet
 
 - **No driveway needed.** Most Chiswick homes park on the street; we work kerbside.
-- **No water or power from you.** Our electric van is fully self-contained.
+- **No water or power from you.** Our hybrid van is fully self-contained.
 - **Quiet.** No generator — important on residential streets and early mornings.
 - **Eco-friendly.** Biodegradable products and low-water techniques mean no foamy run-off into the drains.
 - **Time back.** No queues at a hand car wash on the High Road — we clean while you work or relax.

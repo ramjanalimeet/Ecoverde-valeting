@@ -80,7 +80,7 @@ A valet cleans and protects the paint, which can reduce the appearance of very l
 A valet removes the cleaning-related reasons for charges and lets the inspector see the true condition. Damage beyond fair wear and tear still needs repairing, so check the car against the BVRLA guide early.
 
 ### Do you need access to water or power?
-No. Our electric van is fully self-contained, so we can work on a street, at your office or in a residential car park.
+No. Our hybrid van is fully self-contained, so we can work on a street, at your office or in a residential car park.
 
 ### How much does a lease return valet cost?
 Ecoverde's lease return valet starts from £289. Send photos for a tailored quote — larger or heavily soiled cars take longer.

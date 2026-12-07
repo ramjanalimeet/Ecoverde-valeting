@@ -1,0 +1,39 @@
+-- Brings the Journal posts in line with the AI-visibility fact fixes (Dec 2026):
+-- hybrid van (not electric), 'serving West London since 2019', 600+ five-star reviews, one business name.
+-- REPLACE only touches posts that still contain the old wording, so dashboard edits are kept.
+UPDATE posts SET body = REPLACE(body, 'our electric, generator-free setup', 'our hybrid van and generator-free setup') WHERE instr(body, 'our electric, generator-free setup') > 0;
+UPDATE posts SET body = REPLACE(body, 'with an electric van like ours', 'with a hybrid van like ours') WHERE instr(body, 'with an electric van like ours') > 0;
+UPDATE posts SET body = REPLACE(body, 'who has been valeting cars across West London for more than eight years.', 'who has been serving West London since 2019, full-time since the pandemic.') WHERE instr(body, 'who has been valeting cars across West London for more than eight years.') > 0;
+UPDATE posts SET body = REPLACE(body, '**electric van with no generator**', '**hybrid van with no generator**') WHERE instr(body, '**electric van with no generator**') > 0;
+UPDATE posts SET body = REPLACE(body, 'beside the Ecoverde electric van', 'beside the Ecoverde hybrid van') WHERE instr(body, 'beside the Ecoverde electric van') > 0;
+UPDATE posts SET body = REPLACE(body, 'beside our electric van', 'beside our hybrid van') WHERE instr(body, 'beside our electric van') > 0;
+UPDATE posts SET body = REPLACE(body, 'Ecoverde has 560+ verified reviews averaging 5.0', 'Ecoverde has 600+ five-star reviews averaging 5.0') WHERE instr(body, 'Ecoverde has 560+ verified reviews averaging 5.0') > 0;
+UPDATE posts SET body = REPLACE(body, '8+ years'' experience, fully insured', 'Serving West London since 2019, full-time since the pandemic, fully insured') WHERE instr(body, '8+ years'' experience, fully insured') > 0;
+UPDATE posts SET body = REPLACE(body, 'Our electric van is fully self-contained', 'Our hybrid van is fully self-contained') WHERE instr(body, 'Our electric van is fully self-contained') > 0;
+UPDATE posts SET body = REPLACE(body, 'our electric van means no generator fumes', 'our hybrid van means no generator fumes') WHERE instr(body, 'our electric van means no generator fumes') > 0;
+UPDATE posts SET body = REPLACE(body, 'Because our electric van is fully self-contained and silent,', 'Because our hybrid van is fully self-contained,') WHERE instr(body, 'Because our electric van is fully self-contained and silent,') > 0;
+UPDATE posts SET body = REPLACE(body, 'founder of Ecoverde Valeting, beside', 'founder of Ecoverde Valeting & Detailing, beside') WHERE instr(body, 'founder of Ecoverde Valeting, beside') > 0;
+UPDATE posts SET excerpt = REPLACE(excerpt, 'our electric, generator-free setup', 'our hybrid van and generator-free setup') WHERE instr(excerpt, 'our electric, generator-free setup') > 0;
+UPDATE posts SET excerpt = REPLACE(excerpt, 'with an electric van like ours', 'with a hybrid van like ours') WHERE instr(excerpt, 'with an electric van like ours') > 0;
+UPDATE posts SET excerpt = REPLACE(excerpt, 'who has been valeting cars across West London for more than eight years.', 'who has been serving West London since 2019, full-time since the pandemic.') WHERE instr(excerpt, 'who has been valeting cars across West London for more than eight years.') > 0;
+UPDATE posts SET excerpt = REPLACE(excerpt, '**electric van with no generator**', '**hybrid van with no generator**') WHERE instr(excerpt, '**electric van with no generator**') > 0;
+UPDATE posts SET excerpt = REPLACE(excerpt, 'beside the Ecoverde electric van', 'beside the Ecoverde hybrid van') WHERE instr(excerpt, 'beside the Ecoverde electric van') > 0;
+UPDATE posts SET excerpt = REPLACE(excerpt, 'beside our electric van', 'beside our hybrid van') WHERE instr(excerpt, 'beside our electric van') > 0;
+UPDATE posts SET excerpt = REPLACE(excerpt, 'Ecoverde has 560+ verified reviews averaging 5.0', 'Ecoverde has 600+ five-star reviews averaging 5.0') WHERE instr(excerpt, 'Ecoverde has 560+ verified reviews averaging 5.0') > 0;
+UPDATE posts SET excerpt = REPLACE(excerpt, '8+ years'' experience, fully insured', 'Serving West London since 2019, full-time since the pandemic, fully insured') WHERE instr(excerpt, '8+ years'' experience, fully insured') > 0;
+UPDATE posts SET excerpt = REPLACE(excerpt, 'Our electric van is fully self-contained', 'Our hybrid van is fully self-contained') WHERE instr(excerpt, 'Our electric van is fully self-contained') > 0;
+UPDATE posts SET excerpt = REPLACE(excerpt, 'our electric van means no generator fumes', 'our hybrid van means no generator fumes') WHERE instr(excerpt, 'our electric van means no generator fumes') > 0;
+UPDATE posts SET excerpt = REPLACE(excerpt, 'Because our electric van is fully self-contained and silent,', 'Because our hybrid van is fully self-contained,') WHERE instr(excerpt, 'Because our electric van is fully self-contained and silent,') > 0;
+UPDATE posts SET excerpt = REPLACE(excerpt, 'founder of Ecoverde Valeting, beside', 'founder of Ecoverde Valeting & Detailing, beside') WHERE instr(excerpt, 'founder of Ecoverde Valeting, beside') > 0;
+UPDATE posts SET title = REPLACE(title, 'our electric, generator-free setup', 'our hybrid van and generator-free setup') WHERE instr(title, 'our electric, generator-free setup') > 0;
+UPDATE posts SET title = REPLACE(title, 'with an electric van like ours', 'with a hybrid van like ours') WHERE instr(title, 'with an electric van like ours') > 0;
+UPDATE posts SET title = REPLACE(title, 'who has been valeting cars across West London for more than eight years.', 'who has been serving West London since 2019, full-time since the pandemic.') WHERE instr(title, 'who has been valeting cars across West London for more than eight years.') > 0;
+UPDATE posts SET title = REPLACE(title, '**electric van with no generator**', '**hybrid van with no generator**') WHERE instr(title, '**electric van with no generator**') > 0;
+UPDATE posts SET title = REPLACE(title, 'beside the Ecoverde electric van', 'beside the Ecoverde hybrid van') WHERE instr(title, 'beside the Ecoverde electric van') > 0;
+UPDATE posts SET title = REPLACE(title, 'beside our electric van', 'beside our hybrid van') WHERE instr(title, 'beside our electric van') > 0;
+UPDATE posts SET title = REPLACE(title, 'Ecoverde has 560+ verified reviews averaging 5.0', 'Ecoverde has 600+ five-star reviews averaging 5.0') WHERE instr(title, 'Ecoverde has 560+ verified reviews averaging 5.0') > 0;
+UPDATE posts SET title = REPLACE(title, '8+ years'' experience, fully insured', 'Serving West London since 2019, full-time since the pandemic, fully insured') WHERE instr(title, '8+ years'' experience, fully insured') > 0;
+UPDATE posts SET title = REPLACE(title, 'Our electric van is fully self-contained', 'Our hybrid van is fully self-contained') WHERE instr(title, 'Our electric van is fully self-contained') > 0;
+UPDATE posts SET title = REPLACE(title, 'our electric van means no generator fumes', 'our hybrid van means no generator fumes') WHERE instr(title, 'our electric van means no generator fumes') > 0;
+UPDATE posts SET title = REPLACE(title, 'Because our electric van is fully self-contained and silent,', 'Because our hybrid van is fully self-contained,') WHERE instr(title, 'Because our electric van is fully self-contained and silent,') > 0;
+UPDATE posts SET title = REPLACE(title, 'founder of Ecoverde Valeting, beside', 'founder of Ecoverde Valeting & Detailing, beside') WHERE instr(title, 'founder of Ecoverde Valeting, beside') > 0;

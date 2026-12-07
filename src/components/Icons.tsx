@@ -238,7 +238,7 @@ export function Logo({ light = false }: { light?: boolean }) {
       <img src="/images/logo.png" width={42} height={42} alt="Ecoverde Valeting &amp; Detailing" className="logo__mark" />
       <span className="logo__text">
         <span className="logo__name">
-          eco<span>verde</span>
+          Eco<span>verde</span>
         </span>
         <span className="logo__sub">Valeting &amp; Detailing</span>
       </span>

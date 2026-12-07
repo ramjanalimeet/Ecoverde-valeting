@@ -28,7 +28,7 @@ export const PHOTOS = {
   ecoBand: p("eco-snow-foam-wash-4x4.webp", 1200, 670, "Valeter applying eco-friendly snow foam to a 4x4 with a hand sprayer", "Eco snow foam wash"),
   beading: p("water-beading-blue-paintwork.webp", 1400, 1046, "Water beading on freshly protected dark blue paintwork", "Protected blue paintwork"),
   ctaFoam: p("snow-foam-pre-wash-cta.webp", 1400, 782, "Snow foam being sprayed over a car before a hand wash", "Snow foam pre-wash"),
-  john: p("john-muriel-founder-ecoverde-van.webp", 800, 584, "John Muriel, founder of Ecoverde Valeting, standing beside the branded Ecoverde valeting van", "John and the Ecoverde van"),
+  john: p("john-muriel-founder-ecoverde-van.webp", 800, 584, "John Muriel, founder of Ecoverde Valeting & Detailing, standing beside the branded Ecoverde valeting van", "John and the Ecoverde van"),
 
   fiat: p("fiat-500-eco-valet-driveway.webp", 540, 1200, "White Fiat 500 gleaming on a gravel driveway after a full eco valet", "Fiat 500 after an eco valet"),
   softTopBA: p("soft-top-roof-before-after.webp", 800, 601, "Convertible soft-top roof half cleaned, showing the before and after", "Soft-top before & after"),

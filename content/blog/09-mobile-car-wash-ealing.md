@@ -24,7 +24,7 @@ Water use varies enormously depending on how the car is washed. Published UK fig
 
 Source: [Get Car Clean — eco car wash options in the UK](https://www.getcarclean.com/blog/eco-car-wash-uk). Figures are typical ranges, not exact measurements.
 
-At Ecoverde we use **low-water and waterless techniques, steam and biodegradable products**, so there is no foamy run-off going into Ealing's drains — and our electric van means no generator fumes either.
+At Ecoverde we use **low-water and waterless techniques, steam and biodegradable products**, so there is no foamy run-off going into Ealing's drains — and our hybrid van means no generator fumes either.
 
 > **Good to know:** "eco-friendly" is not a regulated term. Ask what products a valeter uses and what happens to the waste water — not just how many litres they use.
 
@@ -62,7 +62,7 @@ Most Ealing customers book a wash every one to four weeks. Our [maintenance pack
 ## Frequently asked questions
 
 ### Do you need my water or electricity?
-No. Our electric van is fully self-contained, so we can wash your car on the street, at work or in a car park.
+No. Our hybrid van is fully self-contained, so we can wash your car on the street, at work or in a car park.
 
 ### Is a mobile car wash safe for my paint?
 Yes — we use snow foam, the two-bucket method and soft mitts, which are far gentler than automatic brush washes or shared sponges.

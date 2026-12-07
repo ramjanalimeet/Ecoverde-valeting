@@ -7,15 +7,15 @@ published: 2026-11-06T09:00:00.000Z
 ---
 Finding time to clean the car is hard in West London. Driveways are rare, hand car washes are queues, and parking near a jet-wash bay is its own adventure. **Mobile car valeting** solves all of that: a professional comes to your home, office or street and leaves the car spotless while you get on with your day.
 
-This guide explains how mobile valeting works, which services are worth booking, what it costs and how to pick a valeter — written by John, who has been valeting cars across West London for more than eight years.
+This guide explains how mobile valeting works, which services are worth booking, what it costs and how to pick a valeter — written by John, who has been serving West London since 2019, full-time since the pandemic.
 
 ## What is mobile car valeting?
 
 Mobile car valeting means the valeter brings everything — water, power, products and equipment — to wherever your car is parked. A good mobile valet is not a quick wipe-over; it is the same deep clean you would get at a professional unit, done at your door.
 
-At Ecoverde we work from an **electric van with no generator**, so there is no engine noise or fumes outside your home, and we use biodegradable, solvent-free products and low-water techniques throughout.
+At Ecoverde we work from an **hybrid van with no generator**, so there is no engine noise or fumes outside your home, and we use biodegradable, solvent-free products and low-water techniques throughout.
 
-![BMW i3 covered in snow foam beside the Ecoverde electric van](/images/bmw-i3-snow-foam-ecoverde-van.webp "Snow foam pre-wash beside our electric van — no generator, no run-off.")
+![BMW i3 covered in snow foam beside the Ecoverde hybrid van](/images/bmw-i3-snow-foam-ecoverde-van.webp "Snow foam pre-wash beside our hybrid van — no generator, no run-off.")
 
 ## Which mobile valeting services do you need?
 
@@ -70,7 +70,7 @@ There are plenty of options listed on marketplaces and directories, so a few che
 - Fully mobile across West London, 7 days a week, 7am–8pm
 - Electric van — zero generator, zero fumes
 - Biodegradable, solvent-free products and steam cleaning
-- 8+ years' experience, fully insured, Checkatrade verified
+- Serving West London since 2019, full-time since the pandemic, fully insured, Checkatrade verified
 - Professional products from IGL Coatings, Gtechniq, Bilt Hamber, Autoglym and Ecover
 
 ## Frequently asked questions

@@ -52,7 +52,7 @@ Fabric roofs trap dirt, moss and algae, and lose their water repellency over tim
 
 ## Detailing on the street and in mews
 
-Most of our Kensington and Notting Hill work is kerbside or in mews and residential garages. Because our electric van is fully self-contained and silent, there is no generator noise and no run-off — important on quiet residential streets.
+Most of our Kensington and Notting Hill work is kerbside or in mews and residential garages. Because our hybrid van is fully self-contained, there is no generator noise and no run-off — important on quiet residential streets.
 
 ## Areas we cover nearby
 
