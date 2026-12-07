@@ -157,7 +157,7 @@ export function Hero() {
                 <span className="tile-stat__label">
                   <em>
                     <FeatureIcon name="award" width={12} height={12} className="tile-stat__icon" />
-                    Since
+                    Est.
                   </em>
                   <small>West London</small>
                 </span>

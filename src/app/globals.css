@@ -1058,7 +1058,7 @@ textarea:where(:not(.lv *)) {
 }
 .hero__tiles {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
 }
 .hero__tiles li:where(:not(.lv *)) {
@@ -2881,12 +2881,14 @@ html.ft-on .wa-fab {
     object-position: 30% 50%;
   }
   .hero__inner {
-    grid-template-columns: 1fr;
+    /* minmax(0, …): the card's content must never widen the column past the screen */
+    grid-template-columns: minmax(0, 1fr);
     gap: 16px;
   }
   .hero__inner > .hero__card {
     grid-column: 1;
     grid-row: 1;
+    min-width: 0;
   }
   .hero__shade {
     background: linear-gradient(0deg, rgba(8, 44, 32, 0.92) 0%, rgba(11, 58, 41, 0.55) 30%, transparent 60%);
@@ -3387,6 +3389,15 @@ html.ft-on .wa-fab {
   }
   .hero__tile-logo {
     min-height: 54px;
+  }
+  /* stat tiles shrink with the card: their label wraps to a second line instead of overflowing */
+  .hero__tiles li > *,
+  .hero__tile-link,
+  .hero__narrow.tile-stat {
+    min-width: 0;
+  }
+  .hero__tiles .tile-stat small:where(:not(.lv *)) {
+    white-space: normal;
   }
   .hero__tile-logo img:where(:not(.lv *)) {
     height: 30px;
