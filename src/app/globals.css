@@ -1255,7 +1255,7 @@ textarea:where(:not(.lv *)) {
   line-height: 1.1;
   color: var(--heading);
 }
-/* round award badge in front of the "8+ years' experience" tile */
+/* round award badge in front of the "Serving West London since 2019" tile */
 .tile-icon {
   flex-shrink: 0;
   width: 32px;
