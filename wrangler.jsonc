@@ -39,6 +39,17 @@
   "vars": {
     "QUOTE_TO_EMAIL": "info@ecoverdevaleting.co.uk",
     "QUOTE_FROM_EMAIL": "Ecoverde Website <quotes@ecoverdevaleting.co.uk>"
+  },
+  // Worker Previews (`npx wrangler preview`, run by Cloudflare's build for non-production branches / pull requests).
+  // Previews get no D1 database or R2 bucket on purpose, so a preview can never read or write real bookings,
+  // customer photos or blog posts. The public pages still render (they are prerendered); the quote form shows its
+  // "call or WhatsApp us" message, Journal articles 404 and the dashboard has no data. To test those in a preview,
+  // create a separate preview database/bucket and add them here — never the production IDs.
+  "previews": {
+    "vars": {
+      "QUOTE_TO_EMAIL": "info@ecoverdevaleting.co.uk",
+      "QUOTE_FROM_EMAIL": "Ecoverde Website <quotes@ecoverdevaleting.co.uk>"
+    }
   }
   // To serve on your own domain, uncomment and adjust (the zone must be on your Cloudflare account):
   // "routes": [
