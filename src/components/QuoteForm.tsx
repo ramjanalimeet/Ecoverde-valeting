@@ -321,7 +321,7 @@ export default function QuoteForm({ preset, nonce, onClose }: { preset?: string 
           <label className="consent" htmlFor={`${uid}-consent`}>
             <input id={`${uid}-consent`} name="consent" type="checkbox" checked={fields.consent} onChange={(e) => set("consent", e.target.checked)} {...a11y("consent")} />
             <span>
-              I agree to the <Link href="/cancellation-refund-policy">Cancellation &amp; Refund Policy</Link> and ask for my service
+              I agree to the <Link href="/refund-policy">Cancellation &amp; Refund Policy</Link> and ask for my service
               to be carried out within 14 days.
             </span>
           </label>

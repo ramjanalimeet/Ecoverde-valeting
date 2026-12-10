@@ -1,17 +1,17 @@
 import Link from "next/link";
-import { AREA_BASES, REVIEWS, SITE, SOCIAL, areaHref, quoteHref, slugify } from "@/data/site";
+import { AREA_BASES, REVIEWS, SITE, SOCIAL, areaHref, quoteHref, serviceHref, slugify } from "@/data/site";
 import { ArrowRight, ClockIcon, Logo, MailIcon, PinIcon, SocialIcon, StarIcon, WhatsAppIcon } from "./Icons";
 import { FooterPhones, WhatsAppLink } from "./LocalContact";
 
 const SERVICES_LINKS = [
-  { label: "Valeting Service", href: "/services/valeting-service" },
-  { label: "Car Detailing", href: "/services/car-detailing" },
-  { label: "Car Restoration", href: "/services/car-restoration" },
-  { label: "Ceramic Coating", href: "/services/ceramic-coating" },
-  { label: "Paint Correction", href: "/services/paint-correction" },
-  { label: "Interior Deep Clean", href: "/services/interior-deep-clean" },
-  { label: "Exterior Hand Wash & Protection", href: "/services/mobile-car-wash" },
-  { label: "Gift Vouchers", href: "/services/gift-vouchers" },
+  { label: "Valeting Service", href: serviceHref("valeting-service") },
+  { label: "Car Detailing", href: serviceHref("car-detailing") },
+  { label: "Car Restoration", href: serviceHref("car-restoration") },
+  { label: "Ceramic Coating", href: serviceHref("ceramic-coating") },
+  { label: "Paint Correction", href: serviceHref("paint-correction") },
+  { label: "Interior Deep Clean", href: serviceHref("interior-deep-clean") },
+  { label: "Exterior Hand Wash & Protection", href: serviceHref("mobile-car-wash") },
+  { label: "Gift Vouchers", href: serviceHref("gift-vouchers") },
 ];
 
 const COMPANY_LINKS = [
@@ -19,7 +19,7 @@ const COMPANY_LINKS = [
   { label: "Why Choose Us", href: "/why-choose-us" },
   { label: "How It Works", href: "/#how" },
   { label: "Reviews", href: "/#reviews" },
-  { label: "Journal", href: "/journal" },
+  { label: "Journal", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -139,7 +139,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          <Column title="Services" links={SERVICES_LINKS} more={{ label: "All services", href: "/services" }} />
+          <Column title="Services" links={SERVICES_LINKS} more={{ label: "All services", href: "/#services" }} />
           <Column title="Company" links={COMPANY_LINKS} />
           <ServiceAreas />
 
@@ -185,7 +185,7 @@ export default function Footer() {
               </Link>
             </li>
             <li>
-              <Link href="/cancellation-refund-policy">
+              <Link href="/refund-policy">
                 Cancellation &amp; Refund Policy <ArrowRight width={12} height={12} />
               </Link>
             </li>

@@ -1,5 +1,17 @@
 import type { ReactNode } from "react";
 import { altFor } from "@/data/images";
+import { LEGACY_REDIRECTS } from "@/data/live-urls";
+
+// Posts saved in the dashboard may still link to old paths (/services/*, /areas/*, /journal…).
+// Point them straight at the live URL instead of sending readers and crawlers through a 301.
+const LEGACY = new Map(LEGACY_REDIRECTS.map((r) => [r.source, r.destination]));
+function resolveHref(href: string) {
+  if (!href.startsWith("/")) return href;
+  const [, path, rest] = href.match(/^([^?#]*)(.*)$/) ?? ["", href, ""];
+  const live = LEGACY.get(path.replace(/\/$/, "") || "/");
+  // A destination with its own #fragment (e.g. "/#services") replaces the link's fragment.
+  return live ? (live.includes("#") ? live : live + rest) : href;
+}
 
 /**
  * Safe Markdown-style formatter for blog posts (never renders raw HTML).
@@ -39,7 +51,7 @@ function inline(text: string, keyBase = 0): ReactNode[] {
     else {
       const ext = m[4].startsWith("http");
       out.push(
-        <a key={i++} href={m[4]} {...(ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+        <a key={i++} href={resolveHref(m[4])} {...(ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
           {m[3]}
         </a>
       );
