@@ -1,6 +1,5 @@
 import type { ClonePage as Page } from "@/lib/clone";
 import { serviceReviewDates } from "@/content/service-review-dates";
-import { fillReviewMarquee } from "@/lib/review-marquee";
 import CloneEnhancer from "./CloneEnhancer";
 
 /** Renders a page cloned from the live site inside the app's own header/footer. */
@@ -10,7 +9,7 @@ export default function ClonePage({ page, path, html = page.html }: { page: Page
   // single top-level node keeps that unambiguous (no landing half-way down after navigation).
   return (
     <div className="clone-page">
-      <div className={`lv ${path === "/" ? "lv-home" : "lv-inner"}`} id="lv-root" dangerouslySetInnerHTML={{ __html: fillReviewMarquee(html) }} />
+      <div className={`lv ${path === "/" ? "lv-home" : "lv-inner"}`} id="lv-root" dangerouslySetInnerHTML={{ __html: html }} />
       {reviewed && (
         <p className="service-review-date">
           Prices and details last reviewed: <time dateTime={reviewed}>

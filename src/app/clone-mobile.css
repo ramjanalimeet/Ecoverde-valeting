@@ -147,6 +147,9 @@
   }
 }
 
+/* Anchor links (/#reviews, /#how…) stop below the fixed header through html { scroll-padding-top }
+   in globals.css. No scroll-margin-top here: the two add up and sections landed 192px down. */
+
 /* Homepage on phones: shorter service photos, tighter area chips, a gap-free gallery. */
 @media (max-width: 560px) {
   /* ten service cards stack on phones; a wider photo crop keeps the list from feeling endless */
