@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { afterInteraction } from "@/lib/defer";
 
 /**
  * The live site's Google Analytics 4 tag (G-61XV0XK8SJ) and its key-event names, which must match
@@ -29,10 +30,15 @@ export default function GoogleAnalytics() {
       };
       window.gtag("js", new Date());
       window.gtag("config", GA_ID);
-      const s = document.createElement("script");
-      s.async = true;
-      s.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
-      document.head.appendChild(s);
+      // gtag.js is ~150 KB of script: fetch it after the first interaction, or once the page has loaded
+      // and gone idle, so it never competes with the page becoming usable. Calls made before then
+      // (page view, click events) wait in dataLayer and are sent when it arrives.
+      afterInteraction(() => {
+        const s = document.createElement("script");
+        s.async = true;
+        s.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
+        document.head.appendChild(s);
+      }, 3500);
     }
 
     const track = (name: string) => {

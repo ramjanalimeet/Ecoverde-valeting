@@ -344,6 +344,11 @@
 .lv .mq-track{display:flex;gap:18px;width:max-content;animation:lv-marq 70s linear infinite}
 .lv .mq-track.rev{animation-direction:reverse;animation-duration:82s}
 .lv .marquee:hover .mq-track{animation-play-state:paused}
+/* The review cards are added by script when the marquees come near the screen (CloneEnhancer); reserve
+   each row's height (fixed-width cards, so it is stable) so filling them never shifts the page. */
+.lv #mqTop{min-height:219px}
+.lv #mqBot{min-height:196px}
+@media(max-width:560px){.lv #mqTop{min-height:241px}}
 @keyframes lv-marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .lv .rcard{width:352px;flex-shrink:0;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px 22px 20px;box-shadow:var(--shadow-soft);white-space:normal}
 .lv .rcard .rc-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}

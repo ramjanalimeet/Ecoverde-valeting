@@ -100,6 +100,10 @@ function AreasMenu({ onNavigate }: { onNavigate: () => void }) {
 export default function Header() {
   const [open, setOpen] = useState<string | null>(null);
   const [drawer, setDrawer] = useState(false);
+  // The phone menu's contents (~170 elements, links that duplicate the desktop menus) are rendered the
+  // first time it opens, not at page load: less for the browser to hydrate while the page starts up.
+  const [drawerUsed, setDrawerUsed] = useState(false);
+  if (drawer && !drawerUsed) setDrawerUsed(true);
   const [drawerGroup, setDrawerGroup] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const navRef = useRef<HTMLDivElement>(null);
@@ -271,103 +275,107 @@ export default function Header() {
       </div>
 
       <div id="mobile-drawer" ref={drawerRef} className="drawer" hidden={!drawer} role="dialog" aria-modal="true" aria-label="Menu" tabIndex={-1}>
-        <nav aria-label="Mobile">
-          <ul className="drawer__list">
-            {NAV.map((item) => {
-              if ("href" in item && item.href) {
-                return (
-                  <li key={item.label}>
-                    <Link className="drawer__link" href={item.href} onClick={close}>
-                      {item.label}
-                    </Link>
-                  </li>
-                );
-              }
-              const isOpen = drawerGroup === item.label;
-              const pid = `drawer-${item.label.toLowerCase().replace(/[^a-z]+/g, "-")}`;
-              const mega = "mega" in item ? item.mega : null;
-              return (
-                <li key={item.label}>
-                  <button
-                    type="button"
-                    className="drawer__link drawer__toggle"
-                    aria-expanded={isOpen}
-                    aria-controls={pid}
-                    onClick={() => setDrawerGroup(isOpen ? null : item.label)}
-                  >
-                    {item.label}
-                    <ChevronDown width={18} height={18} />
-                  </button>
-                  <div id={pid} className="drawer__sub" hidden={!isOpen}>
-                    {mega === "services" && (
-                      <>
-                        <ul>
-                          {SERVICE_CATEGORIES.map((c) => (
-                            <li key={c.slug}>
-                              <Link className="drawer__strong" href={serviceHref(c.slug)} onClick={close}>
-                                {c.label}
-                              </Link>
-                            </li>
-                          ))}
-                        </ul>
-                        {SERVICE_GROUPS.map((g) => (
-                          <div key={g.title}>
-                            <p className="drawer__heading">{g.title}</p>
+        {drawerUsed && (
+          <>
+            <nav aria-label="Mobile">
+              <ul className="drawer__list">
+                {NAV.map((item) => {
+                  if ("href" in item && item.href) {
+                    return (
+                      <li key={item.label}>
+                        <Link className="drawer__link" href={item.href} onClick={close}>
+                          {item.label}
+                        </Link>
+                      </li>
+                    );
+                  }
+                  const isOpen = drawerGroup === item.label;
+                  const pid = `drawer-${item.label.toLowerCase().replace(/[^a-z]+/g, "-")}`;
+                  const mega = "mega" in item ? item.mega : null;
+                  return (
+                    <li key={item.label}>
+                      <button
+                        type="button"
+                        className="drawer__link drawer__toggle"
+                        aria-expanded={isOpen}
+                        aria-controls={pid}
+                        onClick={() => setDrawerGroup(isOpen ? null : item.label)}
+                      >
+                        {item.label}
+                        <ChevronDown width={18} height={18} />
+                      </button>
+                      <div id={pid} className="drawer__sub" hidden={!isOpen}>
+                        {mega === "services" && (
+                          <>
                             <ul>
-                              {g.items.map((s) => (
-                                <li key={s.slug}>
-                                  <Link href={serviceHref(s.slug)} onClick={close}>
-                                    {s.label}
+                              {SERVICE_CATEGORIES.map((c) => (
+                                <li key={c.slug}>
+                                  <Link className="drawer__strong" href={serviceHref(c.slug)} onClick={close}>
+                                    {c.label}
                                   </Link>
                                 </li>
                               ))}
                             </ul>
-                          </div>
-                        ))}
-                      </>
-                    )}
-                    {mega === "areas" &&
-                      AREA_BASES.map((b) => (
-                        <div key={b.slug}>
-                          <Link className="drawer__strong" href={areaHref(b.slug)} onClick={close}>
-                            {b.name} ({b.postcode}) →
-                          </Link>
-                          <ul className="drawer__cols">
-                            {b.areas.map((a) => (
-                              <li key={a}>
-                                <Link href={areaHref(slugify(a))} onClick={close}>
-                                  {a}
+                            {SERVICE_GROUPS.map((g) => (
+                              <div key={g.title}>
+                                <p className="drawer__heading">{g.title}</p>
+                                <ul>
+                                  {g.items.map((s) => (
+                                    <li key={s.slug}>
+                                      <Link href={serviceHref(s.slug)} onClick={close}>
+                                        {s.label}
+                                      </Link>
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            ))}
+                          </>
+                        )}
+                        {mega === "areas" &&
+                          AREA_BASES.map((b) => (
+                            <div key={b.slug}>
+                              <Link className="drawer__strong" href={areaHref(b.slug)} onClick={close}>
+                                {b.name} ({b.postcode}) →
+                              </Link>
+                              <ul className="drawer__cols">
+                                {b.areas.map((a) => (
+                                  <li key={a}>
+                                    <Link href={areaHref(slugify(a))} onClick={close}>
+                                      {a}
+                                    </Link>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          ))}
+                        {!mega && (
+                          <ul>
+                            {item.children?.map((c) => (
+                              <li key={c.label}>
+                                <Link href={c.href} onClick={close}>
+                                  {c.label}
                                 </Link>
                               </li>
                             ))}
                           </ul>
-                        </div>
-                      ))}
-                    {!mega && (
-                      <ul>
-                        {item.children?.map((c) => (
-                          <li key={c.label}>
-                            <Link href={c.href} onClick={close}>
-                              {c.label}
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
-        <div className="drawer__cta">
-          <Link className="btn btn--primary btn--block" href={quoteHref()} onClick={close}>
-            Get a Free Quote
-          </Link>
-          <a className="btn btn--outline btn--block" href={`tel:${phone.tel}`}>
-            <PhoneIcon width={18} height={18} /> Call {phone.display}
-          </a>
-        </div>
+                        )}
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
+            <div className="drawer__cta">
+              <Link className="btn btn--primary btn--block" href={quoteHref()} onClick={close}>
+                Get a Free Quote
+              </Link>
+              <a className="btn btn--outline btn--block" href={`tel:${phone.tel}`}>
+                <PhoneIcon width={18} height={18} /> Call {phone.display}
+              </a>
+            </div>
+          </>
+        )}
       </div>
     </header>
   );
