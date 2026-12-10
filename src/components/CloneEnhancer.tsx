@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import data from "@/content/clone/reviews.json";
+import { afterInteraction } from "@/lib/defer";
 
 /**
  * The live site's page interactions (assets/js/main.js), limited to the page body so the
@@ -43,8 +44,27 @@ export default function CloneEnhancer() {
       const html = list.map(reviewCard).join("");
       el.innerHTML = html + html; // duplicated for a seamless loop
     };
-    fill(root.querySelector("#mqTop"), data.reviews.slice(0, half));
-    fill(root.querySelector("#mqBot"), data.reviews.slice(half));
+    // The cards (~400 elements) are built when the marquees come near the screen, not during start-up.
+    const marquees: [Element | null, typeof data.reviews][] = [
+      [root.querySelector("#mqTop"), data.reviews.slice(0, half)],
+      [root.querySelector("#mqBot"), data.reviews.slice(half)],
+    ];
+    if ("IntersectionObserver" in window) {
+      const mqIo = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            mqIo.unobserve(entry.target);
+            const m = marquees.find(([el]) => el === entry.target);
+            if (m) fill(m[0], m[1]);
+          }),
+        { rootMargin: "200px 0px" },
+      );
+      marquees.forEach(([el]) => el && mqIo.observe(el));
+      cleanups.push(() => mqIo.disconnect());
+    } else {
+      marquees.forEach(([el, list]) => fill(el, list));
+    }
 
     /* ---- scroll reveal ---- */
     const reveals = root.querySelectorAll(".reveal");
@@ -254,6 +274,10 @@ export default function CloneEnhancer() {
         floatMo.disconnect();
         clearTimeout(floatStop);
       });
+      /* Trustindex's scripts are heavy (widget, styles, review images). Nothing is loaded until the
+         visitor first interacts (scroll, tap, key): from then on, as before, they load when the widget
+         is within 900px of the screen, or after 12s for the floating badge. Loading them during
+         start-up blocked the main thread while the page was becoming usable. */
       const tiIo = new IntersectionObserver(
         (entries) => {
           if (entries.some((x) => x.isIntersecting)) {
@@ -263,9 +287,13 @@ export default function CloneEnhancer() {
         },
         { rootMargin: "900px 0px" },
       );
-      tiIo.observe(tiWidget);
-      const fallback = setTimeout(start, 12000);
+      let fallback: ReturnType<typeof setTimeout> | undefined;
+      const cancelWait = afterInteraction(() => {
+        tiIo.observe(tiWidget);
+        fallback = setTimeout(start, 12000);
+      });
       cleanups.push(() => {
+        cancelWait();
         tiIo.disconnect();
         clearTimeout(fallback);
         clearTimeout(timer);

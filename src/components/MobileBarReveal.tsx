@@ -21,7 +21,7 @@ export default function MobileBarReveal() {
         requestAnimationFrame(update);
       }
     };
-    update();
+    onScroll(); // first check in the next frame, so it doesn't force a layout during hydration
     addEventListener("scroll", onScroll, { passive: true });
     addEventListener("resize", onScroll, { passive: true });
 
