@@ -147,11 +147,6 @@
   }
 }
 
-/* Anchor links (/#reviews, /#how…) stop below the fixed header instead of under it. */
-.lv [id] {
-  scroll-margin-top: 96px;
-}
-
 /* Homepage on phones: shorter service photos, tighter area chips, a gap-free gallery. */
 @media (max-width: 560px) {
   /* ten service cards stack on phones; a wider photo crop keeps the list from feeling endless */

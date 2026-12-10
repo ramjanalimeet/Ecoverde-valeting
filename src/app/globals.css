@@ -63,8 +63,14 @@
 }
 html {
   -webkit-text-size-adjust: 100%;
+  /* Anchor links (/#faq, /#reviews…) stop just below the fixed header (12px offset + ~65px pill).
+     This is the only header offset: a scroll-margin-top on the target adds to it, so use one only
+     for extra breathing room (e.g. article headings, which have no section padding above them). */
+  scroll-padding-top: calc(80px + env(safe-area-inset-top, 0px));
+}
+/* Added by SmoothScroll once the page has loaded: a page opened with a hash lands instantly. */
+html.smooth-scroll {
   scroll-behavior: smooth;
-  scroll-padding-top: 96px;
 }
 html.modal-open {
   overflow: hidden;
@@ -185,7 +191,8 @@ textarea:where(:not(.lv *)) {
   max-width: 58ch;
 }
 @media (prefers-reduced-motion: reduce) {
-  html {
+  html,
+  html.smooth-scroll {
     scroll-behavior: auto;
   }
   *:where(:not(.lv *)),
@@ -3143,7 +3150,7 @@ html.ft-on .wa-fab {
 .article__body h2:where(:not(.lv *)) {
   margin-top: 44px;
   font-size: clamp(1.5rem, 1.2rem + 1vw, 1.9rem);
-  scroll-margin-top: 100px;
+  scroll-margin-top: 24px;
 }
 .article__body h3:where(:not(.lv *)) {
   margin-top: 28px;

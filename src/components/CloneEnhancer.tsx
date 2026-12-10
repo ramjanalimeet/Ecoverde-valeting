@@ -1,20 +1,6 @@
 "use client";
 
 import { useEffect } from "react";
-import data from "@/content/clone/reviews.json";
-
-/**
- * The live site's page interactions (assets/js/main.js), limited to the page body so the
- * app's own header, footer and quote pop-up are left alone. Re-runs on every client navigation.
- */
-function reviewCard(r: { n: string; d: string; t: string }) {
-  const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-  return (
-    `<article class="rcard"><div class="rc-top"><span class="av">${esc(r.n.charAt(0))}</span>` +
-    `<div class="who"><b>${esc(r.n)}</b><small>${esc(r.d)} · Google</small></div>${data.gicon}</div>` +
-    `<div class="stars">★★★★★</div><p>${esc(r.t)}</p></article>`
-  );
-}
 
 /** Opens the app's quote pop-up (QuoteModal listens for clicks on links to #quote). */
 function openQuote() {
@@ -26,6 +12,10 @@ function openQuote() {
   a.remove();
 }
 
+/**
+ * The live site's page interactions (assets/js/main.js), limited to the page body so the
+ * app's own header, footer and quote pop-up are left alone. Re-runs on every client navigation.
+ */
 export default function CloneEnhancer() {
   useEffect(() => {
     const root = document.getElementById("lv-root");
@@ -35,16 +25,6 @@ export default function CloneEnhancer() {
       el.addEventListener(type, fn as EventListener, opts);
       cleanups.push(() => el.removeEventListener(type, fn as EventListener, opts));
     };
-
-    /* ---- review marquee ---- */
-    const half = Math.ceil(data.reviews.length / 2);
-    const fill = (el: Element | null, list: typeof data.reviews) => {
-      if (!el || el.childElementCount) return;
-      const html = list.map(reviewCard).join("");
-      el.innerHTML = html + html; // duplicated for a seamless loop
-    };
-    fill(root.querySelector("#mqTop"), data.reviews.slice(0, half));
-    fill(root.querySelector("#mqBot"), data.reviews.slice(half));
 
     /* ---- scroll reveal ---- */
     const reveals = root.querySelectorAll(".reveal");
@@ -261,10 +241,15 @@ export default function CloneEnhancer() {
             start();
           }
         },
-        { rootMargin: "900px 0px" },
+        // Preload only while the widget is in view or below it. Content it adds while it sits above
+        // the screen (a visitor who opened /#faq, or scrolled past it) would push down what they
+        // are reading; such a visitor gets it when they scroll back up to it.
+        { rootMargin: "0px 0px 900px 0px" },
       );
       tiIo.observe(tiWidget);
-      const fallback = setTimeout(start, 12000);
+      const fallback = setTimeout(() => {
+        if (tiWidget.getBoundingClientRect().top > 0) start();
+      }, 12000);
       cleanups.push(() => {
         tiIo.disconnect();
         clearTimeout(fallback);
