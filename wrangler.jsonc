@@ -2,6 +2,11 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "ecoverde-valeting",
   "main": ".open-next/worker.js",
+  // Builds the OpenNext Worker before a deploy/preview if it doesn't exist yet (Cloudflare's pull-request
+  // preview deploy runs after a plain `next build`). Skips when it's already built. See the script.
+  "build": {
+    "command": "node scripts/ensure-open-next.mjs"
+  },
   "compatibility_date": "2026-10-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": {
