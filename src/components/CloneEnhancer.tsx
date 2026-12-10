@@ -4,10 +4,6 @@ import { useEffect } from "react";
 import data from "@/content/clone/reviews.json";
 import { afterInteraction } from "@/lib/defer";
 
-/**
- * The live site's page interactions (assets/js/main.js), limited to the page body so the
- * app's own header, footer and quote pop-up are left alone. Re-runs on every client navigation.
- */
 function reviewCard(r: { n: string; d: string; t: string }) {
   const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
   return (
@@ -27,6 +23,10 @@ function openQuote() {
   a.remove();
 }
 
+/**
+ * The live site's page interactions (assets/js/main.js), limited to the page body so the
+ * app's own header, footer and quote pop-up are left alone. Re-runs on every client navigation.
+ */
 export default function CloneEnhancer() {
   useEffect(() => {
     const root = document.getElementById("lv-root");
@@ -275,8 +275,8 @@ export default function CloneEnhancer() {
         clearTimeout(floatStop);
       });
       /* Trustindex's scripts are heavy (widget, styles, review images). Nothing is loaded until the
-         visitor first interacts (scroll, tap, key): from then on, as before, they load when the widget
-         is within 900px of the screen, or after 12s for the floating badge. Loading them during
+         visitor first interacts (scroll, tap, key): from then on they load when the widget is on screen
+         or within 900px below it, or after 12s for the floating badge. Loading them during
          start-up blocked the main thread while the page was becoming usable. */
       const tiIo = new IntersectionObserver(
         (entries) => {
@@ -285,12 +285,18 @@ export default function CloneEnhancer() {
             start();
           }
         },
-        { rootMargin: "900px 0px" },
+        // Preload only while the widget is in view or below it. Content it adds while it sits above
+        // the screen (a visitor who opened /#faq, or scrolled past it) would push down what they
+        // are reading; such a visitor gets it when they scroll back up to it.
+        { rootMargin: "0px 0px 900px 0px" },
       );
       let fallback: ReturnType<typeof setTimeout> | undefined;
       const cancelWait = afterInteraction(() => {
         tiIo.observe(tiWidget);
-        fallback = setTimeout(start, 12000);
+        // the fallback (for the floating badge) only loads it while the widget isn't above the screen
+        fallback = setTimeout(() => {
+          if (tiWidget.getBoundingClientRect().top > 0) start();
+        }, 12000);
       });
       cleanups.push(() => {
         cancelWait();
