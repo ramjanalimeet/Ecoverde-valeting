@@ -14,8 +14,13 @@ import {
   serviceHref,
   slugify,
 } from "@/data/site";
+import { LIVE_AREA_URLS, LIVE_SERVICE_URLS } from "@/data/live-urls";
 import { ArrowRight, ChevronDown, CloseIcon, Logo, MenuIcon, PhoneIcon } from "./Icons";
 import { useContactPhone } from "./LocalContact";
+
+// Service and area pages live at top-level URLs, so the mega menus are highlighted by exact path.
+const SERVICE_PATHS = new Set(Object.values(LIVE_SERVICE_URLS));
+const AREA_PATHS = new Set(Object.values(LIVE_AREA_URLS));
 
 function ServicesMenu({ onNavigate }: { onNavigate: () => void }) {
   return (
@@ -197,8 +202,8 @@ export default function Header() {
               const isOpen = open === item.label;
               const mega = "mega" in item ? item.mega : null;
               const sectionActive =
-                (mega === "services" && pathname.startsWith("/services")) ||
-                (mega === "areas" && pathname.startsWith("/areas")) ||
+                (mega === "services" && SERVICE_PATHS.has(pathname)) ||
+                (mega === "areas" && AREA_PATHS.has(pathname)) ||
                 (!mega && item.children?.some((c) => pathname === c.href));
               return (
                 <li
