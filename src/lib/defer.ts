@@ -1,11 +1,13 @@
 /**
- * Runs `fn` once, after the visitor first interacts with the page (scroll, touch, click, key), or,
+ * Runs `fn` once, after the visitor first interacts with the page (touch, click, wheel, key), or,
  * when `idleAfterLoadMs` is given, once the page has finished loading and that many ms have passed
  * (in an idle moment). Used to keep heavy third-party scripts (Google Analytics, Trustindex) out of
  * the page's start-up, where they block the main thread while the page is becoming usable.
  * Returns a cancel function.
  */
-const EVENTS = ["pointerdown", "keydown", "touchstart", "scroll", "wheel"] as const;
+// Not "scroll": the browser fires it for its own scrolling too (e.g. gliding to a #link on load),
+// and a real scroll by the visitor always starts with touch, wheel, a key or the scrollbar (pointer).
+const EVENTS = ["pointerdown", "keydown", "touchstart", "wheel"] as const;
 
 export function afterInteraction(fn: () => void, idleAfterLoadMs?: number): () => void {
   let done = false;

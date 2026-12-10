@@ -64,6 +64,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
+  /* Every #anchor stops below the fixed header. Don't add scroll-margin-top to targets: it stacks on this. */
   scroll-padding-top: 96px;
 }
 html.modal-open {
@@ -3143,7 +3144,6 @@ html.ft-on .wa-fab {
 .article__body h2:where(:not(.lv *)) {
   margin-top: 44px;
   font-size: clamp(1.5rem, 1.2rem + 1vw, 1.9rem);
-  scroll-margin-top: 100px;
 }
 .article__body h3:where(:not(.lv *)) {
   margin-top: 28px;
