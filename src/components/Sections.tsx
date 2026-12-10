@@ -126,8 +126,9 @@ export function Hero() {
                 target="_blank"
                 rel="noopener"
                 title="Read all our reviews on Trustindex"
-                aria-label={`${REVIEWS.rating} from ${REVIEWS.total} five-star reviews. Read them all on Trustindex`}
               >
+                {/* No aria-label: the link's name is whichever variant is visible (the other is display:none)
+                    plus the screen-reader-only ending, so it always matches what the visitor sees. */}
                 <span className="hero__wide">
                   <strong>
                     {REVIEWS.rating} from {REVIEWS.total} five-star reviews
@@ -135,13 +136,14 @@ export function Hero() {
                   <small>Google · Checkatrade · Bark</small>
                 </span>
                 {/* phones: compact stat tile */}
-                <span className="hero__narrow tile-stat" aria-hidden="true">
+                <span className="hero__narrow tile-stat">
                   <b className="tile-stat__num">{REVIEWS.rating}</b>
                   <span className="tile-stat__label">
                     <Stars size={10} className="stars tile-stat__stars" />
                     <small>{REVIEWS.total} five-star reviews</small>
                   </span>
                 </span>
+                <span className="sr-only"> — read them all on Trustindex (opens in a new tab)</span>
               </a>
             </li>
             <li>
