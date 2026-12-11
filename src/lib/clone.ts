@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import pages from "@/content/clone/pages.json";
 import { QUALITY_CHECKLIST_PAGE } from "@/content/quality-checklist";
+import { addInternalLinks } from "@/lib/internal-links";
 
 /**
  * Pages cloned from the live ecoverdevaleting.co.uk site: same URL, same <head> SEO
@@ -43,8 +44,15 @@ const OWN_PAGES: Record<string, ClonePage> = {
   "quality-checklist": QUALITY_CHECKLIST_PAGE,
 };
 
+/** The "Just bought a used car?" block on the live site lost its opening <p class="lead">. */
+const fixUsedCarLead = (html: string) =>
+  html.replace(/(<h2 class="title">Just bought a used car\?<\/h2>\s*)(?!<p)(Have you purchased)/g, '$1<p class="lead">$2');
+
 const PAGES = Object.fromEntries(
-  Object.entries({ ...(pages as Record<string, ClonePage>), ...OWN_PAGES }).map(([slug, p]) => [slug, { ...p, html: fixHeadingOrder(p.html) }]),
+  Object.entries({ ...(pages as Record<string, ClonePage>), ...OWN_PAGES }).map(([slug, p]) => [
+    slug,
+    { ...p, html: addInternalLinks(fixHeadingOrder(fixUsedCarLead(p.html)), slug) },
+  ]),
 );
 
 /** Slug without leading slash; "" is the homepage. */

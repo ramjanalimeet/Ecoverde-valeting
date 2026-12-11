@@ -562,6 +562,10 @@
 .lv .article-prose p{margin:0 0 20px}
 .lv .article-prose a{color:var(--green);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
 .lv .article-prose a:hover{color:var(--emerald)}
+/* Contextual internal links in body copy (src/lib/internal-links.ts) */
+.lv a.ilink{color:var(--green);font-weight:600;text-decoration:underline;text-decoration-color:rgba(45,165,111,.45);text-underline-offset:3px;text-decoration-thickness:1px;transition:color .2s,text-decoration-color .2s}
+.lv a.ilink:hover{color:var(--emerald);text-decoration-color:currentColor}
+.lv a.ilink:focus-visible{outline:2px solid var(--emerald);outline-offset:2px;border-radius:2px}
 .lv .article-prose ul,.lv .article-prose ol{margin:0 0 22px;padding-left:4px;list-style:none}
 .lv .article-prose ul li,.lv .article-prose ol li{position:relative;padding-left:30px;margin-bottom:11px}
 .lv .article-prose ul li::before{content:"";position:absolute;left:6px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--green)}
