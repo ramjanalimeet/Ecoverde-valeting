@@ -248,6 +248,19 @@ export function guidesForPage(href: string): Guide[] {
 /** The WhatsApp button the article pages carry in their quote band, reused on the index. */
 const WHATSAPP_BTN = /<a href="https:\/\/wa\.me\/\d+" class="btn btn-outline"[^>]*>[\s\S]*?WhatsApp Us<\/a>/.exec(P["pet-hair-removal-car"].html)?.[0] ?? "";
 
+/** WhatsApp logo, as in the footer's "Continue on WhatsApp" button. */
+const WHATSAPP_ICON =
+  '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.4.2-.7.1a8.1 8.1 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.6l.5-.6.3-.5a.5.5 0 0 0 0-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.5 13.5 0 0 0 5.2 4.6c.7.3 1.3.5 1.7.6a4.2 4.2 0 0 0 1.9.1 3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.1-.3-.2-.5-.3zM12 21.8a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zM20.5 3.5A11.8 11.8 0 0 0 1.9 17.8L.2 24l6.3-1.7A11.8 11.8 0 0 0 24 12a11.7 11.7 0 0 0-3.5-8.5z"></path></svg>';
+
+/** Blog quote band: Quote + "Continue on WhatsApp" only (no call button). */
+function blogQuoteBand(html: string): string {
+  return html.replace(/<section class="imgband cta-band-img" id="quote-cta">[\s\S]*?<\/section>/, (band) =>
+    band
+      .replace(/<a href="tel:[^"]*"[^>]*>[\s\S]*?<\/a>/g, "")
+      .replace(/(<a href="https:\/\/wa\.me\/\d+"[^>]*>)[\s\S]*?WhatsApp Us<\/a>/, `$1${WHATSAPP_ICON} Continue on WhatsApp</a>`),
+  );
+}
+
 /** The /blog index: Journal posts listed in date order with the other guides; WhatsApp in the quote band. */
 function blogIndex(html: string): string {
   html = html.replace('<section class="page-hero">', '<section class="page-hero blog-index-hero">');
@@ -262,8 +275,8 @@ function blogIndex(html: string): string {
 /** Page-level enhancements, applied to every cloned page before internal linking. */
 export function enhanceBlogHtml(slug: string, html: string): string {
   const href = `/${slug}`;
-  if (slug === "blog") return blogIndex(html);
-  if (ARTICLES[slug]) return addRelated(addToc(html), href);
+  if (slug === "blog") return blogQuoteBand(blogIndex(html));
+  if (ARTICLES[slug]) return blogQuoteBand(addRelated(addToc(html), href));
   const gs = guidesForPage(href);
   if (gs.length) return insertBeforeCta(html, guidesBlock(gs, AREA_HREFS.has(href) ? "Car care guides" : "Helpful guides"));
   return html;

@@ -198,7 +198,9 @@ export function FinalCta({
   title = "Get your free, no-obligation quote",
   text = "Send a quick photo or video of your car and we'll come back with a tailored quote. Fully mobile, fully eco, across West London — 7 days a week.",
   whatsapp = true,
-}: { eyebrow?: string; title?: string; text?: string; whatsapp?: boolean } = {}) {
+  call = true,
+  whatsappLabel = "Message on WhatsApp",
+}: { eyebrow?: string; title?: string; text?: string; whatsapp?: boolean; call?: boolean; whatsappLabel?: string } = {}) {
   return (
     <section className="final-cta" aria-labelledby="final-title">
       <Image src="/images/snow-foam-pre-wash-cta.webp" alt="" fill sizes="100vw" className="final-cta__bg" />
@@ -214,12 +216,14 @@ export function FinalCta({
           </Link>
           {whatsapp && (
             <a className="btn btn--ghost" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
-              <WhatsAppIcon width={16} height={16} /> Message on WhatsApp
+              <WhatsAppIcon width={16} height={16} /> {whatsappLabel}
             </a>
           )}
-          <a className="btn btn--ghost" href={`tel:${PRIMARY_PHONE.tel}`}>
-            <PhoneIcon width={16} height={16} /> Call {PRIMARY_PHONE.display}
-          </a>
+          {call && (
+            <a className="btn btn--ghost" href={`tel:${PRIMARY_PHONE.tel}`}>
+              <PhoneIcon width={16} height={16} /> Call {PRIMARY_PHONE.display}
+            </a>
+          )}
         </div>
       </div>
     </section>

@@ -201,7 +201,7 @@ export default async function JournalPost({ params }: { params: Promise<{ slug: 
           </div>
         </section>
       )}
-      <FinalCta />
+      <FinalCta call={false} whatsappLabel="Continue on WhatsApp" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </>
   );
