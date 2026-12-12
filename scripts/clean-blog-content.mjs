@@ -1,5 +1,6 @@
 // One-off clean-up of the blog articles in src/content/clone/pages.json (safe to re-run: every step is idempotent).
 //   node scripts/clean-blog-content.mjs
+// - removes the stale WordPress "recent posts" widget left inside some articles
 // - removes editorial notes that leaked into the articles ("Internal link opportunity…", "Image placement idea…")
 // - removes blank white filler images and empty paragraphs, strips ChatGPT data-start/data-end attributes
 // - gives every article image a descriptive alt text
@@ -56,6 +57,8 @@ const slugify = (s) =>
 
 function cleanProse(slug, prose) {
   let h = prose;
+  // Leftover WordPress "recent posts" widget (stale titles and dates; the related-guides block replaces it)
+  h = h.replace(/<ul>\s*(?:<li>\s*<a href="[^"]+">\s*<picture>[\s\S]*?<\/picture>\s*\d{2} \w{3} \d{4}\s*[\s\S]*?<\/a>\s*<\/li>\s*)+<\/ul>\s*/g, "");
   // Leaked editorial notes
   h = h.replace(/<p><em>(?:Internal link opportunity|Image placement idea)[\s\S]*?<\/em><\/p>\s*/g, "");
   // Blank filler images

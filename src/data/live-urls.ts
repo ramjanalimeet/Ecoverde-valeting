@@ -78,6 +78,11 @@ export const LEGACY_REDIRECTS: { source: string; destination: string }[] = [
   { source: "/areas", destination: "/#areas" },
   { source: "/journal", destination: "/blog" },
   { source: "/cancellation-refund-policy", destination: "/refund-policy" },
+  // East London post rewritten for West London (December 2026)
+  {
+    source: "/east-london-car-detailing-11-mobile-eco-friendly-secrets-busy-drivers-swear-by",
+    destination: "/eco-car-detailing-tips-west-london",
+  },
   // .php / index variants of the old static site
   { source: "/index", destination: "/" },
   { source: "/index.php", destination: "/" },

@@ -26,7 +26,7 @@ const ARTICLES: Record<string, GuideMeta> = {
   "car-detailing-2026-west-londons-best-mobile-service": { topics: ["detailing", "paint"], service: "/car-detailing" },
   "car-restoration-increase-resale-value": { topics: ["restoration", "sale"], service: "/car-restoration" },
   "car-valet-cost-guide": { topics: ["cost", "valeting"], service: "/valeting-service" },
-  "east-london-car-detailing-11-mobile-eco-friendly-secrets-busy-drivers-swear-by": { topics: ["detailing", "eco"], service: "/car-detailing" },
+  "eco-car-detailing-tips-west-london": { topics: ["detailing", "eco", "paint", "local"], service: "/car-detailing" },
   "everything-about-car-valeting": { topics: ["valeting", "cost"], service: "/valeting-service" },
   "exterior-detailing-complete-guide": { topics: ["detailing", "paint"], service: "/car-detailing" },
   "how-to-choose-car-valeting-in-london": { topics: ["choosing", "valeting"], service: "/valeting-service" },
@@ -296,7 +296,11 @@ export function enhanceBlogJsonLd(slug: string, jsonLd: string[], html: string, 
   });
   if (!jsonLd.some((j) => j.includes('"FAQPage"'))) {
     const faq = html.split(/<h2[^>]*>(?:Frequently Asked Questions|FAQs?)[^<]*<\/h2>/i)[1]?.split(/<h2|<\/div>/)[0] ?? "";
-    const qa = [...faq.matchAll(/<p><strong>(?:Q\d+:\s*)?([^<]+?)<\/strong><br>\s*([\s\S]*?)<\/p>/g)].map((m) => ({
+    const pairs = [
+      ...faq.matchAll(/<p><strong>(?:Q\d+:\s*)?([^<]+?)<\/strong><br>\s*([\s\S]*?)<\/p>/g), // <p><strong>Q</strong><br>A</p>
+      ...faq.matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>\s*<p>([\s\S]*?)<\/p>/g), // <h3>Q</h3><p>A</p>
+    ];
+    const qa = pairs.map((m) => ({
       "@type": "Question",
       name: text(m[1]),
       acceptedAnswer: { "@type": "Answer", text: text(m[2]) },
