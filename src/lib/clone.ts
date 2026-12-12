@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import pages from "@/content/clone/pages.json";
 import { QUALITY_CHECKLIST_PAGE } from "@/content/quality-checklist";
 import { addInternalLinks } from "@/lib/internal-links";
+import { enhanceBlogHtml, enhanceBlogJsonLd } from "@/lib/blog";
 
 /**
  * Pages cloned from the live ecoverdevaleting.co.uk site: same URL, same <head> SEO
@@ -51,7 +52,11 @@ const fixUsedCarLead = (html: string) =>
 const PAGES = Object.fromEntries(
   Object.entries({ ...(pages as Record<string, ClonePage>), ...OWN_PAGES }).map(([slug, p]) => [
     slug,
-    { ...p, html: addInternalLinks(fixHeadingOrder(fixUsedCarLead(p.html)), slug) },
+    {
+      ...p,
+      html: addInternalLinks(fixHeadingOrder(enhanceBlogHtml(slug, fixUsedCarLead(p.html))), slug),
+      jsonLd: enhanceBlogJsonLd(slug, p.jsonLd, p.html, p.description),
+    },
   ]),
 );
 

@@ -1,0 +1,306 @@
+import pages from "@/content/clone/pages.json";
+import { LIVE_AREA_URLS } from "@/data/live-urls";
+import { SITE } from "@/data/site";
+
+/**
+ * Blog SEO layer: topic clusters for every guide, used to
+ *  - add a table of contents to long articles,
+ *  - end each article with its most relevant service and three related guides,
+ *  - give every service and location page a "Helpful guides" block (links into the blog),
+ *  - list the Journal posts (database, /journal/…) on the /blog index with the other guides,
+ *  - fill gaps in the article schema (description, author/publisher URLs, FAQPage).
+ */
+
+type Topic =
+  | "valeting" | "detailing" | "cost" | "choosing" | "eco" | "wash" | "paint" | "ceramic" | "interior" | "mould"
+  | "leather" | "restoration" | "classic" | "lease" | "sale" | "seasonal" | "softtop" | "local";
+
+type GuideMeta = { topics: Topic[]; service: string };
+
+/** Cloned articles (root URLs) — topics and the service page each one supports. */
+const ARTICLES: Record<string, GuideMeta> = {
+  "7-benefits-of-mobile-car-valeting-service": { topics: ["valeting", "choosing"], service: "/valeting-service" },
+  "8-trust-checks-to-verify-insured-mobile-car-detailing-technicians-london-before-you-book": { topics: ["choosing", "detailing"], service: "/car-detailing" },
+  "affordable-valeting-service-guide": { topics: ["cost", "valeting", "local"], service: "/valeting-service" },
+  "can-a-rusty-car-be-restored": { topics: ["restoration", "classic"], service: "/car-restoration" },
+  "car-detailing-2026-west-londons-best-mobile-service": { topics: ["detailing", "paint"], service: "/car-detailing" },
+  "car-restoration-increase-resale-value": { topics: ["restoration", "sale"], service: "/car-restoration" },
+  "car-valet-cost-guide": { topics: ["cost", "valeting"], service: "/valeting-service" },
+  "east-london-car-detailing-11-mobile-eco-friendly-secrets-busy-drivers-swear-by": { topics: ["detailing", "eco"], service: "/car-detailing" },
+  "everything-about-car-valeting": { topics: ["valeting", "cost"], service: "/valeting-service" },
+  "exterior-detailing-complete-guide": { topics: ["detailing", "paint"], service: "/car-detailing" },
+  "how-to-choose-car-valeting-in-london": { topics: ["choosing", "valeting"], service: "/valeting-service" },
+  "how-to-choose-the-best-mobile-car-wash-near-me-london-a-busy-drivers-eco-friendly-checklist": { topics: ["wash", "choosing", "eco"], service: "/mobile-car-wash" },
+  "interior-car-valeting-service-guide": { topics: ["interior", "valeting"], service: "/car-interior-deep-clean-west-london" },
+  "joy-of-professional-car-valeting": { topics: ["valeting"], service: "/valeting-service" },
+  "london-weather-car-detailing": { topics: ["seasonal", "paint", "detailing"], service: "/car-detailing" },
+  "role-of-ceramic-coating": { topics: ["ceramic", "paint", "cost"], service: "/car-ceramic-coating" },
+  "steam-cleaning-is-replacing-chemical-car-cleaning": { topics: ["interior", "eco"], service: "/car-interior-deep-clean-west-london" },
+  "summer-car-care-guide": { topics: ["seasonal", "paint"], service: "/valeting-service" },
+  "how-to-remove-mould-and-damp-smell-from-your-car": { topics: ["mould", "interior"], service: "/car-interior-mould-removal" },
+  "mobile-valeting-luxury-classic-cars": { topics: ["classic", "detailing"], service: "/classic-car-detailing" },
+  "mobile-ceramic-coating-explained": { topics: ["ceramic", "paint"], service: "/car-ceramic-coating" },
+  "how-to-check-mobile-car-valet-reviews": { topics: ["choosing"], service: "/valeting-service" },
+  "car-paint-protection-options-compared": { topics: ["ceramic", "paint"], service: "/car-ceramic-coating" },
+  "interior-deep-clean-vs-upholstery-shampoo": { topics: ["interior"], service: "/car-interior-deep-clean-west-london" },
+  "eco-friendly-mobile-car-valeting-checks": { topics: ["eco", "choosing"], service: "/valeting-service" },
+  "mobile-car-valeting-at-home-or-office": { topics: ["valeting"], service: "/valeting-service" },
+  "car-restoration-vs-detailing": { topics: ["restoration", "detailing"], service: "/car-restoration" },
+  "car-valeting-vs-detailing": { topics: ["valeting", "detailing"], service: "/car-detailing" },
+  "car-detailing-west-london-guide": { topics: ["detailing", "paint", "ceramic"], service: "/car-detailing" },
+  "machine-polishing-explained": { topics: ["paint"], service: "/paint-correction-london" },
+  "mobile-valeting-vs-car-wash": { topics: ["wash", "valeting"], service: "/mobile-car-wash" },
+  "car-cleaning-myths": { topics: ["wash", "paint"], service: "/paint-correction-london" },
+  "leather-car-seat-care": { topics: ["leather", "interior"], service: "/car-leather-upholstery-detailing" },
+  "end-of-lease-car-prep": { topics: ["lease", "sale", "valeting"], service: "/car-lease-return-valet-in-london" },
+  "convertible-roof-cleaning": { topics: ["softtop", "classic"], service: "/soft-top-cleaning-proofing-in-london" },
+  "pet-hair-removal-car": { topics: ["interior"], service: "/car-interior-deep-clean-west-london" },
+  "water-log-detailing": { topics: ["mould", "interior"], service: "/car-interior-mould-removal" },
+  "how-often-wash-car": { topics: ["wash", "paint"], service: "/mobile-car-wash" },
+  "winter-car-care-road-salt": { topics: ["seasonal", "paint"], service: "/valeting-service" },
+  "car-valeting-gift-vouchers-christmas": { topics: ["seasonal", "valeting"], service: "/gift-vouchers" },
+  "why-car-windows-mist-up-inside": { topics: ["interior", "seasonal", "mould"], service: "/car-interior-deep-clean-west-london" },
+};
+
+/** Journal posts (database, seeded from content/blog/*.md). Keep in step with those files. */
+const JOURNAL: (GuideMeta & { slug: string; title: string; excerpt: string; cover: string; date: string; cat: string; area?: string[] })[] = [
+  { slug: "how-much-does-a-car-valet-cost-in-london", title: "How Much Does a Car Valet Cost in London? (2026 Prices)", excerpt: "What car valeting really costs in London in 2026 — mini valet, full valet, deep clean and detailing prices, what changes the price, and how to get a quote.", cover: "/images/hand-wash-mini-full-valet.webp", date: "2026-11-10", cat: "Valeting", topics: ["cost", "valeting"], service: "/valeting-service" },
+  { slug: "mobile-car-valeting-west-london-guide", title: "Mobile Car Valeting in West London: 2026 Guide", excerpt: "How mobile car valeting works in West London — services, areas covered, what happens on the day, prices and how to choose a valeter you can trust.", cover: "/images/bmw-i3-snow-foam-ecoverde-van.webp", date: "2026-11-06", cat: "Valeting", topics: ["valeting", "choosing", "local"], service: "/valeting-service" },
+  { slug: "mini-valet-vs-full-valet", title: "Mini Valet vs Full Valet: Which Does Your Car Need?", excerpt: "Mini valet vs full valet compared — what each includes, how long they take, typical UK prices and which one your car actually needs.", cover: "/images/menu-valeting-clean-car-interior.webp", date: "2026-11-02", cat: "Valeting", topics: ["valeting", "cost"], service: "/valeting-service" },
+  { slug: "end-of-lease-car-valet-avoid-charges", title: "End of Lease Car Valet: Avoid Return Charges (2026)", excerpt: "Returning a lease car? How fair wear and tear works, what inspectors check, a handback checklist and how a lease return valet avoids charges.", cover: "/images/snow-foam-valet-brentford.webp", date: "2026-10-29", cat: "Valeting", topics: ["lease", "sale", "valeting"], service: "/car-lease-return-valet-in-london" },
+  { slug: "ceramic-coating-london-cost-guide", title: "Ceramic Coating London: Cost, Lifespan & Is It Worth It?", excerpt: "Ceramic coating in London explained — how it works, how long it lasts, what drives the cost, ceramic vs wax vs sealant and how to make it last.", cover: "/images/ceramic-coating-water-beading-red-paint.webp", date: "2026-10-24", cat: "Detailing", topics: ["ceramic", "paint", "cost"], service: "/car-ceramic-coating" },
+  { slug: "paint-correction-london-swirl-mark-removal", title: "Paint Correction London: Swirl Mark Removal Guide", excerpt: "What causes swirl marks, how single and multi-stage paint correction works, what it costs in London and how to keep paint swirl-free.", cover: "/images/machine-polish-paint-correction-red-car.webp", date: "2026-10-19", cat: "Detailing", topics: ["paint"], service: "/paint-correction-london" },
+  { slug: "how-to-remove-mould-from-car-interior", title: "Mould in Your Car? How to Remove It and Stop It Returning", excerpt: "Why mould grows in cars, the health risks, what you can do yourself, how professional steam and ozone treatment works and how to stop it returning.", cover: "/images/mould-car-interior-before-cleaning.webp", date: "2026-10-14", cat: "Valeting", topics: ["mould", "interior"], service: "/car-interior-mould-removal" },
+  { slug: "car-valeting-chiswick-w4", title: "Car Valeting Chiswick (W4): Mobile Valets at Your Door", excerpt: "Mobile car valeting in Chiswick W4 — services, street parking tips, prices and how to book an eco-friendly valet at home or work.", cover: "/images/john-muriel-founder-ecoverde-van.webp", date: "2026-10-09", cat: "Local", topics: ["valeting", "local"], service: "/valeting-service", area: ["/chiswick"] },
+  { slug: "mobile-car-wash-ealing-eco-friendly", title: "Mobile Car Wash Ealing: Eco-Friendly Washes at Home", excerpt: "Eco-friendly mobile car wash in Ealing — water use compared, our four wash packages and how to book a wash at home, at work or on the street.", cover: "/images/snow-foam-pre-wash-cta.webp", date: "2026-10-03", cat: "Local", topics: ["wash", "eco", "local"], service: "/mobile-car-wash", area: ["/ealing"] },
+  { slug: "car-detailing-kensington-notting-hill", title: "Car Detailing in Kensington & Notting Hill", excerpt: "Mobile car detailing in Kensington, Notting Hill and Holland Park — supercar and classic care, paint correction, ceramic coating and soft-top proofing.", cover: "/images/porsche-taycan-valet-at-home.webp", date: "2026-09-26", cat: "Local", topics: ["detailing", "classic", "local"], service: "/car-detailing", area: ["/mobile-car-valeting-kensington", "/mobile-car-valeting-notting-hill", "/car-valeting-holland-park", "/south-kensington"] },
+];
+
+/** Topics each service page's guides should cover. */
+const SERVICE_TOPICS: Record<string, Topic[]> = {
+  "/valeting-service": ["valeting", "cost"],
+  "/car-detailing": ["detailing", "paint"],
+  "/mobile-car-wash": ["wash", "eco"],
+  "/car-restoration": ["restoration", "classic"],
+  "/car-ceramic-coating": ["ceramic", "paint"],
+  "/paint-correction-london": ["paint", "ceramic"],
+  "/car-interior-deep-clean-west-london": ["interior"],
+  "/car-interior-mould-removal": ["mould", "interior"],
+  "/classic-car-detailing": ["classic", "restoration"],
+  "/supercar-detailing": ["classic", "paint", "ceramic"],
+  "/car-leather-upholstery-detailing": ["leather", "interior"],
+  "/car-lease-return-valet-in-london": ["lease", "sale"],
+  "/ultimate-pre-sale-valet-in-london": ["sale", "lease"],
+  "/used-car-valet-london": ["interior", "mould", "sale"],
+  "/soft-top-cleaning-proofing-in-london": ["softtop", "classic"],
+  "/alloy-wheel-refurbishment-london": ["paint", "detailing"],
+  "/bodywork-paint-respraying-london": ["paint", "restoration"],
+  "/dent-removal-panel-repair": ["paint", "sale"],
+  "/bumper-scuff-repair": ["paint", "lease"],
+  "/fleet-and-commercial-vehicle-valeting": ["valeting", "choosing"],
+  "/monthly-car-valeting-service": ["valeting", "wash", "seasonal"],
+  "/gift-vouchers": ["seasonal", "valeting"],
+};
+
+/** Evergreen guides shared out across the location pages (three per page, chosen by URL). */
+const LOCAL_POOL = [
+  "/car-valet-cost-guide", "/car-valeting-vs-detailing", "/how-to-choose-car-valeting-in-london", "/mobile-valeting-vs-car-wash",
+  "/journal/mini-valet-vs-full-valet", "/mobile-car-valeting-at-home-or-office", "/how-often-wash-car", "/eco-friendly-mobile-car-valeting-checks",
+  "/8-trust-checks-to-verify-insured-mobile-car-detailing-technicians-london-before-you-book", "/journal/mobile-car-valeting-west-london-guide",
+  "/how-to-check-mobile-car-valet-reviews", "/7-benefits-of-mobile-car-valeting-service",
+];
+
+// ---------------------------------------------------------------------------------------------
+
+type Guide = GuideMeta & { href: string; title: string; date: string; card: string; area?: string[] };
+
+const P = pages as Record<string, { title: string; description?: string; html: string; jsonLd: string[] }>;
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const isoDate = (d: string) => {
+  const m = /^(\d{1,2}) (\w+) (\d{4})$/.exec(d.trim());
+  return m ? `${m[3]}-${String(MONTHS.indexOf(m[2]) + 1).padStart(2, "0")}-${m[1].padStart(2, "0")}` : "";
+};
+const longDate = (iso: string) => {
+  const [y, m, d] = iso.split("-").map(Number);
+  return `${d} ${MONTHS[m - 1]} ${y}`;
+};
+const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const text = (h: string) => h.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+
+/** The /blog index cards, reused verbatim (with an <h3>) wherever a guide is listed. */
+const INDEX_CARDS = new Map(
+  [...P.blog.html.matchAll(/<a class="blog-card" href="(\/[^"]+)">[\s\S]*?<\/a>/g)].map((m) => [m[1], m[0]]),
+);
+
+const journalCard = (j: (typeof JOURNAL)[number]) =>
+  `<a class="blog-card" href="/journal/${j.slug}"><span class="bc-img"><img src="${j.cover}" alt="${esc(j.title)}" loading="lazy" width="800" height="500"></span>` +
+  `<span class="bc-body"><span class="bc-meta"><span class="cat">${j.cat}</span><span class="date">${longDate(j.date)}</span></span>` +
+  `<h2>${esc(j.title)}</h2><p>${esc(j.excerpt)}</p><span class="bc-more">Read article →</span></span></a>`;
+
+const GUIDES: Guide[] = [
+  ...Object.entries(ARTICLES).map(([slug, meta]) => {
+    const html = P[slug].html;
+    const href = `/${slug}`;
+    const card = INDEX_CARDS.get(href);
+    if (!card) throw new Error(`Blog index has no card for ${href}`);
+    return {
+      ...meta,
+      href,
+      title: text(/<h1[^>]*>([\s\S]*?)<\/h1>/.exec(html)?.[1] ?? slug),
+      date: isoDate(/class="date">([^<]+)/.exec(card)?.[1] ?? ""),
+      card,
+    };
+  }),
+  ...JOURNAL.map((j) => ({ ...j, href: `/journal/${j.slug}`, card: journalCard(j) })),
+];
+const BY_HREF = new Map(GUIDES.map((g) => [g.href, g]));
+
+const overlap = (a: Topic[], b: Topic[]) => a.filter((t) => b.includes(t)).length;
+
+const hash = (s: string) => [...s].reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0, 7);
+
+/** Best-scoring guides; ties are broken by a stable per-page hash so links spread across the whole archive. */
+function pick(score: (g: Guide) => number, exclude: string, n: number): Guide[] {
+  return GUIDES.filter((g) => g.href !== exclude)
+    .map((g) => ({ g, s: score(g), t: hash(exclude + g.href) }))
+    .filter((x) => x.s > 0)
+    .sort((a, b) => b.s - a.s || a.t - b.t)
+    .slice(0, n)
+    .map((x) => x.g);
+}
+
+/** The three guides most related to a guide (shared topics, then same service, then newest). */
+export function relatedGuides(href: string, n = 3): Guide[] {
+  const me = BY_HREF.get(href);
+  if (!me) return [];
+  return pick((g) => overlap(g.topics, me.topics) * 3 + (g.service === me.service ? 2 : 0), href, n);
+}
+
+const cards = (gs: Guide[]) => gs.map((g) => g.card.replace(/<h2>([\s\S]*?)<\/h2>/, "<h3>$1</h3>")).join("\n");
+
+function serviceCard(href: string): string {
+  const page = P[href.slice(1)];
+  if (!page) return "";
+  const name = text(/<h1[^>]*>([\s\S]*?)<\/h1>/.exec(page.html)?.[1] ?? "").replace(/\s+in (?:West )?London.*$/i, "");
+  return `<aside class="related-service"><span class="eyebrow">Related service</span><h3>${name}</h3>` +
+    (page.description ? `<p>${page.description}</p>` : "") +
+    `<div class="rs-actions"><a class="btn btn-primary" href="${href}">View the service</a>` +
+    `<button class="btn btn-outline" data-book="">Get a free quote</button></div></aside>`;
+}
+
+const QUOTE_CTA = '<section class="imgband cta-band-img" id="quote-cta">';
+const insertBeforeCta = (html: string, block: string) =>
+  html.includes(QUOTE_CTA) ? html.replace(QUOTE_CTA, `${block}\n${QUOTE_CTA}`) : html + block;
+
+/** "In this guide" contents for articles with enough sections to need one. */
+function addToc(html: string): string {
+  const start = html.indexOf('<div class="article-prose">');
+  const end = html.lastIndexOf("</article>");
+  const prose = html.slice(start, end);
+  const items = [...prose.matchAll(/<h2[^>]*\sid="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/g)]
+    .map((m) => ({ id: m[1], label: text(m[2]).replace(/&nbsp;/g, " ").replace(/:$/, "") }))
+    .filter((h) => h.label && !/^(?:frequently asked|faqs?\b|get a free estimate|book your|a final thought)/i.test(h.label));
+  const words = text(prose).split(" ").length;
+  if (items.length < 4 || words < 700) return html;
+  const toc =
+    `<nav class="article-toc" aria-label="In this guide"><p class="toc-title">In this guide</p><ol>` +
+    items.map((h) => `<li><a href="#${h.id}">${h.label}</a></li>`).join("") +
+    `</ol></nav>`;
+  const open = '<div class="article-prose">';
+  return html.slice(0, start) + open + toc + html.slice(start + open.length);
+}
+
+/** Related service + "Keep reading" after an article. */
+function addRelated(html: string, href: string): string {
+  const me = BY_HREF.get(href)!;
+  const block =
+    `<section class="block band-paper related-guides"><div class="wrap">` +
+    serviceCard(me.service) +
+    `<div class="section-head"><span class="eyebrow">Keep reading</span><h2 class="title">Related guides</h2></div>` +
+    `<div class="blog-grid">${cards(relatedGuides(href))}</div>` +
+    `<p class="all-guides"><a href="/blog">Browse all car care guides →</a></p></div></section>`;
+  return insertBeforeCta(html, block);
+}
+
+function guidesBlock(gs: Guide[], heading: string): string {
+  if (!gs.length) return "";
+  return `<section class="block band-paper related-guides"><div class="wrap">` +
+    `<div class="section-head"><span class="eyebrow">From the Journal</span><h2 class="title">${heading}</h2></div>` +
+    `<div class="blog-grid">${cards(gs)}</div>` +
+    `<p class="all-guides"><a href="/blog">Browse all car care guides →</a></p></div></section>`;
+}
+
+const AREA_HREFS = new Set(Object.values(LIVE_AREA_URLS));
+
+/** Guides for a service or location page. */
+export function guidesForPage(href: string): Guide[] {
+  const topics = SERVICE_TOPICS[href];
+  if (topics) return pick((g) => overlap(g.topics, topics) * 3 + (g.service === href ? 4 : 0), href, 3);
+  if (AREA_HREFS.has(href)) {
+    const local = GUIDES.filter((g) => g.area?.includes(href));
+    const start = hash(href) % LOCAL_POOL.length;
+    const pool = [...LOCAL_POOL.slice(start), ...LOCAL_POOL.slice(0, start)].map((h) => BY_HREF.get(h)!);
+    return [...local, ...pool].slice(0, 3);
+  }
+  return [];
+}
+
+/** The /blog index with the Journal posts listed in date order alongside the other guides. */
+function blogIndex(html: string): string {
+  return html.replace(/(<div class="blog-grid">)([\s\S]*?)(\n  <\/div>\n<\/div><\/section>)/, (_, open: string, _inner: string, close: string) => {
+    const all = [...GUIDES].sort((a, b) => b.date.localeCompare(a.date));
+    return open + "\n" + all.map((g) => g.card).join("\n") + close;
+  });
+}
+
+/** Page-level enhancements, applied to every cloned page before internal linking. */
+export function enhanceBlogHtml(slug: string, html: string): string {
+  const href = `/${slug}`;
+  if (slug === "blog") return blogIndex(html);
+  if (ARTICLES[slug]) return addRelated(addToc(html), href);
+  const gs = guidesForPage(href);
+  if (gs.length) return insertBeforeCta(html, guidesBlock(gs, AREA_HREFS.has(href) ? "Car care guides" : "Helpful guides"));
+  return html;
+}
+
+/** Schema gaps: description, author/publisher URLs, FAQPage for Q&A sections without one. */
+export function enhanceBlogJsonLd(slug: string, jsonLd: string[], html: string, description?: string): string[] {
+  if (!ARTICLES[slug]) return jsonLd;
+  const out = jsonLd.map((j) => {
+    const o = JSON.parse(j);
+    if (o["@type"] !== "BlogPosting") return j;
+    if (description && !o.description) o.description = description;
+    if (o.author && !o.author.url) o.author.url = `${SITE.url}/about`;
+    if (o.publisher && !o.publisher.url) o.publisher.url = SITE.url;
+    o.isPartOf ??= { "@type": "Blog", name: "The Ecoverde Journal", url: `${SITE.url}/blog` };
+    return JSON.stringify(o);
+  });
+  if (!jsonLd.some((j) => j.includes('"FAQPage"'))) {
+    const faq = html.split(/<h2[^>]*>(?:Frequently Asked Questions|FAQs?)[^<]*<\/h2>/i)[1]?.split(/<h2|<\/div>/)[0] ?? "";
+    const qa = [...faq.matchAll(/<p><strong>(?:Q\d+:\s*)?([^<]+?)<\/strong><br>\s*([\s\S]*?)<\/p>/g)].map((m) => ({
+      "@type": "Question",
+      name: text(m[1]),
+      acceptedAnswer: { "@type": "Answer", text: text(m[2]) },
+    }));
+    if (qa.length >= 2) out.push(JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: qa }));
+  }
+  return out;
+}
+
+/** Related guides (any kind) for a Journal post, for /journal/[slug]. */
+export const journalRelated = (slug: string) =>
+  relatedGuides(`/journal/${slug}`).map((g) => ({
+    href: g.href,
+    title: g.title,
+    image: /<img[^>]*\ssrc="([^"]+)"/.exec(g.card)?.[1] ?? "",
+    excerpt: text(/<p>([\s\S]*?)<\/p>/.exec(g.card)?.[1] ?? "").replace(/&amp;/g, "&").replace(/&#39;|&rsquo;/g, "’"),
+  }));
+
+/** The service page a Journal post supports. */
+export const journalService = (slug: string) => {
+  const j = JOURNAL.find((x) => x.slug === slug);
+  const page = j && P[j.service.slice(1)];
+  if (!j || !page) return undefined;
+  const name = text(/<h1[^>]*>([\s\S]*?)<\/h1>/.exec(page.html)?.[1] ?? "").replace(/\s+in (?:West )?London.*$/i, "");
+  return { href: j.service, name };
+};

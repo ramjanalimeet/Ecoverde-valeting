@@ -113,7 +113,7 @@ const MAX_PER_BLOCK = 2;
 const VOID = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"]);
 const PROSE = new Set(["p", "li", "td", "dd"]);
 const BLOCKED_TAGS = new Set(["a", "button", "h1", "h2", "h3", "h4", "h5", "h6", "summary", "script", "style", "label", "select", "option", "nav", "svg", "figcaption", "blockquote", "form", "table"]);
-const BLOCKED_CLASS = /\b(?:btn|eyebrow|svc-tag|svc-price|price-pill|area-tags|area-list|breadcrumb|vc-tag|business-contact|contact-info|stepn|badge|rs-|review)/;
+const BLOCKED_CLASS = /\b(?:related-service|article-toc|btn|eyebrow|svc-tag|svc-price|price-pill|area-tags|area-list|breadcrumb|vc-tag|business-contact|contact-info|stepn|badge|rs-|review)/;
 
 type Frame = { tag: string; blocked: boolean; block?: { links: number } };
 

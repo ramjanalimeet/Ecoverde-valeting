@@ -9,6 +9,7 @@ import { PHOTOS, altFor } from "@/data/images";
 import { PRIMARY_PHONE, SITE, quoteHref } from "@/data/site";
 import { getDB, type Post } from "@/lib/db";
 import { RichText, analyse } from "@/lib/richtext";
+import { journalRelated, journalService } from "@/lib/blog";
 
 export const dynamic = "force-dynamic";
 
@@ -53,15 +54,22 @@ export default async function JournalPost({ params }: { params: Promise<{ slug: 
   const cover = post.cover;
   const toc = headings.filter((h) => !/^frequently asked|^faq/i.test(h.text));
 
-  const db = await getDB();
-  const more = db
-    ? (
-        await db
-          .prepare("SELECT slug, title, excerpt, cover FROM posts WHERE status = 'published' AND slug != ? ORDER BY published_at DESC LIMIT 3")
-          .bind(post.slug)
-          .all<Pick<Post, "slug" | "title" | "excerpt" | "cover">>()
-      ).results
-    : [];
+  // Topic-related guides from the whole blog (not just the newest Journal posts), and the service it supports.
+  let more = journalRelated(post.slug);
+  if (!more.length) {
+    // Posts published from the dashboard after the topic map was written: newest Journal posts instead.
+    const db = await getDB();
+    const rows = db
+      ? (
+          await db
+            .prepare("SELECT slug, title, excerpt, cover FROM posts WHERE status = 'published' AND slug != ? ORDER BY published_at DESC LIMIT 3")
+            .bind(post.slug)
+            .all<Pick<Post, "slug" | "title" | "excerpt" | "cover">>()
+        ).results
+      : [];
+    more = rows.map((r) => ({ href: `/journal/${r.slug}`, title: r.title, image: r.cover ?? "", excerpt: r.excerpt ?? "" }));
+  }
+  const service = journalService(post.slug);
 
   const jsonLd: Record<string, unknown>[] = [
     {
@@ -74,15 +82,16 @@ export default async function JournalPost({ params }: { params: Promise<{ slug: 
       dateModified: post.updated_at,
       wordCount: words,
       mainEntityOfPage: `${SITE.url}/journal/${post.slug}`,
-      author: { "@type": "Person", name: SITE.founder, jobTitle: "Founder", worksFor: { "@type": "Organization", name: SITE.legalName } },
-      publisher: { "@type": "Organization", name: SITE.legalName, logo: { "@type": "ImageObject", url: `${SITE.url}/images/logo.png` } },
+      isPartOf: { "@type": "Blog", name: "The Ecoverde Journal", url: `${SITE.url}/blog` },
+      author: { "@type": "Person", name: SITE.founder, url: `${SITE.url}/about`, jobTitle: "Founder", worksFor: { "@type": "Organization", name: SITE.legalName } },
+      publisher: { "@type": "Organization", name: SITE.legalName, url: SITE.url, logo: { "@type": "ImageObject", url: `${SITE.url}/assets/img/logo.png` } },
     },
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: SITE.url },
-        { "@type": "ListItem", position: 2, name: "Journal", item: `${SITE.url}/journal` },
+        { "@type": "ListItem", position: 2, name: "Journal", item: `${SITE.url}/blog` },
         { "@type": "ListItem", position: 3, name: post.title, item: `${SITE.url}/journal/${post.slug}` },
       ],
     },
@@ -144,6 +153,11 @@ export default async function JournalPost({ params }: { params: Promise<{ slug: 
               <div>
                 <p className="article__cta-title">Want this done at your door?</p>
                 <p>Send a photo of your car and John will call with a free, tailored quote — fully mobile across West London, 7 days a week.</p>
+                {service && (
+                  <p>
+                    See what&rsquo;s included in our <Link href={service.href}>{service.name}</Link> service.
+                  </p>
+                )}
               </div>
               <div className="article__cta-actions">
                 <Link className="btn btn--primary" href={quoteHref()}>
@@ -163,21 +177,21 @@ export default async function JournalPost({ params }: { params: Promise<{ slug: 
           <div className="container">
             <p className="eyebrow">Keep Reading</p>
             <h2>
-              More from the <em>Journal</em>
+              Related <em>guides</em>
             </h2>
             <ul className="services-grid">
               {more.map((m) => (
-                <li key={m.slug} className="scard">
-                  <Link href={`/journal/${m.slug}`} className="scard__media" tabIndex={-1} aria-hidden="true">
+                <li key={m.href} className="scard">
+                  <Link href={m.href} className="scard__media" tabIndex={-1} aria-hidden="true">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={m.cover || PHOTOS.heroBmw.src} alt="" loading="lazy" className="scard__img" />
+                    <img src={m.image || PHOTOS.heroBmw.src} alt="" loading="lazy" className="scard__img" />
                   </Link>
                   <div className="scard__body">
                     <h3>
-                      <Link href={`/journal/${m.slug}`}>{m.title}</Link>
+                      <Link href={m.href}>{m.title}</Link>
                     </h3>
                     {m.excerpt && <p>{m.excerpt}</p>}
-                    <Link className="link-arrow" href={`/journal/${m.slug}`}>
+                    <Link className="link-arrow" href={m.href}>
                       Read article <ArrowRight width={14} height={14} />
                     </Link>
                   </div>
