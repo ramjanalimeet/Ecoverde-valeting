@@ -245,8 +245,14 @@ export function guidesForPage(href: string): Guide[] {
   return [];
 }
 
-/** The /blog index with the Journal posts listed in date order alongside the other guides. */
+/** The WhatsApp button the article pages carry in their quote band, reused on the index. */
+const WHATSAPP_BTN = /<a href="https:\/\/wa\.me\/\d+" class="btn btn-outline"[^>]*>[\s\S]*?WhatsApp Us<\/a>/.exec(P["pet-hair-removal-car"].html)?.[0] ?? "";
+
+/** The /blog index: Journal posts listed in date order with the other guides; WhatsApp in the quote band. */
 function blogIndex(html: string): string {
+  html = html.replace('<section class="page-hero">', '<section class="page-hero blog-index-hero">');
+  if (WHATSAPP_BTN && !html.includes("wa.me/"))
+    html = html.replace(/(<section class="imgband cta-band-img" id="quote-cta">[\s\S]*?Call 07495 400369<\/a>)/, `$1${WHATSAPP_BTN}`);
   return html.replace(/(<div class="blog-grid">)([\s\S]*?)(\n  <\/div>\n<\/div><\/section>)/, (_, open: string, _inner: string, close: string) => {
     const all = [...GUIDES].sort((a, b) => b.date.localeCompare(a.date));
     return open + "\n" + all.map((g) => g.card).join("\n") + close;

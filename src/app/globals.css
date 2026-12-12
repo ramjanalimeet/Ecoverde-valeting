@@ -3667,3 +3667,8 @@ body {
     background: rgba(9, 40, 30, 0.97);
   }
 }
+
+/* Blog index, articles and Journal posts carry WhatsApp in their own quote band, so drop the footer's CTA strip there. */
+body:has(.blog-index-hero, .blog-hero, .article__head) .ft__cta {
+  display: none;
+}
