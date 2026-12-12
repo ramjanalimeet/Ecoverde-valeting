@@ -199,8 +199,23 @@ export function FinalCta({
   text = "Send a quick photo or video of your car and we'll come back with a tailored quote. Fully mobile, fully eco, across West London — 7 days a week.",
   whatsapp = true,
   call = true,
+  callFirst = false,
   whatsappLabel = "Message on WhatsApp",
-}: { eyebrow?: string; title?: string; text?: string; whatsapp?: boolean; call?: boolean; whatsappLabel?: string } = {}) {
+}: {
+  eyebrow?: string;
+  title?: string;
+  text?: string;
+  whatsapp?: boolean;
+  call?: boolean;
+  /** Put the call button before WhatsApp (between the quote and WhatsApp buttons). */
+  callFirst?: boolean;
+  whatsappLabel?: string;
+} = {}) {
+  const callButton = call && (
+    <a className="btn btn--ghost" href={`tel:${PRIMARY_PHONE.tel}`}>
+      <PhoneIcon width={16} height={16} /> Call {PRIMARY_PHONE.display}
+    </a>
+  );
   return (
     <section className="final-cta" aria-labelledby="final-title">
       <Image src="/images/snow-foam-pre-wash-cta.webp" alt="" fill sizes="100vw" className="final-cta__bg" />
@@ -214,16 +229,13 @@ export function FinalCta({
           <Link className="btn btn--white" href={quoteHref()}>
             Get a Free Quote <ArrowRight width={16} height={16} />
           </Link>
+          {callFirst && callButton}
           {whatsapp && (
             <a className="btn btn--ghost" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
               <WhatsAppIcon width={16} height={16} /> {whatsappLabel}
             </a>
           )}
-          {call && (
-            <a className="btn btn--ghost" href={`tel:${PRIMARY_PHONE.tel}`}>
-              <PhoneIcon width={16} height={16} /> Call {PRIMARY_PHONE.display}
-            </a>
-          )}
+          {!callFirst && callButton}
         </div>
       </div>
     </section>
