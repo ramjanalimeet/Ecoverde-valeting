@@ -73,4 +73,4 @@ From several hours for an enhancement detail to a day or more for multi-stage pa
 Yes — leather is cleaned, conditioned and protected, and Alcantara is cleaned with dedicated products. See [leather & upholstery](/services/leather-upholstery).
 
 ### How do I get a detailing quote?
-[Request a free quote](/#quote) or send photos on WhatsApp to 07495 400369. For paint work we may ask for close-ups in daylight.
+[Request a free quote](/#quote) or send photos on WhatsApp to 07871 553827. For paint work we may ask for close-ups in daylight.

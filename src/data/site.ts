@@ -181,16 +181,27 @@ export const ALL_AREAS: Area[] = AREA_BASES.flatMap((b) => [
 ]);
 export const areaHref = (slug: string) => LIVE_AREA_URLS[slug] ?? `/areas/${slug}`;
 
-/** Location page path (e.g. "/chelsea", "/areas/chelsea") → the base that covers it. */
-const BASE_BY_PATH: Record<string, string> = Object.fromEntries(
-  ALL_AREAS.flatMap((a) => [
-    [areaHref(a.slug), a.base.slug],
-    [`/areas/${a.slug}`, a.base.slug],
-  ]),
-);
+/**
+ * Blog posts written about one base's areas → that base, so their call / WhatsApp buttons use its number.
+ * General and mixed-area guides are left out and keep the main line.
+ */
+export const BLOG_POST_BASES: Record<string, string> = {
+  "/journal/car-detailing-kensington-notting-hill": "ladbroke-grove", // Kensington, Notting Hill, Holland Park
+};
+
+/** Location page path (e.g. "/chelsea", "/areas/chelsea") or local blog post → the base that covers it. */
+const BASE_BY_PATH: Record<string, string> = {
+  ...Object.fromEntries(
+    ALL_AREAS.flatMap((a) => [
+      [areaHref(a.slug), a.base.slug],
+      [`/areas/${a.slug}`, a.base.slug],
+    ]),
+  ),
+  ...BLOG_POST_BASES,
+};
 
 /**
- * The phone (calls + WhatsApp) for a page: on a location page, that location's base number only;
+ * The phone (calls + WhatsApp) for a page: on a location page or a local blog post, that base's number only;
  * everywhere else null, meaning the site-wide default (PRIMARY_PHONE, both numbers in the footer).
  */
 export function locationPhone(pathname: string | null | undefined): Phone | null {
@@ -198,6 +209,26 @@ export function locationPhone(pathname: string | null | undefined): Phone | null
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
   const base = BASE_BY_PATH[path];
   return base ? BASE_PHONES[base] : null;
+}
+
+/**
+ * Point every other base's number in a page body at this phone: tel: and wa.me links, and the number as
+ * written ("07495 400369" or "07495400369").
+ */
+export function localisePhones(html: string, phone: Phone): string {
+  const digits = waNumber(phone);
+  const national = phone.display.replace(/\s/g, "");
+  return SITE.phones
+    .filter((p) => p.tel !== phone.tel)
+    .reduce(
+      (h, p) =>
+        h
+          .replaceAll(`wa.me/${waNumber(p)}`, `wa.me/${digits}`)
+          .replaceAll(`tel:${p.tel}`, `tel:${phone.tel}`)
+          .replaceAll(p.display, phone.display)
+          .replaceAll(p.display.replace(/\s/g, ""), national),
+      html,
+    );
 }
 
 /** Link that preselects a service in the quote form. */

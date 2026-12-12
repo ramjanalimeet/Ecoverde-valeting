@@ -6,7 +6,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ArrowRight, PhoneIcon } from "@/components/Icons";
 import { FinalCta } from "@/components/Sections";
 import { PHOTOS, altFor } from "@/data/images";
-import { PRIMARY_PHONE, SITE, quoteHref } from "@/data/site";
+import { PRIMARY_PHONE, SITE, localisePhones, locationPhone, quoteHref } from "@/data/site";
 import { getDB, type Post } from "@/lib/db";
 import { RichText, analyse } from "@/lib/richtext";
 import { journalRelated, journalService } from "@/lib/blog";
@@ -49,7 +49,11 @@ export default async function JournalPost({ params }: { params: Promise<{ slug: 
   const post = await getPost((await params).slug);
   if (!post) notFound();
   const published = post.published_at || post.created_at;
-  const { faqs, headings, words } = analyse(post.body);
+  // Posts about one base's areas use that base's number throughout (BLOG_POST_BASES in site.ts).
+  const local = locationPhone(`/journal/${post.slug}`);
+  const phone = local ?? PRIMARY_PHONE;
+  const body = local ? localisePhones(post.body, local) : post.body;
+  const { faqs, headings, words } = analyse(body);
   const minutes = Math.max(1, Math.round(words / 220));
   const cover = post.cover;
   const toc = headings.filter((h) => !/^frequently asked|^faq/i.test(h.text));
@@ -147,7 +151,7 @@ export default async function JournalPost({ params }: { params: Promise<{ slug: 
             </nav>
           )}
           <div className="prose article__body">
-            <RichText text={post.body} />
+            <RichText text={body} />
 
             <aside className="article__cta">
               <div>
@@ -163,8 +167,8 @@ export default async function JournalPost({ params }: { params: Promise<{ slug: 
                 <Link className="btn btn--primary" href={quoteHref()}>
                   Get a Free Quote <ArrowRight width={16} height={16} />
                 </Link>
-                <a className="btn btn--outline" href={`tel:${PRIMARY_PHONE.tel}`}>
-                  <PhoneIcon width={16} height={16} /> {PRIMARY_PHONE.display}
+                <a className="btn btn--outline" href={`tel:${phone.tel}`}>
+                  <PhoneIcon width={16} height={16} /> {phone.display}
                 </a>
               </div>
             </aside>
@@ -201,7 +205,7 @@ export default async function JournalPost({ params }: { params: Promise<{ slug: 
           </div>
         </section>
       )}
-      <FinalCta callFirst whatsappLabel="Continue on WhatsApp" />
+      <FinalCta callFirst whatsappLabel="Continue on WhatsApp" phone={phone} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </>
   );

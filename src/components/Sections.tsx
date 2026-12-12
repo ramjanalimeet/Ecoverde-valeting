@@ -3,7 +3,7 @@ import Image from "next/image";
 import { preload } from "react-dom";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { PRIMARY_PHONE, REVIEWS, quoteHref, whatsappLink } from "@/data/site";
+import { PRIMARY_PHONE, REVIEWS, quoteHref, whatsappLink, type Phone } from "@/data/site";
 import { ArrowRight, FeatureIcon, PhoneIcon, StarIcon, WhatsAppIcon } from "./Icons";
 import InsuranceCertificate from "./InsuranceCertificate";
 
@@ -201,6 +201,7 @@ export function FinalCta({
   call = true,
   callFirst = false,
   whatsappLabel = "Message on WhatsApp",
+  phone = PRIMARY_PHONE,
 }: {
   eyebrow?: string;
   title?: string;
@@ -210,10 +211,12 @@ export function FinalCta({
   /** Put the call button before WhatsApp (between the quote and WhatsApp buttons). */
   callFirst?: boolean;
   whatsappLabel?: string;
+  /** Number for Call and WhatsApp (defaults to the main line). */
+  phone?: Phone;
 } = {}) {
   const callButton = call && (
-    <a className="btn btn--ghost" href={`tel:${PRIMARY_PHONE.tel}`}>
-      <PhoneIcon width={16} height={16} /> Call {PRIMARY_PHONE.display}
+    <a className="btn btn--ghost" href={`tel:${phone.tel}`}>
+      <PhoneIcon width={16} height={16} /> Call {phone.display}
     </a>
   );
   return (
@@ -231,7 +234,7 @@ export function FinalCta({
           </Link>
           {callFirst && callButton}
           {whatsapp && (
-            <a className="btn btn--ghost" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
+            <a className="btn btn--ghost" href={whatsappLink(undefined, phone)} target="_blank" rel="noopener noreferrer">
               <WhatsAppIcon width={16} height={16} /> {whatsappLabel}
             </a>
           )}
