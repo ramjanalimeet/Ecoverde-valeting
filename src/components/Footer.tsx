@@ -101,8 +101,8 @@ export default function Footer() {
             <Link className="btn btn--white" href={quoteHref()}>
               Get a Free Quote <ArrowRight width={16} height={16} />
             </Link>
-            <WhatsAppLink className="btn btn--ghost">
-              <WhatsAppIcon width={16} height={16} /> Continue on WhatsApp
+            <WhatsAppLink className="btn btn--wa">
+              <WhatsAppIcon width={18} height={18} /> Continue on WhatsApp
             </WhatsAppLink>
           </div>
         </div>

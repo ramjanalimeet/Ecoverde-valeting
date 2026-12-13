@@ -107,6 +107,11 @@
 .lv .btn-ghost:hover{transform:translateY(-3px);background:#fff;box-shadow:var(--shadow-soft)}
 .lv .btn-dark{background:var(--grad-deep);color:#fff;box-shadow:0 14px 30px -14px rgba(11,51,38,.7)}
 .lv .btn-dark:hover{transform:translateY(-3px);filter:brightness(1.08)}
+.lv .btn-wa{background:linear-gradient(135deg,#2bdc6f 0%,#1faa52 100%);color:#fff;border-color:rgba(255,255,255,.28);text-shadow:0 1px 1px rgba(6,59,29,.35);box-shadow:0 14px 30px -12px rgba(4,48,24,.75),inset 0 1px 0 rgba(255,255,255,.25)}
+.lv .btn-wa:hover{transform:translateY(-3px);filter:brightness(1.06)}
+.lv .btn-call{background:linear-gradient(135deg,#0b3326 0%,#08231a 100%);color:#fff;border-color:rgba(111,220,159,.35);box-shadow:0 14px 30px -14px rgba(3,20,14,.8)}
+.lv .btn-call svg{color:#6fdc9f}
+.lv .btn-call:hover{transform:translateY(-3px);border-color:#6fdc9f}
 
 /* =====================  HEADER  ===================== */
 .lv header{position:sticky;top:0;z-index:100;padding:16px 0 0}

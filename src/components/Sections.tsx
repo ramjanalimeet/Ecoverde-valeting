@@ -215,7 +215,7 @@ export function FinalCta({
   phone?: Phone;
 } = {}) {
   const callButton = call && (
-    <a className="btn btn--ghost" href={`tel:${phone.tel}`}>
+    <a className="btn btn--call" href={`tel:${phone.tel}`}>
       <PhoneIcon width={16} height={16} /> Call {phone.display}
     </a>
   );
@@ -234,8 +234,8 @@ export function FinalCta({
           </Link>
           {callFirst && callButton}
           {whatsapp && (
-            <a className="btn btn--ghost" href={whatsappLink(undefined, phone)} target="_blank" rel="noopener noreferrer">
-              <WhatsAppIcon width={16} height={16} /> {whatsappLabel}
+            <a className="btn btn--wa" href={whatsappLink(undefined, phone)} target="_blank" rel="noopener noreferrer">
+              <WhatsAppIcon width={18} height={18} /> {whatsappLabel}
             </a>
           )}
           {!callFirst && callButton}

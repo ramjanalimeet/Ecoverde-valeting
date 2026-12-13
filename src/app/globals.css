@@ -323,6 +323,34 @@ textarea:where(:not(.lv *)) {
 .btn--whatsapp:hover {
   background: #1ebe5a;
 }
+/* WhatsApp + Call buttons on dark / photo CTA bands */
+.btn--wa {
+  background: linear-gradient(135deg, #2bdc6f 0%, #1faa52 100%);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #fff;
+  text-shadow: 0 1px 1px rgba(6, 59, 29, 0.35);
+  box-shadow: 0 10px 24px -10px rgba(4, 48, 24, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.btn--wa svg {
+  filter: drop-shadow(0 1px 1px rgba(6, 59, 29, 0.35));
+}
+.btn--wa:hover {
+  filter: brightness(1.06);
+  box-shadow: 0 14px 30px -10px rgba(4, 48, 24, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+.btn--call {
+  background: linear-gradient(135deg, var(--deep) 0%, var(--deep-2) 100%);
+  border-color: rgba(111, 220, 159, 0.35);
+  color: #fff;
+  box-shadow: 0 10px 24px -12px rgba(3, 20, 14, 0.8);
+}
+.btn--call svg {
+  color: var(--green-light);
+}
+.btn--call:hover {
+  border-color: var(--green-light);
+  box-shadow: 0 14px 30px -12px rgba(3, 20, 14, 0.9);
+}
 .icon-btn {
   display: inline-grid;
   place-items: center;
