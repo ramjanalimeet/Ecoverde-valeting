@@ -113,7 +113,7 @@ export function Hero() {
             <a className="btn btn--glass" href={`tel:${PRIMARY_PHONE.tel}`}>
               <PhoneIcon width={16} height={16} /> Call Now
             </a>
-            <a className="btn btn--glass" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
+            <a className="btn btn--glass btn--wa-ico" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
               <WhatsAppIcon width={16} height={16} /> WhatsApp Us
             </a>
           </div>
