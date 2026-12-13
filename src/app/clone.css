@@ -107,9 +107,8 @@
 .lv .btn-ghost:hover{transform:translateY(-3px);background:#fff;box-shadow:var(--shadow-soft)}
 .lv .btn-dark{background:var(--grad-deep);color:#fff;box-shadow:0 14px 30px -14px rgba(11,51,38,.7)}
 .lv .btn-dark:hover{transform:translateY(-3px);filter:brightness(1.08)}
-.lv .btn-wa{background:linear-gradient(135deg,#2ea771 0%,#17805a 100%);color:#fff;border-color:rgba(111,220,159,.55);box-shadow:0 14px 30px -16px rgba(4,40,28,.7),inset 0 1px 0 rgba(255,255,255,.18)}
-.lv .btn-wa svg{color:#c8f5db}
-.lv .btn-wa:hover{transform:translateY(-3px);background:linear-gradient(135deg,#34b47c 0%,#1a8b62 100%);border-color:#6fdc9f}
+.lv .btn-wa{background:linear-gradient(90deg,#26a06a 0%,#147b72 100%);color:#fff;border-color:transparent;box-shadow:0 14px 30px -12px rgba(23,123,83,.7)}
+.lv .btn-wa:hover{transform:translateY(-3px);filter:brightness(1.07)}
 .lv .btn-call{background:rgba(8,35,26,.3);color:#fff;border-color:rgba(255,255,255,.32);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .lv .btn-call svg{color:#6fdc9f}
 .lv .btn-call:hover{transform:translateY(-3px);background:rgba(8,35,26,.45);border-color:rgba(255,255,255,.55)}
