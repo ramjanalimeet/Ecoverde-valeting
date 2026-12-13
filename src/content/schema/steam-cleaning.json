@@ -1,0 +1,138 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": "https://ecoverdevaleting.co.uk/steam-cleaning#service",
+      "name": "Car Steam Cleaning",
+      "serviceType": "Mobile car interior and engine steam cleaning",
+      "url": "https://ecoverdevaleting.co.uk/steam-cleaning",
+      "description": "Mobile, chemical-free steam cleaning for car interiors and engine bays across West London, carried out at the customer's home or workplace.",
+      "provider": {
+        "@type": "LocalBusiness",
+        "name": "Ecoverde Valeting & Detailing",
+        "url": "https://ecoverdevaleting.co.uk/",
+        "email": "info@ecoverdevaleting.co.uk",
+        "telephone": "+447495400369"
+      },
+      "areaServed": [
+        "Brentford",
+        "Chiswick",
+        "Ealing",
+        "Kew",
+        "Richmond",
+        "Kingston upon Thames",
+        "Hammersmith",
+        "Fulham",
+        "Ladbroke Grove",
+        "Notting Hill",
+        "Chelsea",
+        "Wimbledon"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Car Steam Cleaning Services",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Interior Steam Clean (as part of Interior Deep Clean)"
+            },
+            "priceSpecification": {
+              "@type": "PriceSpecification",
+              "price": "189",
+              "priceCurrency": "GBP",
+              "minPrice": "189"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Engine Bay Steam Clean"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://ecoverdevaleting.co.uk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Car Steam Cleaning",
+          "item": "https://ecoverdevaleting.co.uk/steam-cleaning"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is steam cleaning safe for my car's interior?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, when it's done properly. We match the steam and the tools to each surface. Fabric seats and carpets can take more steam. Leather, screens and electrics get a light touch or a wipe instead. Sensitive parts are never soaked."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is engine steam cleaning safe?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Steam uses far less water than a pressure washer, so there's much less risk of water getting into electrics. We let the engine cool first, cover sensitive parts like the alternator, air intake and fuse box, and steam gently. We don't blast the bay with a jet wash."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does it take for the seats to dry?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Steam leaves surfaces only slightly damp. Most seats and carpets feel dry within a few hours, depending on the weather. We'll tell you if leaving the windows open a little will help."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does car steam cleaning cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Interior steam cleaning is part of our Interior Deep Clean, from £189. Engine bay steam cleaning is quoted on the car, because engine bays vary a lot. Send us a photo on WhatsApp for a quick, free quote."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you come to me?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. We're fully mobile and come to your home or workplace across West London, including Brentford, Chiswick, Ealing, Kew, Richmond, Kingston, Hammersmith, Fulham, Ladbroke Grove, Notting Hill, Chelsea and Wimbledon. We bring everything we need."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does steam cleaning get rid of smells?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It helps a lot with smells from food, pets, sweat and spills, because it cleans deep into fabric rather than covering the smell up. For mould or strong damp smells we recommend our mould and odour removal treatment."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is steam cleaning good for people with allergies or pets?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Steam lifts dust, pet hair and dander out of fabric without leaving strong chemical scents behind. That's why many of our customers with allergies, young children or dogs choose it."
+          }
+        }
+      ]
+    }
+  ]
+}

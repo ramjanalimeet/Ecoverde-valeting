@@ -119,6 +119,15 @@ cloned; the app's own `Header`, `Footer`, quote pop-up and WhatsApp button are k
 | `/sitemap.xml` | Every URL from the live sitemap (same lastmod / changefreq / priority) + dashboard articles |
 | `/robots.txt` | Same rules as the live robots.txt |
 
+Hand-written pages live in `src/content/` and are listed in `OWN_PAGES` (`src/lib/clone.ts`): `/quality-checklist`,
+`/steam-cleaning` and the rewritten `/car-interior-deep-clean-west-london` (which replaces the cloned copy). Their
+JSON-LD is in `src/content/schema/`; the visible FAQ answers must match it word for word.
+
+Retired WordPress URLs (the old steam blog posts, `/interior-deep-clean-valet`) 301 to their new page from
+`public/_redirects`, which Cloudflare applies before the Worker, so the trailing-slash forms also land in one hop.
+Keep it in step with `RETIRED_URLS` in `src/data/live-urls.ts` (used to drop the old pages from the build and
+sitemap and to point internal links straight at the new URLs).
+
 Old URLs from the previous build of this app (`/services/*`, `/areas/*`, `/journal`, `/cancellation-refund-policy`)
 permanently redirect to the matching live URL (`src/data/live-urls.ts`), and the header menus link straight to them.
 
