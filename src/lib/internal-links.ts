@@ -21,6 +21,7 @@ const TERMS: [string, string][] = [
   ["pre-sale valet(?:ing)?", S["pre-sale-valet"]],
   ["(?:lease[- ]return|end[- ]of[- ]lease) valet(?:ing)?", S["lease-return-valet"]],
   ["interior deep clean(?:ing)?", S["interior-deep-clean"]],
+  ["(?:car |engine |interior )?steam clean(?:ing)?", S["steam-cleaning"]],
   ["mould (?:and (?:odour|damp smell) )?removal", S["mould-odour-removal"]],
   ["ceramic coatings?", S["ceramic-coating"]],
   ["paint correction", S["paint-correction"]],
@@ -44,7 +45,6 @@ const TERMS: [string, string][] = [
   ["(?:mobile )?car valeting", S["valeting-service"]],
   ["(?:mini|full|deluxe) valets?", S["valeting-service"]],
   // Guides
-  ["steam clean(?:ing|s)?", "/steam-cleaning-is-replacing-chemical-car-cleaning"],
   ["pet hair", "/pet-hair-removal-car"],
   ["road salt", "/winter-car-care-road-salt"],
   ["machine polish(?:ing)?", "/machine-polishing-explained"],
@@ -106,6 +106,8 @@ function areaHref(label: string): string | undefined {
 
 /** Pages left untouched. */
 const SKIP = new Set(["privacy-policy", "refund-policy"]);
+/** Hand-written pages whose links were chosen in the brief: existing links are styled, none are added. */
+const AUTHORED = new Set(["steam-cleaning", "car-interior-deep-clean-west-london"]);
 /** Injected links per page, and per paragraph. */
 const MAX_PER_PAGE = 12;
 const MAX_PER_BLOCK = 2;
@@ -182,7 +184,7 @@ export function addInternalLinks(html: string, slug: string): string {
       return href && direct ? tag.replace(/^<a\b/, '<a class="ilink"') : tag;
     },
     (text, block) =>
-      added >= MAX_PER_PAGE
+      added >= MAX_PER_PAGE || AUTHORED.has(slug)
         ? text
         : text.replace(ANY_TERM, (match) => {
             if (added >= MAX_PER_PAGE || block.links >= MAX_PER_BLOCK) return match;

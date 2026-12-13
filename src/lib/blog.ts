@@ -35,7 +35,6 @@ const ARTICLES: Record<string, GuideMeta> = {
   "joy-of-professional-car-valeting": { topics: ["valeting"], service: "/valeting-service" },
   "london-weather-car-detailing": { topics: ["seasonal", "paint", "detailing"], service: "/car-detailing" },
   "role-of-ceramic-coating": { topics: ["ceramic", "paint", "cost"], service: "/car-ceramic-coating" },
-  "steam-cleaning-is-replacing-chemical-car-cleaning": { topics: ["interior", "eco"], service: "/car-interior-deep-clean-west-london" },
   "summer-car-care-guide": { topics: ["seasonal", "paint"], service: "/valeting-service" },
   "how-to-remove-mould-and-damp-smell-from-your-car": { topics: ["mould", "interior"], service: "/car-interior-mould-removal" },
   "mobile-valeting-luxury-classic-cars": { topics: ["classic", "detailing"], service: "/classic-car-detailing" },

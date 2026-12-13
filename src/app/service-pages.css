@@ -1,0 +1,41 @@
+/* Hand-written service pages (/steam-cleaning, /car-interior-deep-clean-west-london).
+   They reuse the live site's classes; these few rules cover the bits the live CSS has no class for. */
+
+/* Trust badges in the hero */
+.lv .sp-trust{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0;padding:0;list-style:none;max-width:760px}
+.lv .sp-trust li{display:inline-flex;align-items:center;padding:8px 15px;border-radius:999px;font-size:.88rem;font-weight:600;
+  color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(8px)}
+.lv .sp-trust li b{color:#86E6B0;margin-right:5px}
+
+/* Article-style sections: list markers in brand green (the cloned scope leaves --green unset) */
+.lv .sp-prose ul li::before{background:#2da56f}
+.lv .sp-prose ol li::before{background:rgba(45,165,111,.14)}
+.lv .sp-prose a:not(.btn){color:var(--emerald)}
+.lv .sp-prose a.btn{color:#fff;text-decoration:none}
+
+/* Tick list (What's included) inside article-style sections */
+.lv .article-prose ul.sp-ticks{display:grid;gap:4px}
+.lv .article-prose ul.sp-ticks li::before{left:2px;top:.32em;width:18px;height:18px;border-radius:50%;
+  background:rgba(45,165,111,.14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23177b53' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat}
+
+/* Comparison / price tables scroll sideways on narrow phones instead of squashing */
+.lv .article-prose .sp-table{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 24px}
+.lv .article-prose .sp-table table{margin:0;min-width:480px}
+.lv .article-prose .sp-table th{color:var(--ink)}
+
+/* Optional photo beside a section's text */
+.lv .article-prose .sp-photo{max-width:var(--sp-photo-w,440px);margin:6px 0 26px;border-radius:18px;overflow:hidden;box-shadow:var(--shadow-soft)}
+.lv .article-prose .sp-photo img{margin:0;border-radius:0;width:100%;height:auto;display:block}
+
+/* Booking band: phone/WhatsApp buttons wrap neatly; email line under them */
+.lv .sp-book .cta-actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.lv .sp-book .cta-actions .btn-outline{background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.72);color:#fff;backdrop-filter:blur(6px)}
+.lv .sp-book p:last-child{margin:26px auto 0;font-size:1rem}
+.lv .sp-book p a:not(.btn){color:#fff;text-decoration:underline;text-underline-offset:3px}
+
+@media (max-width:640px){
+  .lv .sp-trust{gap:7px;margin-top:18px}
+  .lv .sp-trust li{font-size:.76rem;padding:6px 11px}
+  .lv .page-hero .hero-cta .btn,.lv .sp-book .cta-actions .btn{width:100%;justify-content:center}
+}
+.lv .sp-book .btn-light{background:#fff;color:var(--emerald);border-color:#fff}

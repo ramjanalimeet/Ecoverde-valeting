@@ -13,6 +13,7 @@ export const LIVE_SERVICE_URLS: Record<string, string> = {
   "maintenance-packages": "/monthly-car-valeting-service",
   "gift-vouchers": "/gift-vouchers",
   "interior-deep-clean": "/car-interior-deep-clean-west-london",
+  "steam-cleaning": "/steam-cleaning",
   "mould-odour-removal": "/car-interior-mould-removal",
   "supercar-detailing": "/supercar-detailing",
   "classic-car-detailing": "/classic-car-detailing",
@@ -70,6 +71,26 @@ export const LIVE_AREA_URLS: Record<string, string> = {
   kingston: "/mobile-car-valeting-kingston",
 };
 
+/**
+ * Dead WordPress-era URLs (December 2026 brief) → final page. Old steam blog posts are not reposted; their
+ * value goes to /steam-cleaning. These are served as 301s by public/_redirects, which Cloudflare applies before
+ * the Worker runs, so the trailing-slash form also redirects in one hop (Next.js alone would first 308 it to
+ * the slashless path). Keep public/_redirects in step with this list; clone.ts also uses it to drop the old
+ * pages and point internal links straight at the new URLs.
+ */
+export const RETIRED_URLS: Record<string, string> = {
+  "/steam-car-wash-benefits-and-tips": "/steam-cleaning",
+  "/steam-cleaning-car-engine": "/steam-cleaning",
+  "/steam-cleaning-is-replacing-chemical-car-cleaning": "/steam-cleaning",
+  "/interior-eco-friendly-steam-sanitisation-in-london": "/steam-cleaning",
+  "/engine-steam-cleaning-london": "/steam-cleaning",
+  "/benefits-of-steam-car-cleaning": "/steam-cleaning",
+  "/is-engine-steam-cleaning-safe-for-your-car": "/steam-cleaning",
+  "/vehicle-steam-cleaning": "/steam-cleaning",
+  "/interior-steam-clean": "/steam-cleaning",
+  "/interior-deep-clean-valet": "/car-interior-deep-clean-west-london",
+};
+
 /** Old paths from the previous build of this app → live URL (permanent redirects). */
 export const LEGACY_REDIRECTS: { source: string; destination: string }[] = [
   ...Object.entries(LIVE_SERVICE_URLS).map(([slug, url]) => ({ source: `/services/${slug}`, destination: url })),
@@ -83,6 +104,8 @@ export const LEGACY_REDIRECTS: { source: string; destination: string }[] = [
     source: "/east-london-car-detailing-11-mobile-eco-friendly-secrets-busy-drivers-swear-by",
     destination: "/eco-car-detailing-tips-west-london",
   },
+  // Retired WordPress URLs (also in public/_redirects, which answers first on Cloudflare)
+  ...Object.entries(RETIRED_URLS).map(([source, destination]) => ({ source, destination })),
   // .php / index variants of the old static site
   { source: "/index", destination: "/" },
   { source: "/index.php", destination: "/" },

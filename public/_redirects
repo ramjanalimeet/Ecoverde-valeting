@@ -1,0 +1,30 @@
+# Cloudflare Workers Static Assets redirects: applied before the Worker runs, so each old URL reaches its
+# final page in a single 301 (no trailing-slash hop). Keep in step with RETIRED_URLS in src/data/live-urls.ts.
+# Old steam blog posts are retired, not reposted.
+
+# Steam cleaning page: trailing-slash form of the new URL
+/steam-cleaning/  /steam-cleaning  301
+
+# Old steam blog posts and pages → /steam-cleaning
+/steam-car-wash-benefits-and-tips  /steam-cleaning  301
+/steam-car-wash-benefits-and-tips/  /steam-cleaning  301
+/steam-cleaning-car-engine  /steam-cleaning  301
+/steam-cleaning-car-engine/  /steam-cleaning  301
+/steam-cleaning-is-replacing-chemical-car-cleaning  /steam-cleaning  301
+/steam-cleaning-is-replacing-chemical-car-cleaning/  /steam-cleaning  301
+/interior-eco-friendly-steam-sanitisation-in-london  /steam-cleaning  301
+/interior-eco-friendly-steam-sanitisation-in-london/  /steam-cleaning  301
+/engine-steam-cleaning-london  /steam-cleaning  301
+/engine-steam-cleaning-london/  /steam-cleaning  301
+/benefits-of-steam-car-cleaning  /steam-cleaning  301
+/benefits-of-steam-car-cleaning/  /steam-cleaning  301
+/is-engine-steam-cleaning-safe-for-your-car  /steam-cleaning  301
+/is-engine-steam-cleaning-safe-for-your-car/  /steam-cleaning  301
+/vehicle-steam-cleaning  /steam-cleaning  301
+/vehicle-steam-cleaning/  /steam-cleaning  301
+/interior-steam-clean  /steam-cleaning  301
+/interior-steam-clean/  /steam-cleaning  301
+
+# Old interior deep clean URL
+/interior-deep-clean-valet  /car-interior-deep-clean-west-london  301
+/interior-deep-clean-valet/  /car-interior-deep-clean-west-london  301
