@@ -150,7 +150,7 @@ export default function QuoteForm({ preset, nonce, onClose }: { preset?: string 
         <p>Want to speak now, or send your photos straight away? Message us on WhatsApp.</p>
         <div className="qf__success-actions">
           <a
-            className="btn btn--whatsapp"
+            className="btn btn--wa"
             href={whatsappLink(`Hi John, I've just sent a quote request on your website — my name is ${sentName}.`, phone)}
             target="_blank"
             rel="noopener noreferrer"
