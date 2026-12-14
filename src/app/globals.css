@@ -2611,6 +2611,32 @@ textarea:where(:not(.lv *)) {
 .ft__copy {
   color: rgba(255, 255, 255, 0.55);
 }
+/* Developer credit, after the copyright: on its own line on phones, after a dot on wider screens */
+.ft__credit {
+  display: block;
+  margin-top: 4px;
+}
+.ft__credit a:where(:not(.lv *)) {
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-color: rgba(255, 255, 255, 0.3);
+}
+.ft__credit a:hover:where(:not(.lv *)) {
+  color: #fff;
+  text-decoration-color: currentColor;
+}
+@media (min-width: 640px) {
+  .ft__credit {
+    display: inline;
+    margin-top: 0;
+  }
+  .ft__credit::before {
+    content: "·";
+    margin: 0 8px;
+  }
+}
 /* Desktop: copyright on the left, policy links on the right, one row */
 @media (min-width: 1081px) {
   .ft__bottom {

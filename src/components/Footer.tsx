@@ -197,6 +197,12 @@ export default function Footer() {
           </ul>
           <p className="ft__copy">
             © {new Date().getFullYear()} {SITE.name}. All rights reserved.
+            <span className="ft__credit">
+              Developer &amp; SEO Manager:{" "}
+              <a href="https://ramjanaliakash.com/" target="_blank" rel="noopener">
+                Ramjan Ali Akash
+              </a>
+            </span>
           </p>
         </div>
       </div>
