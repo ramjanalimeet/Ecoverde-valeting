@@ -2812,6 +2812,12 @@ textarea:where(:not(.lv *)) {
   }
 }
 
+/* Static review list the host injects into the Trustindex container (see CloneEnhancer.tsx, which
+   removes it before the slider loads): never shown, so it can't flash up as a long unstyled list. */
+.lv #ti-widget > .ecv-reviews {
+  display: none !important;
+}
+
 /* Trustindex's floating "Excellent Service" badge (tagged by CloneEnhancer.tsx): sit above the sticky
    contact bar while it is showing, instead of covering it. */
 @media (max-width: 960px) {
