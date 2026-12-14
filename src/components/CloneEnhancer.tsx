@@ -208,6 +208,11 @@ export default function CloneEnhancer() {
        If Trustindex refuses to render (e.g. a domain not listed in its dashboard), a fallback card shows instead. ---- */
     const tiWidget = root.querySelector<HTMLElement>("#ti-widget");
     if (tiWidget) {
+      /* The live host (Cloudflare, outside this repo; response header x-ecv-reviews) injects a static
+         review list into #ti-widget for crawlers. While it sits inside the container, Trustindex never
+         inserts its slider, so take it out before the scripts load. Hidden until then by
+         .lv #ti-widget > .ecv-reviews in globals.css. */
+      tiWidget.querySelectorAll(":scope > .ecv-reviews").forEach((n) => n.remove());
       const tiCert = root.querySelector<HTMLElement>("#ti-certificate");
       const load = (el: HTMLElement | null, attr: string) => {
         const url = el?.getAttribute(attr);
