@@ -2372,41 +2372,165 @@ textarea:where(:not(.lv *)) {
   line-height: 1.65;
   color: rgba(255, 255, 255, 0.75);
 }
-.ft__rating {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.74rem;
-}
-.ft__rating strong:where(:not(.lv *)) {
-  color: #fff;
-}
-.ft .ft__rating a {
+/* Trustindex rating badge (links to all reviews): one row, "Excellent + stars" | "reviews + Trustindex" */
+.ft .ft__ti {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  transition: color 200ms var(--ease);
+  gap: 14px;
+  margin-top: 20px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  line-height: 1.2;
+  transition: border-color 200ms var(--ease), background 200ms var(--ease), transform 200ms var(--ease);
 }
-.ft__rating-text {
-  text-decoration: underline;
-  text-decoration-color: rgba(255, 255, 255, 0.35);
-  text-underline-offset: 3px;
-  transition: text-decoration-color 200ms var(--ease);
+.ft .ft__ti:hover {
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-2px);
 }
-.ft .ft__rating a:hover {
-  color: var(--green-light);
+.ft__ti-score,
+.ft__ti-src {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
-.ft .ft__rating a:hover .ft__rating-text {
-  text-decoration-color: currentColor;
+.ft__ti-score {
+  align-items: center;
 }
-.ft__rating a > svg:last-of-type {
-  flex: none;
-  opacity: 0.7;
+.ft__ti-src {
+  align-items: flex-start;
+  padding-left: 14px;
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
 }
-.ft__stars {
+.ft__ti-label {
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fff;
+}
+.ft__ti-stars {
   display: inline-flex;
   gap: 1px;
   color: #f5b301;
+}
+.ft__ti-stars svg {
+  width: 15px;
+  height: 15px;
+}
+.ft__ti-based {
+  font-size: 0.7rem;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.8);
+}
+.ft__ti-based u {
+  font-weight: 700;
+  color: #fff;
+  text-decoration-color: rgba(255, 255, 255, 0.45);
+  text-underline-offset: 2px;
+}
+.ft .ft__ti:hover .ft__ti-based u {
+  text-decoration-color: currentColor;
+}
+.ft__ti-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+.ft__ti-brand svg {
+  flex: none;
+  width: 13px;
+  height: 13px;
+  color: var(--green-light);
+}
+/* Desktop: a tight row that fits the brand column without widening it */
+@media (min-width: 1081px) {
+  .ft__brand {
+    min-width: 0;
+  }
+  .ft .ft__ti {
+    max-width: 100%;
+    gap: 11px;
+    padding: 9px 13px;
+  }
+  .ft__ti-src {
+    padding-left: 11px;
+  }
+  .ft__ti-label {
+    font-size: 0.7rem;
+  }
+  .ft__ti-stars svg {
+    width: 13px;
+    height: 13px;
+  }
+  .ft__ti-based {
+    font-size: 0.66rem;
+  }
+  .ft__ti-brand {
+    font-size: 0.76rem;
+  }
+}
+/* Tablet: the brand block spans the full footer width, so the badge sits beside the text, a little larger */
+@media (min-width: 761px) and (max-width: 1080px) {
+  .ft__brand {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 40px;
+    align-items: start;
+  }
+  .ft__brand > * {
+    grid-column: 1;
+  }
+  .ft .ft__ti {
+    grid-column: 2;
+    grid-row: 1 / span 5;
+    align-self: center;
+    margin-top: 0;
+    gap: 18px;
+    padding: 14px 22px;
+    border-radius: 14px;
+  }
+  .ft__ti-src {
+    padding-left: 18px;
+  }
+  .ft__ti-label {
+    font-size: 0.86rem;
+  }
+  .ft__ti-stars svg {
+    width: 18px;
+    height: 18px;
+  }
+  .ft__ti-based {
+    font-size: 0.78rem;
+  }
+  .ft__ti-brand {
+    font-size: 0.9rem;
+  }
+}
+/* Phones: one full-width row, the two halves spread across it */
+@media (max-width: 760px) {
+  .ft .ft__ti {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    max-width: 420px;
+    gap: 0;
+    padding: 12px 10px;
+  }
+  .ft__ti-score,
+  .ft__ti-src {
+    flex: 1 1 0;
+    align-items: center;
+  }
+  .ft__ti-src {
+    padding-left: 0;
+  }
 }
 .ft__follow {
   margin-top: 22px !important;
