@@ -2844,7 +2844,7 @@ textarea:where(:not(.lv *)) {
   display: none !important;
 }
 
-/* Trustindex's floating "Excellent Service" badge (tagged by CloneEnhancer.tsx): sit above the sticky
+/* Trustindex's floating "Excellent Service" badge (tagged by TrustBadge.tsx): sit above the sticky
    contact bar while it is showing, instead of covering it. */
 @media (max-width: 960px) {
   [data-ti-float] {
