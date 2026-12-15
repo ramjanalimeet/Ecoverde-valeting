@@ -121,21 +121,25 @@ export default function Footer() {
               hybrid van, meticulous results.
             </p>
             <a className="ft__ti" href={REVIEWS_LINK} target="_blank" rel="noopener" title="Read all our reviews on Trustindex">
-              <span className="ft__ti-label">Excellent</span>
-              <span className="ft__ti-stars" aria-label={`Rated ${REVIEWS.rating} out of 5`}>
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <StarIcon key={i} width={22} height={22} />
-                ))}
+              <span className="ft__ti-score">
+                <span className="ft__ti-label">Excellent</span>
+                <span className="ft__ti-stars" aria-label={`Rated ${REVIEWS.rating} out of 5`}>
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <StarIcon key={i} width={16} height={16} />
+                  ))}
+                </span>
               </span>
-              <span className="ft__ti-based">
-                Based on <u>{REVIEWS.total} reviews</u>
-              </span>
-              <span className="ft__ti-brand">
-                <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true">
-                  <circle cx="12" cy="12" r="11" fill="currentColor" />
-                  <path d="m7.5 12.4 3 3 6-6.4" fill="none" stroke="#0b3b2c" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-                Trustindex
+              <span className="ft__ti-src">
+                <span className="ft__ti-based">
+                  Based on <u>{REVIEWS.total} reviews</u>
+                </span>
+                <span className="ft__ti-brand">
+                  <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="11" fill="currentColor" />
+                    <path d="m7.5 12.4 3 3 6-6.4" fill="none" stroke="#0b3b2c" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                  Trustindex
+                </span>
               </span>
               <span className="sr-only"> — read them all on Trustindex (opens in a new tab)</span>
             </a>
