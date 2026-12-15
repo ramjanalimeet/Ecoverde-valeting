@@ -279,10 +279,11 @@ export default function CloneEnhancer() {
         floatMo.disconnect();
         clearTimeout(floatStop);
       });
-      /* Trustindex's scripts are heavy (widget, styles, review images). Nothing is loaded until the
-         visitor first interacts (scroll, tap, key): from then on they load when the widget is on screen
-         or within 900px below it, or after 12s for the floating badge. Loading them during
-         start-up blocked the main thread while the page was becoming usable. */
+      /* Trustindex's scripts are heavy (widget, styles, review images), so they stay out of start-up:
+         nothing loads until the visitor first interacts (scroll, tap, key) or, failing that, shortly
+         after the page has finished loading (a refresh restores the scroll position without any
+         interaction, and the widget must not stay empty then). From that point they load as soon as
+         the widget is on screen or within 900px of it, or after 12s for the floating badge. */
       const tiIo = new IntersectionObserver(
         (entries) => {
           if (entries.some((x) => x.isIntersecting)) {
@@ -290,22 +291,32 @@ export default function CloneEnhancer() {
             start();
           }
         },
-        // Preload only while the widget is in view or below it. Content it adds while it sits above
-        // the screen (a visitor who opened /#faq, or scrolled past it) would push down what they
-        // are reading; such a visitor gets it when they scroll back up to it.
-        { rootMargin: "0px 0px 900px 0px" },
+        { rootMargin: "900px 0px 900px 0px" },
       );
+      /* When the widget is above the screen (a refresh further down the page, or /#faq), the carousel
+         growing into place would push down what the visitor is reading. Browsers with scroll anchoring
+         keep the view steady by themselves; elsewhere, shift the scroll by the height it gained. */
+      let tiRo: ResizeObserver | undefined;
+      if (typeof CSS !== "undefined" && !CSS.supports("overflow-anchor", "auto")) {
+        let lastH = tiWidget.offsetHeight;
+        tiRo = new ResizeObserver(() => {
+          const h = tiWidget.offsetHeight;
+          const delta = h - lastH;
+          lastH = h;
+          if (delta && tiWidget.getBoundingClientRect().bottom <= 0) window.scrollBy(0, delta);
+        });
+        tiRo.observe(tiWidget);
+      }
       let fallback: ReturnType<typeof setTimeout> | undefined;
       const cancelWait = afterInteraction(() => {
         tiIo.observe(tiWidget);
-        // the fallback (for the floating badge) only loads it while the widget isn't above the screen
-        fallback = setTimeout(() => {
-          if (tiWidget.getBoundingClientRect().top > 0) start();
-        }, 12000);
-      });
+        // the fallback (for the floating badge) loads it wherever the widget is
+        fallback = setTimeout(start, 12000);
+      }, 1200);
       cleanups.push(() => {
         cancelWait();
         tiIo.disconnect();
+        tiRo?.disconnect();
         clearTimeout(fallback);
         clearTimeout(timer);
       });
