@@ -96,6 +96,16 @@ function patchPage(slug: string, html: string): string {
 const fixUsedCarLead = (html: string) =>
   html.replace(/(<h2 class="title">Just bought a used car\?<\/h2>\s*)(?!<p)(Have you purchased)/g, '$1<p class="lead">$2');
 
+/**
+ * Tables scroll sideways inside their own box on narrow screens. Without one, a wide table was cut off
+ * by the page wrapper (.lv hides horizontal overflow), so its last columns could not be read on a phone.
+ * Tables already in a scrolling box (.cmp, .sp-table) are left alone.
+ */
+const wrapTables = (html: string) =>
+  html.replace(/(<div class="(?:cmp|sp-table)\b[^"]*">\s*)?(<table[\s\S]*?<\/table>)/g, (m, inBox?: string, table?: string) =>
+    inBox ? m : `<div class="tbl-scroll">${table}</div>`,
+  );
+
 const PAGES = Object.fromEntries(
   Object.entries({ ...(pages as Record<string, ClonePage>), ...OWN_PAGES })
     .filter(([slug]) => !RETIRED_SLUGS.has(slug))
@@ -103,7 +113,7 @@ const PAGES = Object.fromEntries(
     slug,
     {
       ...p,
-      html: addInternalLinks(fixHeadingOrder(enhanceBlogHtml(slug, patchPage(slug, fixRetiredLinks(fixUsedCarLead(p.html))))), slug),
+      html: wrapTables(addInternalLinks(fixHeadingOrder(enhanceBlogHtml(slug, patchPage(slug, fixRetiredLinks(fixUsedCarLead(p.html))))), slug)),
       jsonLd: enhanceBlogJsonLd(slug, p.jsonLd, p.html, p.description),
     },
   ]),

@@ -196,6 +196,19 @@ export default function CloneEnhancer() {
       if (e.key === "Escape") incClose();
     });
 
+    /* ---- Blog index: topic filter (every card stays in the HTML; this only hides the others) ---- */
+    const blogFilter = root.querySelector<HTMLElement>(".blog-filter");
+    if (blogFilter) {
+      const cards = root.querySelectorAll<HTMLElement>(".blog-grid .blog-card");
+      on(blogFilter, "click", (e: MouseEvent) => {
+        const b = (e.target as HTMLElement).closest<HTMLButtonElement>("button[data-filter]");
+        if (!b) return;
+        const f = b.dataset.filter;
+        blogFilter.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+        cards.forEach((c) => (c.hidden = f !== "all" && c.dataset.cat !== f));
+      });
+    }
+
     /* ---- FAQ: one open at a time ---- */
     const faqs = root.querySelectorAll<HTMLDetailsElement>("details.faq");
     faqs.forEach((d) =>

@@ -94,7 +94,7 @@ export default async function JournalPost({ params }: { params: Promise<{ slug: 
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: SITE.url },
+        { "@type": "ListItem", position: 1, name: "Home", item: `${SITE.url}/` },
         { "@type": "ListItem", position: 2, name: "Journal", item: `${SITE.url}/blog` },
         { "@type": "ListItem", position: 3, name: post.title, item: `${SITE.url}/journal/${post.slug}` },
       ],

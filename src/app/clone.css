@@ -531,6 +531,8 @@
 .lv .breadcrumb a{color:rgba(255,255,255,.75);transition:color .2s}
 .lv .breadcrumb a:hover{color:#86E6B0}
 .lv .breadcrumb span{opacity:.5}
+/* the current article at the end of the trail: readable, one line, cut short with … if it is long */
+.lv .breadcrumb .bc-cur{opacity:1;color:#fff;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lv .page-hero h1{font-size:clamp(2.3rem,4.6vw,3.7rem);color:#fff;max-width:18ch}
 .lv .page-hero h1 em{font-style:italic;color:#86E6B0}
 .lv .page-hero p{font-size:1.12rem;color:rgba(255,255,255,.86);max-width:56ch;margin-top:16px}
@@ -586,11 +588,35 @@
 .lv .article-prose table{width:100%;border-collapse:collapse;margin:0 0 24px;font-size:.95rem}
 .lv .article-prose th,.lv .article-prose td{border:1px solid var(--line);padding:9px 12px;text-align:left}
 .lv .article-prose th{background:var(--paper,#f6f9f7)}
+/* Tables in their own scrolling card (wrapped by clone.ts), styled like the Journal posts' tables */
+.lv .tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:24px 0;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.03)}
+.lv .tbl-scroll table,.lv .article-prose .tbl-scroll table{width:100%;margin:0;border-collapse:collapse;font-size:.9rem;line-height:1.5}
+.lv .tbl-scroll table:has(tr > :nth-child(4)){min-width:560px}
+.lv .tbl-scroll table:has(tr > :nth-child(3)):not(:has(tr > :nth-child(4))){min-width:440px}
+.lv .tbl-scroll th,.lv .tbl-scroll td,.lv .article-prose .tbl-scroll th,.lv .article-prose .tbl-scroll td{border:0;border-bottom:1px solid var(--line);padding:11px 14px;text-align:left;vertical-align:top}
+.lv .tbl-scroll thead th,.lv .article-prose .tbl-scroll thead th{background:var(--forest,#0b3b2c);color:#fff;font-weight:700;font-size:.84rem}
+.lv .tbl-scroll tbody th,.lv .article-prose .tbl-scroll tbody th{background:#f7fbf8;color:var(--ink);font-weight:700}
+.lv .tbl-scroll tbody tr:last-child > *{border-bottom:0}
 .lv .article-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;color:var(--ink-soft);font-size:.9rem;margin-top:14px}
 .lv .article-meta .dot{width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.5}
+/* on the dark article hero: light text on every screen size (was dark green, almost invisible above 760px) */
+.lv .page-hero .article-meta{color:rgba(255,255,255,.82)}
 .lv .back-blog{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--green);margin:0 0 6px}
 .lv .back-blog svg{width:17px;height:17px}
 
+/* Blog index: topic filter buttons above the grid */
+.lv .blog-filter{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px}
+.lv .blog-filter button{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:999px;border:1px solid var(--line-2,rgba(11,51,38,.16));background:#fff;color:var(--forest);font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.lv .blog-filter button span{font-size:.74rem;font-weight:700;color:var(--emerald);background:var(--mist);border-radius:999px;padding:2px 7px;transition:inherit}
+.lv .blog-filter button:hover{border-color:var(--emerald)}
+.lv .blog-filter button[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:#fff}
+.lv .blog-filter button[aria-pressed="true"] span{background:rgba(255,255,255,.16);color:#fff}
+.lv .blog-grid .blog-card[hidden]{display:none}
+@media(max-width:640px){
+  .lv .blog-filter{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px 22px;padding:2px 20px 6px;scrollbar-width:none}
+  .lv .blog-filter::-webkit-scrollbar{display:none}
+  .lv .blog-filter button{flex:none}
+}
 .lv .blog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:26px}
 .lv .blog-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .2s,box-shadow .2s,border-color .2s}
 .lv .blog-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -22px rgba(14,70,51,.4);border-color:#cfe0d7}

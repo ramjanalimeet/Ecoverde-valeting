@@ -3262,6 +3262,16 @@ html.ft-on .wa-fab {
 }
 .article .crumbs ol:where(:not(.lv *)) {
   font-size: 0.72rem;
+  flex-wrap: nowrap;
+}
+/* one line: the article title at the end is cut with … instead of wrapping under a stray "/" */
+.article .crumbs li {
+  white-space: nowrap;
+}
+.article .crumbs li:last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .article h1:where(:not(.lv *)) {
   max-width: 24ch;
