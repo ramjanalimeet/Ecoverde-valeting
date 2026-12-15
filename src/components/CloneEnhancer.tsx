@@ -204,7 +204,8 @@ export default function CloneEnhancer() {
       }),
     );
 
-    /* ---- Trustindex: review carousel + "Excellent Service" certificate badge, on every host.
+    /* ---- Trustindex review carousel, on every host (the floating "Excellent Service" badge is
+       TrustBadge.tsx, in the site layout, on every page).
        If Trustindex refuses to render (e.g. a domain not listed in its dashboard), a fallback card shows instead. ---- */
     const tiWidget = root.querySelector<HTMLElement>("#ti-widget");
     if (tiWidget) {
@@ -213,7 +214,6 @@ export default function CloneEnhancer() {
          inserts its slider, so take it out before the scripts load. Hidden until then by
          .lv #ti-widget > .ecv-reviews in globals.css. */
       tiWidget.querySelectorAll(":scope > .ecv-reviews").forEach((n) => n.remove());
-      const tiCert = root.querySelector<HTMLElement>("#ti-certificate");
       const load = (el: HTMLElement | null, attr: string) => {
         const url = el?.getAttribute(attr);
         if (!el || !url) return;
@@ -228,13 +228,7 @@ export default function CloneEnhancer() {
       const start = () => {
         if (started) return;
         started = true;
-        load(tiCert, "data-ti-cert");
         load(tiWidget, "data-ti-widget");
-        // the badge appears within a few seconds of the scripts loading; stop watching after that
-        floatStop = setTimeout(() => {
-          tagFloats();
-          floatMo.disconnect();
-        }, 30000);
         timer = setTimeout(
           () => {
             if (tiWidget.offsetHeight < 120 && !tiWidget.querySelector(".ti-placeholder")) {
@@ -249,41 +243,11 @@ export default function CloneEnhancer() {
           6000,
         );
       };
-      /* The certificate script adds a floating "Excellent Service" badge pinned to the bottom of the
-         viewport, which sits on top of the phone sticky contact bar. Tag whatever fixed element it
-         creates so CSS can lift it above the bar (see [data-ti-float] in globals.css). */
-      let tagQueued = false;
-      const tagFloats = () => {
-        tagQueued = false;
-        document
-          .querySelectorAll<HTMLElement>('[class*="ti-"], [id*="trustindex"], iframe[src*="trustindex"]')
-          .forEach((el) => {
-            for (let n: HTMLElement | null = el; n && n !== document.body; n = n.parentElement) {
-              if (n.hasAttribute("data-ti-float")) break;
-              if (getComputedStyle(n).position === "fixed") {
-                n.setAttribute("data-ti-float", "");
-                break;
-              }
-            }
-          });
-      };
-      const floatMo = new MutationObserver(() => {
-        if (!tagQueued) {
-          tagQueued = true;
-          requestAnimationFrame(tagFloats);
-        }
-      });
-      floatMo.observe(document.body, { childList: true, subtree: true });
-      let floatStop: ReturnType<typeof setTimeout> | undefined;
-      cleanups.push(() => {
-        floatMo.disconnect();
-        clearTimeout(floatStop);
-      });
       /* Trustindex's scripts are heavy (widget, styles, review images), so they stay out of start-up:
          nothing loads until the visitor first interacts (scroll, tap, key) or, failing that, shortly
          after the page has finished loading (a refresh restores the scroll position without any
          interaction, and the widget must not stay empty then). From that point they load as soon as
-         the widget is on screen or within 900px of it, or after 12s for the floating badge. */
+         the widget is on screen or within 900px of it. */
       const tiIo = new IntersectionObserver(
         (entries) => {
           if (entries.some((x) => x.isIntersecting)) {
@@ -307,17 +271,13 @@ export default function CloneEnhancer() {
         });
         tiRo.observe(tiWidget);
       }
-      let fallback: ReturnType<typeof setTimeout> | undefined;
       const cancelWait = afterInteraction(() => {
         tiIo.observe(tiWidget);
-        // the fallback (for the floating badge) loads it wherever the widget is
-        fallback = setTimeout(start, 12000);
       }, 1200);
       cleanups.push(() => {
         cancelWait();
         tiIo.disconnect();
         tiRo?.disconnect();
-        clearTimeout(fallback);
         clearTimeout(timer);
       });
     }

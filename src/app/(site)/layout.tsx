@@ -9,6 +9,7 @@ import { CallLink, WhatsAppLink } from "@/components/LocalContact";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 import MobileBarReveal from "@/components/MobileBarReveal";
 import ResizeCalm from "@/components/ResizeCalm";
+import TrustBadge from "@/components/TrustBadge";
 import "../clone.css";
 import "../clone-mobile.css";
 import "../quality-checklist.css";
@@ -46,6 +47,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <GoogleAnalytics />
       <MobileBarReveal />
       <ResizeCalm />
+      <TrustBadge />
     </>
   );
 }
