@@ -28,3 +28,10 @@
 # Old interior deep clean URL
 /interior-deep-clean-valet  /car-interior-deep-clean-west-london  301
 /interior-deep-clean-valet/  /car-interior-deep-clean-west-london  301
+
+# Shepherd's Bush area page: the old URL was misspelled
+/sheperds-bush  /shepherds-bush  301
+/sheperds-bush/  /shepherds-bush  301
+
+# Journal index: straight to /blog in one hop (Next.js alone would first 308 the slash away)
+/journal/  /blog  301

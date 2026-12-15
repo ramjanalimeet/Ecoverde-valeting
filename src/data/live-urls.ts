@@ -48,7 +48,7 @@ export const LIVE_AREA_URLS: Record<string, string> = {
   "st-johns-wood": "/st-johns-wood",
   "west-hampstead": "/west-hampstead",
   westminster: "/westminster",
-  "shepherds-bush": "/sheperds-bush",
+  "shepherds-bush": "/shepherds-bush",
   hammersmith: "/mobile-car-valeting-hammersmith",
   fulham: "/mobile-car-wash-fulham",
   richmond: "/mobile-car-detailing-richmond",
@@ -98,6 +98,8 @@ export const LEGACY_REDIRECTS: { source: string; destination: string }[] = [
   { source: "/services", destination: "/#services" },
   { source: "/areas", destination: "/#areas" },
   { source: "/journal", destination: "/blog" },
+  // Misspelled area URL from the old site (also in public/_redirects, which answers first on Cloudflare)
+  { source: "/sheperds-bush", destination: "/shepherds-bush" },
   { source: "/cancellation-refund-policy", destination: "/refund-policy" },
   // East London post rewritten for West London (December 2026)
   {
