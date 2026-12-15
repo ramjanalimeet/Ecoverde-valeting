@@ -274,17 +274,47 @@ function blogIndex(html: string): string {
 export function enhanceBlogHtml(slug: string, html: string): string {
   const href = `/${slug}`;
   if (slug === "blog") return blogQuoteBand(blogIndex(html));
-  if (ARTICLES[slug]) return blogQuoteBand(addRelated(addToc(html), href));
+  if (ARTICLES[slug]) return blogQuoteBand(addRelated(addToc(articleCrumb(html)), href));
   const gs = guidesForPage(href);
   if (gs.length) return insertBeforeCta(html, guidesBlock(gs, AREA_HREFS.has(href) ? "Car care guides" : "Helpful guides"));
   return html;
 }
 
-/** Schema gaps: description, author/publisher URLs, FAQPage for Q&A sections without one. */
+/**
+ * Every article, at the root or under /journal/, has the same trail: Home › Journal › article title.
+ * The cloned articles ended theirs on a category ("Valeting", "Detailing") that has no page of its own;
+ * end it on the article instead (the category is still shown in the eyebrow above the title).
+ */
+function articleCrumb(html: string): string {
+  const h1 = /<h1[^>]*>([\s\S]*?)<\/h1>/.exec(html)?.[1];
+  if (!h1) return html;
+  return html.replace(/<div class="breadcrumb">([\s\S]*?)<\/div>/, (_, inner: string) => {
+    const cut = inner.lastIndexOf("<span>/</span>");
+    if (cut < 0) return _;
+    return (
+      `<nav class="breadcrumb" aria-label="Breadcrumb">${inner.slice(0, cut)}<span>/</span>` +
+      `<span class="bc-cur" aria-current="page">${text(h1)}</span></nav>`
+    );
+  });
+}
+
+/** Schema gaps: description, author/publisher URLs, FAQPage for Q&A sections without one; and the
+ *  BreadcrumbList in step with the visible trail (Home › Journal › article title). */
 export function enhanceBlogJsonLd(slug: string, jsonLd: string[], html: string, description?: string): string[] {
   if (!ARTICLES[slug]) return jsonLd;
+  const headline =
+    jsonLd.map((j) => JSON.parse(j)).find((o) => o["@type"] === "BlogPosting")?.headline ??
+    text(/<h1[^>]*>([\s\S]*?)<\/h1>/.exec(html)?.[1] ?? "");
   const out = jsonLd.map((j) => {
     const o = JSON.parse(j);
+    if (o["@type"] === "BreadcrumbList" && headline) {
+      o.itemListElement = [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${SITE.url}/` },
+        { "@type": "ListItem", position: 2, name: "Journal", item: `${SITE.url}/blog` },
+        { "@type": "ListItem", position: 3, name: headline, item: `${SITE.url}/${slug}` },
+      ];
+      return JSON.stringify(o);
+    }
     if (o["@type"] !== "BlogPosting") return j;
     if (description && !o.description) o.description = description;
     if (o.author && !o.author.url) o.author.url = `${SITE.url}/about`;

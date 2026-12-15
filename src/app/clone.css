@@ -531,6 +531,8 @@
 .lv .breadcrumb a{color:rgba(255,255,255,.75);transition:color .2s}
 .lv .breadcrumb a:hover{color:#86E6B0}
 .lv .breadcrumb span{opacity:.5}
+/* the current article at the end of the trail: readable, one line, cut short with … if it is long */
+.lv .breadcrumb .bc-cur{opacity:1;color:#fff;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lv .page-hero h1{font-size:clamp(2.3rem,4.6vw,3.7rem);color:#fff;max-width:18ch}
 .lv .page-hero h1 em{font-style:italic;color:#86E6B0}
 .lv .page-hero p{font-size:1.12rem;color:rgba(255,255,255,.86);max-width:56ch;margin-top:16px}
