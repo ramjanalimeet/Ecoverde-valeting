@@ -2866,22 +2866,22 @@ textarea:where(:not(.lv *)) {
   display: none !important;
 }
 
-/* Trustindex's floating "Excellent Service" badge (tagged by TrustBadge.tsx): sit above the sticky
+/* Trustindex's floating "Excellent Service" badge (.ti-sticky-button, added by TrustBadge.tsx): sit above the sticky
    contact bar while it is showing, instead of covering it. */
 @media (max-width: 960px) {
-  [data-ti-float] {
+  .ti-sticky-button {
     z-index: 40 !important;
     transition: bottom 400ms var(--ease), opacity 250ms var(--ease) !important;
   }
-  html.mbar-on [data-ti-float] {
+  html.mbar-on .ti-sticky-button {
     bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important;
   }
-  html.modal-open [data-ti-float] {
+  html.modal-open .ti-sticky-button {
     display: none !important;
   }
 }
 /* …and on every screen size, the badge and the WhatsApp pill step aside once the footer is in view. */
-html.ft-on [data-ti-float],
+html.ft-on .ti-sticky-button,
 html.ft-on .wa-fab {
   opacity: 0 !important;
   visibility: hidden !important;
