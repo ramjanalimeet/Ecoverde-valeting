@@ -3,6 +3,9 @@ import { AREA_BASES, REVIEWS, SITE, SOCIAL, areaHref, quoteHref, serviceHref, sl
 import { ArrowRight, ClockIcon, Logo, MailIcon, PinIcon, SocialIcon, StarIcon, WhatsAppIcon } from "./Icons";
 import { FooterPhones, WhatsAppLink } from "./LocalContact";
 
+// All reviews, verified by Trustindex (same page as the hero's review chip)
+const REVIEWS_LINK = SITE.reviewsUrl || "https://www.trustindex.io/reviews/www.ecoverdevaleting.co.uk";
+
 const SERVICES_LINKS = [
   { label: "Valeting Service", href: serviceHref("valeting-service") },
   { label: "Car Detailing", href: serviceHref("car-detailing") },
@@ -118,14 +121,18 @@ export default function Footer() {
               hybrid van, meticulous results.
             </p>
             <p className="ft__rating">
-              <span className="ft__stars" aria-hidden="true">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <StarIcon key={i} width={13} height={13} />
-                ))}
-              </span>
-              <span>
-                <strong>{REVIEWS.rating}</strong> from {REVIEWS.total} five-star reviews
-              </span>
+              <a href={REVIEWS_LINK} target="_blank" rel="noopener" title="Read all our reviews on Trustindex">
+                <span className="ft__stars" aria-hidden="true">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <StarIcon key={i} width={13} height={13} />
+                  ))}
+                </span>
+                <span className="ft__rating-text">
+                  <strong>{REVIEWS.rating}</strong> from {REVIEWS.total} five-star reviews
+                </span>
+                <ArrowRight width={13} height={13} aria-hidden="true" />
+                <span className="sr-only"> — read them all on Trustindex (opens in a new tab)</span>
+              </a>
             </p>
             <p className="ft__follow">Follow us</p>
             <ul className="ft__social">

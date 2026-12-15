@@ -2381,6 +2381,28 @@ textarea:where(:not(.lv *)) {
 .ft__rating strong:where(:not(.lv *)) {
   color: #fff;
 }
+.ft .ft__rating a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: color 200ms var(--ease);
+}
+.ft__rating-text {
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.35);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 200ms var(--ease);
+}
+.ft .ft__rating a:hover {
+  color: var(--green-light);
+}
+.ft .ft__rating a:hover .ft__rating-text {
+  text-decoration-color: currentColor;
+}
+.ft__rating a > svg:last-of-type {
+  flex: none;
+  opacity: 0.7;
+}
 .ft__stars {
   display: inline-flex;
   gap: 1px;
