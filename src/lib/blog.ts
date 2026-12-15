@@ -128,7 +128,14 @@ const text = (h: string) => h.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim(
 
 /** The /blog index cards, reused verbatim (with an <h3>) wherever a guide is listed. */
 const INDEX_CARDS = new Map(
-  [...P.blog.html.matchAll(/<a class="blog-card" href="(\/[^"]+)">[\s\S]*?<\/a>/g)].map((m) => [m[1], m[0]]),
+  [...P.blog.html.matchAll(/<a class="blog-card" href="(\/[^"]+)">[\s\S]*?<\/a>/g)].map((m) => [
+    m[1],
+    // the grid has 3 columns on desktop, so a card image is ~380px wide there, not half the screen
+    m[0].replaceAll(
+      'sizes="(max-width: 640px) calc(100vw - 40px), 50vw"',
+      'sizes="(max-width: 640px) calc(100vw - 40px), (max-width: 1100px) 50vw, 380px"',
+    ),
+  ]),
 );
 
 const journalCard = (j: (typeof JOURNAL)[number]) =>
@@ -260,13 +267,29 @@ function blogQuoteBand(html: string): string {
 }
 
 /** The /blog index: Journal posts listed in date order with the other guides; WhatsApp in the quote band. */
+const slugCat = (c: string) => c.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
 function blogIndex(html: string): string {
   html = html.replace('<section class="page-hero">', '<section class="page-hero blog-index-hero">');
   if (WHATSAPP_BTN && !html.includes("wa.me/"))
     html = html.replace(/(<section class="imgband cta-band-img" id="quote-cta">[\s\S]*?Call 07495 400369<\/a>)/, `$1${WHATSAPP_BTN}`);
   return html.replace(/(<div class="blog-grid">)([\s\S]*?)(\n  <\/div>\n<\/div><\/section>)/, (_, open: string, _inner: string, close: string) => {
     const all = [...GUIDES].sort((a, b) => b.date.localeCompare(a.date));
-    return open + "\n" + all.map((g) => g.card).join("\n") + close;
+    // Each card is tagged with its topic, for the filter buttons (handled in CloneEnhancer.tsx)
+    const cards = all.map((g) => {
+      const cat = /<span class="cat">([^<]+)<\/span>/.exec(g.card)?.[1] ?? "";
+      return { cat, card: g.card.replace('<a class="blog-card"', `<a class="blog-card" data-cat="${slugCat(cat)}"`) };
+    });
+    const counts = new Map<string, number>();
+    cards.forEach((c) => c.cat && counts.set(c.cat, (counts.get(c.cat) ?? 0) + 1));
+    const btn = (key: string, label: string, n: number, on = false) =>
+      `<button type="button" data-filter="${key}" aria-pressed="${on}">${label} <span>${n}</span></button>`;
+    const filter =
+      `<div class="blog-filter" role="group" aria-label="Show articles by topic">` +
+      btn("all", "All", cards.length, true) +
+      [...counts].sort((a, b) => b[1] - a[1]).map(([c, n]) => btn(slugCat(c), c, n)).join("") +
+      `</div>\n`;
+    return filter + open + "\n" + cards.map((c) => c.card).join("\n") + close;
   });
 }
 
