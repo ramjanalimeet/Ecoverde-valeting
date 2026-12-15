@@ -120,20 +120,25 @@ export default function Footer() {
               West London&apos;s most trusted eco-friendly mobile car valeting &amp; detailing service. Biodegradable products,
               hybrid van, meticulous results.
             </p>
-            <p className="ft__rating">
-              <a href={REVIEWS_LINK} target="_blank" rel="noopener" title="Read all our reviews on Trustindex">
-                <span className="ft__stars" aria-hidden="true">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <StarIcon key={i} width={13} height={13} />
-                  ))}
-                </span>
-                <span className="ft__rating-text">
-                  <strong>{REVIEWS.rating}</strong> from {REVIEWS.total} five-star reviews
-                </span>
-                <ArrowRight width={13} height={13} aria-hidden="true" />
-                <span className="sr-only"> — read them all on Trustindex (opens in a new tab)</span>
-              </a>
-            </p>
+            <a className="ft__ti" href={REVIEWS_LINK} target="_blank" rel="noopener" title="Read all our reviews on Trustindex">
+              <span className="ft__ti-label">Excellent</span>
+              <span className="ft__ti-stars" aria-label={`Rated ${REVIEWS.rating} out of 5`}>
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <StarIcon key={i} width={22} height={22} />
+                ))}
+              </span>
+              <span className="ft__ti-based">
+                Based on <u>{REVIEWS.total} reviews</u>
+              </span>
+              <span className="ft__ti-brand">
+                <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="11" fill="currentColor" />
+                  <path d="m7.5 12.4 3 3 6-6.4" fill="none" stroke="#0b3b2c" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                Trustindex
+              </span>
+              <span className="sr-only"> — read them all on Trustindex (opens in a new tab)</span>
+            </a>
             <p className="ft__follow">Follow us</p>
             <ul className="ft__social">
               {SOCIAL.filter((x) => x.href).map((x) => (

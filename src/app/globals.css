@@ -2372,41 +2372,63 @@ textarea:where(:not(.lv *)) {
   line-height: 1.65;
   color: rgba(255, 255, 255, 0.75);
 }
-.ft__rating {
-  display: flex;
+/* Trustindex rating badge (links to all reviews) */
+.ft .ft__ti {
+  display: inline-flex;
+  flex-direction: column;
   align-items: center;
-  gap: 8px;
-  font-size: 0.74rem;
+  gap: 6px;
+  margin-top: 22px;
+  padding: 16px 26px 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  text-align: center;
+  transition: border-color 200ms var(--ease), background 200ms var(--ease), transform 200ms var(--ease);
 }
-.ft__rating strong:where(:not(.lv *)) {
+.ft .ft__ti:hover {
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-2px);
+}
+.ft__ti-label {
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: #fff;
 }
-.ft .ft__rating a {
+.ft__ti-stars {
   display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  transition: color 200ms var(--ease);
+  gap: 2px;
+  color: #f5b301;
 }
-.ft__rating-text {
-  text-decoration: underline;
-  text-decoration-color: rgba(255, 255, 255, 0.35);
+.ft__ti-based {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+.ft__ti-based u {
+  font-weight: 700;
+  color: #fff;
+  text-decoration-color: rgba(255, 255, 255, 0.45);
   text-underline-offset: 3px;
-  transition: text-decoration-color 200ms var(--ease);
 }
-.ft .ft__rating a:hover {
-  color: var(--green-light);
-}
-.ft .ft__rating a:hover .ft__rating-text {
+.ft .ft__ti:hover .ft__ti-based u {
   text-decoration-color: currentColor;
 }
-.ft__rating a > svg:last-of-type {
-  flex: none;
-  opacity: 0.7;
-}
-.ft__stars {
+.ft__ti-brand {
   display: inline-flex;
-  gap: 1px;
-  color: #f5b301;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+.ft__ti-brand svg {
+  flex: none;
+  color: var(--green-light);
 }
 .ft__follow {
   margin-top: 22px !important;
