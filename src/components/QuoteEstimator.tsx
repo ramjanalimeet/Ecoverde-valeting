@@ -664,37 +664,11 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
           </div>
         </fieldset>
 
-        <div className="qe__total" aria-live="polite">
-          <div>
-            <span className="qe__total-label">Estimated starting price</span>
-            <strong className="qe__total-price">{priceText(pkg) || "Free tailored quote"}</strong>
-            <span className="qe__total-pkg">
-              {pkg.name}
-              {sizeLabel ? ` · ${sizeLabel}` : ""}
-            </span>
-          </div>
-          <div className="qe__total-side">
-            {pkg.time && (
-              <span>
-                <ClockIcon width={13} height={13} /> {pkg.time}
-              </span>
-            )}
-            <span>Final price depends on condition</span>
-            <span>No prepayment</span>
-          </div>
-        </div>
-        <p className="qe__note-price">
-          <InfoIcon width={13} height={13} aria-hidden="true" />
-          <span>
-            Prices are starting prices. The final price can go up or down depending on your car&rsquo;s size and condition &mdash; John confirms it before any work starts.
-          </span>
-        </p>
-
         <div className="field">
           <label className="consent" htmlFor={`${uid}-consent`}>
             <input id={`${uid}-consent`} name="consent" type="checkbox" checked={d.consent} onChange={(e) => set("consent", e.target.checked)} {...a11y("consent")} />
             <span>
-              I agree to the <Link href="/refund-policy">Cancellation &amp; Refund Policy</Link> and ask for my service to be carried out within 14 days.
+              I agree to the <Link href="/refund-policy">Refund Policy</Link> &amp; service within 14 days.
             </span>
           </label>
           {err("consent")}
@@ -712,17 +686,32 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
           </div>
         )}
 
-        <button type="submit" className="btn btn--primary btn--block qe__submit" disabled={status === "sending"} aria-busy={status === "sending"}>
-          {status === "sending" ? (
-            <>
-              <span className="spinner" aria-hidden="true" /> Sending…
-            </>
-          ) : (
-            <>
-              Get a Free Quote{price !== undefined ? <span className="qe__submit-price">· {priceText(pkg)}</span> : null} <ArrowRight width={16} height={16} />
-            </>
-          )}
-        </button>
+        <div className="qe__bar">
+          <div className="qe__bar-price" aria-live="polite">
+            <span className="qe__bar-label">{price !== undefined ? "Est. from" : "Price"}</span>
+            <strong>{price !== undefined ? money(price) : "Free quote"}</strong>
+            {pkg.time && (
+              <span className="qe__bar-time">
+                <ClockIcon width={11} height={11} /> {pkg.time}
+              </span>
+            )}
+          </div>
+          <button type="submit" className="btn btn--primary qe__submit" disabled={status === "sending"} aria-busy={status === "sending"}>
+            {status === "sending" ? (
+              <>
+                <span className="spinner" aria-hidden="true" /> Sending…
+              </>
+            ) : (
+              <>
+                Get a Free Quote <ArrowRight width={16} height={16} />
+              </>
+            )}
+          </button>
+        </div>
+        <p className="qe__note-price">
+          <InfoIcon width={12} height={12} aria-hidden="true" />
+          <span>Starting price &middot; final price depends on size &amp; condition</span>
+        </p>
         <p className="qe__trust">
           <span>
             <b aria-hidden="true">★★★★★</b> {REVIEWS.rating} · {REVIEWS.total} reviews

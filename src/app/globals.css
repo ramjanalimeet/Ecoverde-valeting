@@ -2474,10 +2474,6 @@ textarea:where(:not(.lv *)) {
   color: #f5b301;
   letter-spacing: 1px;
 }
-.qe__submit-price {
-  font-weight: 700;
-  opacity: 0.92;
-}
 .qe__sizes[aria-invalid="true"] .qe__size {
   border-color: var(--danger);
 }
@@ -2512,20 +2508,17 @@ textarea:where(:not(.lv *)) {
 /* starting-price note under the estimate card */
 .qe__note-price {
   display: flex;
-  align-items: flex-start;
-  gap: 7px;
-  margin: -4px 0 12px;
-  padding: 9px 11px;
-  border-radius: 10px;
-  background: #fff8e6;
-  border: 1px solid #f3e2b3;
-  font-size: 0.66rem;
-  line-height: 1.45;
-  color: #6b5417;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin: 7px 0 0;
+  font-size: 0.62rem;
+  line-height: 1.35;
+  color: var(--text-muted);
+  text-align: center;
 }
 .qe__note-price svg {
   flex: none;
-  margin-top: 1px;
   color: #b8860b;
 }
 /* compact row: thumb · name + 2-line summary · price over time */
@@ -2728,61 +2721,57 @@ textarea:where(:not(.lv *)) {
   min-height: 40px;
   border-radius: 10px;
 }
-/* estimate card */
-.qe__total {
+/* one row: estimated price on the left, CTA on the right */
+.qe__bar {
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 12px;
-  margin: 4px 0 12px;
-  padding: 14px 16px;
+  align-items: stretch;
+  gap: 8px;
+  padding: 6px;
   border-radius: 16px;
-  background: radial-gradient(240px 120px at 100% 0%, rgba(63, 192, 127, 0.28), transparent 70%), linear-gradient(135deg, #0e4633, #0b3326);
-  color: #fff;
+  background: radial-gradient(200px 100px at 0% 0%, rgba(63, 192, 127, 0.28), transparent 70%), linear-gradient(135deg, #0e4633, #0b3326);
   box-shadow: 0 14px 28px -18px rgba(11, 51, 38, 0.8);
 }
-.qe__total > div {
+.qe__bar-price {
   display: flex;
   flex-direction: column;
+  justify-content: center;
   min-width: 0;
+  padding: 2px 6px 2px 10px;
+  color: #fff;
+  line-height: 1.1;
 }
-.qe__total-label {
-  font-size: 0.6rem;
+.qe__bar-label {
+  font-size: 0.56rem;
   font-weight: 700;
   letter-spacing: 0.04em;
-  color: rgba(255, 255, 255, 0.75);
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
 }
-.qe__total-price {
+.qe__bar-price strong {
   font-family: var(--serif);
-  font-size: 1.7rem;
+  font-size: 1.45rem;
   font-weight: 600;
-  line-height: 1.1;
-  margin: 2px 0;
+  white-space: nowrap;
 }
-.qe__total-pkg {
-  font-size: 0.62rem;
-  color: rgba(255, 255, 255, 0.7);
-}
-.qe__total-side {
-  flex: none;
-  align-items: flex-end;
-  gap: 3px;
-  text-align: right;
-  font-size: 0.6rem;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.82);
-}
-.qe__total-side span {
+.qe__bar-time {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 3px;
+  font-size: 0.58rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.8);
 }
-.qe__total-side span:first-child:has(svg) {
-  font-size: 0.68rem;
-  color: #fff;
+.qe__bar .qe__submit {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
 }
 .qe .consent {
-  margin-bottom: 12px;
+  margin-bottom: 10px;
+  padding: 8px 10px;
+  font-size: 0.68rem;
+  align-items: center;
 }
 .qe__submit {
   gap: 8px;
