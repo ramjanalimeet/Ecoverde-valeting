@@ -371,7 +371,7 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
                 <input type="radio" name="package" className="sr-only" checked={pkgId === p.id} onChange={() => setPkgId(p.id)} />
                 {p.img ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={p.img} alt="" width={64} height={64} loading="lazy" decoding="async" />
+                  <img src={p.img} alt="" width={52} height={52} loading="lazy" decoding="async" />
                 ) : (
                   <span className="qe__pkg-ph" aria-hidden="true">
                     ★
@@ -379,17 +379,16 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
                 )}
                 <span className="qe__pkg-body">
                   <span className="qe__pkg-name">{p.name}</span>
-                  <span className="qe__pkg-desc">
-                    {p.desc}
-                    {p.time && (
-                      <>
-                        {" "}
-                        <span className="qe__pkg-time">{p.time}</span>
-                      </>
-                    )}
-                  </span>
+                  <span className="qe__pkg-desc">{p.desc}</span>
                 </span>
-                <span className="qe__pkg-price">{priceText(p) || "Quote"}</span>
+                <span className="qe__pkg-meta">
+                  <span className="qe__pkg-price">{priceText(p) || "Quote"}</span>
+                  {p.time && (
+                    <span className="qe__pkg-time">
+                      <ClockIcon width={11} height={11} /> {p.time}
+                    </span>
+                  )}
+                </span>
               </label>
             ))}
           </div>
@@ -402,9 +401,7 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
             Not sure which one? Let John advise
           </button>
         </fieldset>
-      </div>
 
-      <div className="qe__side">
         <fieldset className="qe__step">
           <legend>
             <span>3.</span> Preferred slot &amp; note
@@ -425,7 +422,9 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
           </div>
           <input className="qe__note" aria-label="Car model or note (optional)" placeholder="Car model / note (optional)" maxLength={300} value={d.note} onChange={(e) => set("note", e.target.value)} />
         </fieldset>
+      </div>
 
+      <div className="qe__side">
         <fieldset className="qe__step">
           <legend>
             <span>4.</span> Your details
@@ -521,17 +520,6 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
         <p className="qf__privacy">
           We use your details only to quote and arrange your valet. See our <Link href="/privacy-policy">Privacy Policy</Link>.
         </p>
-      </div>
-
-      {/* Phones only: price + CTA always in reach at the bottom of the sheet. CSS shows either this button or .qe__submit, never both */}
-      <div className="qe__bar">
-        <div className="qe__bar-price">
-          <span>{price === undefined ? "Your quote" : sizeId ? "Estimate" : "From"}</span>
-          <strong>{price === undefined ? "Free" : money(price)}</strong>
-        </div>
-        <button type="submit" className="btn btn--primary qe__bar-btn" disabled={status === "sending"} aria-busy={status === "sending"}>
-          {status === "sending" ? "Sending…" : "Get a Free Quote"} <ArrowRight width={15} height={15} />
-        </button>
       </div>
     </form>
   );
