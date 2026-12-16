@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useId, useMemo, useRef, useState, type FormEvent } from "react";
 import { whatsappLink } from "@/data/site";
 import { NOT_SURE, QUOTE_OPTIONS, resolvePreset, validateQuote, type FieldErrors, type QuoteFields } from "@/lib/quote";
-import { ArrowRight, CheckIcon, ClockIcon, WhatsAppIcon } from "./Icons";
+import { ArrowRight, CheckIcon, ClockIcon, InfoIcon, WhatsAppIcon } from "./Icons";
 import { useContactPhone } from "./LocalContact";
 
 /* Car sizes. Each package has its own price per size (see PACKAGES); before a size is picked the
@@ -16,7 +16,7 @@ const SIZES = [
 ] as const;
 type SizeId = (typeof SIZES)[number]["id"];
 
-/* Tabs that group the packages, so only a few cards show at once. */
+/* Groups in the package list, each under a small heading. */
 const CATS = [
   { id: "popular", label: "Most popular" },
   { id: "interior", label: "Interior care" },
@@ -243,7 +243,7 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
   const successRef = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState("");
   const [pkgId, setPkgId] = useState("deep");
-  const [cat, setCat] = useState<CatId>("popular");
+  const pkgsRef = useRef<HTMLDivElement>(null);
   // a service preselected from a page link that has no package card (e.g. Soft-Top Cleaning): used as the "Not sure" choice
   const [presetPkg, setPresetPkg] = useState<Pkg | null>(null);
   const slots = useMemo(() => slotOptions(), []);
@@ -260,10 +260,7 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
     setPresetPkg(null);
     if (r) {
       const match = preset ? PACKAGES.find((p) => p.slugs?.includes(preset)) : undefined;
-      if (match) {
-        setPkgId(match.id);
-        setCat(match.cat ?? "popular");
-      }
+      if (match) setPkgId(match.id);
       else {
         const label = r.detail || QUOTE_OPTIONS.find((o) => o.value === r.option)?.label || "Your chosen service";
         // no card of its own: pick "Not sure", still sending the service to John
@@ -274,12 +271,19 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
     setStatus((st) => (st === "success" ? "idle" : st));
   }, [preset, nonce]);
 
+  // Desktop shows the list in a scroll box: bring a preselected card into view inside it
+  useEffect(() => {
+    const box = pkgsRef.current;
+    const on = box?.querySelector<HTMLElement>(".qe__pkg.is-on");
+    if (!box || !on || box.scrollHeight <= box.clientHeight) return;
+    box.scrollTop = Math.max(0, on.offsetTop - 34);
+  }, [pkgId]);
+
   useEffect(() => {
     if (status === "success") successRef.current?.focus();
   }, [status]);
 
   const list = PACKAGES;
-  const shown = list.filter((p) => p.cat === cat);
   const pkg = list.find((p) => p.id === pkgId) ?? presetPkg ?? NOT_SURE_PKG;
   const sizeLabel = SIZES.find((s) => s.id === size)?.label ?? "";
   const sizeId = size as SizeId | "";
@@ -287,7 +291,7 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
   const priceOf = (p: Pkg) => (p.prices ? (sizeId ? p.prices[sizeId] : p.prices.small) : undefined);
   const priceText = (p: Pkg) => {
     const n = priceOf(p);
-    return n === undefined ? "" : sizeId ? money(n) : `from ${money(n)}`;
+    return n === undefined ? "" : `from ${money(n)}`;
   };
   const price = priceOf(pkg);
 
@@ -469,42 +473,38 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
           <legend>
             <span>2.</span> Choose your package
           </legend>
-          <div className="qe__cats" role="group" aria-label="Service type">
-            {CATS.map((c) => {
-              const holdsPick = c.id !== cat && list.some((p) => p.cat === c.id && p.id === pkgId);
-              return (
-                <button key={c.id} type="button" className={`qe__cat${cat === c.id ? " is-on" : ""}`} aria-pressed={cat === c.id} onClick={() => setCat(c.id)}>
+          <div className="qe__pkgs" role="radiogroup" aria-label="Package" ref={pkgsRef}>
+            {CATS.map((c) => (
+              <div key={c.id} className="qe__group" role="group" aria-label={c.label}>
+                <p className="qe__group-h" aria-hidden="true">
                   {c.label}
-                  {holdsPick && <span className="qe__cat-dot" aria-label="(your choice)" />}
-                </button>
-              );
-            })}
-          </div>
-          <div className="qe__pkgs" role="radiogroup" aria-label="Package" key={cat}>
-            {shown.map((p) => (
-              <label key={p.id} className={`qe__pkg${pkgId === p.id ? " is-on" : ""}`}>
-                <input type="radio" name="package" className="sr-only" checked={pkgId === p.id} onChange={() => setPkgId(p.id)} />
-                {p.img ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={p.img} alt="" width={52} height={52} loading="lazy" decoding="async" />
-                ) : (
-                  <span className="qe__pkg-ph" aria-hidden="true">
-                    ★
-                  </span>
-                )}
-                <span className="qe__pkg-body">
-                  <span className="qe__pkg-name">{p.name}</span>
-                  <span className="qe__pkg-desc">{p.desc}</span>
-                </span>
-                <span className="qe__pkg-meta">
-                  <span className="qe__pkg-price">{priceText(p) || "Quote"}</span>
-                  {p.time && (
-                    <span className="qe__pkg-time">
-                      <ClockIcon width={11} height={11} /> {p.time}
+                </p>
+                {list.filter((p) => p.cat === c.id).map((p) => (
+                  <label key={p.id} className={`qe__pkg${pkgId === p.id ? " is-on" : ""}`}>
+                    <input type="radio" name="package" className="sr-only" checked={pkgId === p.id} onChange={() => setPkgId(p.id)} />
+                    {p.img ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={p.img} alt="" width={52} height={52} loading="lazy" decoding="async" />
+                    ) : (
+                      <span className="qe__pkg-ph" aria-hidden="true">
+                        ★
+                      </span>
+                    )}
+                    <span className="qe__pkg-body">
+                      <span className="qe__pkg-name">{p.name}</span>
+                      <span className="qe__pkg-desc">{p.desc}</span>
                     </span>
-                  )}
-                </span>
-              </label>
+                    <span className="qe__pkg-meta">
+                      <span className="qe__pkg-price">{priceText(p) || "Quote"}</span>
+                      {p.time && (
+                        <span className="qe__pkg-time">
+                          <ClockIcon width={11} height={11} /> {p.time}
+                        </span>
+                      )}
+                    </span>
+                  </label>
+                ))}
+              </div>
             ))}
           </div>
           <button
@@ -578,7 +578,7 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
 
         <div className="qe__total" aria-live="polite">
           <div>
-            <span className="qe__total-label">{sizeId ? "Estimated price" : "Estimated starting price"}</span>
+            <span className="qe__total-label">Estimated starting price</span>
             <strong className="qe__total-price">{priceText(pkg) || "Free tailored quote"}</strong>
             <span className="qe__total-pkg">
               {pkg.name}
@@ -591,10 +591,16 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
                 <ClockIcon width={13} height={13} /> {pkg.time}
               </span>
             )}
-            <span>Final price confirmed by John</span>
+            <span>Final price depends on condition</span>
             <span>No prepayment</span>
           </div>
         </div>
+        <p className="qe__note-price">
+          <InfoIcon width={13} height={13} aria-hidden="true" />
+          <span>
+            Prices are starting prices. The final price can go up or down depending on your car&rsquo;s size and condition &mdash; John confirms it before any work starts.
+          </span>
+        </p>
 
         <div className="field">
           <label className="consent" htmlFor={`${uid}-consent`}>
