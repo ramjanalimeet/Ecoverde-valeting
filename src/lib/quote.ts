@@ -53,6 +53,7 @@ const PAGE_TO_OPTION: Record<string, string> = {
   "paint-correction": "paint-correction-ceramic",
   "ceramic-coating": "paint-correction-ceramic",
   "interior-deep-clean": "interior-deep-clean-steam",
+  "steam-cleaning": "interior-deep-clean-steam",
   "mould-odour-removal": "interior-deep-clean-steam",
   "soft-top-cleaning": "soft-top-cleaning-proofing",
   "car-restoration": "restoration-refurb",
@@ -67,10 +68,10 @@ export const optionFor = (v: string) => (QUOTE_OPTIONS.some((o) => o.value === v
 
 /** Lowest advertised price per option — used for a conservative "value of enquiries" estimate. */
 export const OPTION_FLOOR_PRICE: Record<string, number> = {
-  [NOT_SURE]: 109,
-  "mini-full-valet": 109,
+  [NOT_SURE]: 95,
+  "mini-full-valet": 95,
   "premium-supercar-detailing": 289,
-  "paint-correction-ceramic": 189,
+  "paint-correction-ceramic": 360,
   "interior-deep-clean-steam": 189,
   "soft-top-cleaning-proofing": 189,
   "restoration-refurb": 109,

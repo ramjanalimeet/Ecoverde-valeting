@@ -2341,9 +2341,68 @@ textarea:where(:not(.lv *)) {
   border-color: var(--danger);
 }
 /* 2. packages */
+/* package tabs: a segmented control; the dot marks the tab holding your pick when you browse another */
+.qe__cats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  margin-bottom: 9px;
+  padding: 4px;
+  border-radius: 12px;
+  background: #e3efe8;
+}
+.qe__cat {
+  position: relative;
+  min-height: 34px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--deep);
+  font: inherit;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background 200ms var(--ease), color 200ms var(--ease), box-shadow 200ms var(--ease);
+}
+.qe__cat:hover {
+  background: rgba(255, 255, 255, 0.6);
+}
+.qe__cat.is-on {
+  background: #fff;
+  color: var(--green);
+  box-shadow: 0 4px 12px -8px rgba(11, 51, 38, 0.6);
+}
+.qe__cat:focus-visible {
+  outline: 2px solid var(--green-bright);
+  outline-offset: 1px;
+}
+.qe__cat-dot {
+  display: inline-block;
+  vertical-align: middle;
+  margin: -2px 0 0 5px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green-bright);
+}
 .qe__pkgs {
   display: grid;
   gap: 7px;
+}
+.qe__pkgs {
+  animation: qe-tab-in 260ms var(--ease) both;
+}
+@keyframes qe-tab-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 /* compact row: thumb · name + 2-line summary · price over time */
 .qe__pkg {
@@ -2693,7 +2752,8 @@ textarea:where(:not(.lv *)) {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .qe__live::before {
+  .qe__live::before,
+  .qe__pkgs {
     animation: none;
   }
 }

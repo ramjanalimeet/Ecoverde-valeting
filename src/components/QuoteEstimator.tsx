@@ -16,11 +16,23 @@ const SIZES = [
 ] as const;
 type SizeId = (typeof SIZES)[number]["id"];
 
-/* The four pop-up packages with a price per car size. `option` / `detail` map each one onto the quote
+/* Tabs that group the packages, so only a few cards show at once. */
+const CATS = [
+  { id: "popular", label: "Most popular" },
+  { id: "interior", label: "Interior care" },
+  { id: "specialist", label: "Specialist" },
+] as const;
+type CatId = (typeof CATS)[number]["id"];
+
+/** Price per size from a hatchback price: saloon +15%, large +35% (the same steps as the popular four). */
+const tiers = (small: number): Record<SizeId, number> => ({ small, medium: Math.round(small * 1.15), large: Math.round(small * 1.35) });
+
+/* The pop-up packages with a price per car size. `option` / `detail` map each one onto the quote
    API's service field (QUOTE_OPTIONS / serviceLabel in lib/quote.ts); `slugs` are the ?service= page
    links that preselect it. */
 type Pkg = {
   id: string;
+  cat?: CatId;
   name: string;
   desc: string;
   prices?: Record<SizeId, number>;
@@ -33,16 +45,18 @@ type Pkg = {
 const PACKAGES: Pkg[] = [
   {
     id: "deep",
+    cat: "popular",
     name: "Full Interior & Exterior Deep Valet",
     desc: "Snow-foam hand wash, steam sanitisation, upholstery shampoo & biodegradable protective finish.",
     prices: { small: 95, medium: 109, large: 128 },
     time: "2.5–3 hrs",
     img: "/assets/img/opt/svc-interior-480.webp",
     option: "mini-full-valet",
-    slugs: ["mini-full-valet", "valeting-service", "mobile-car-wash", "maintenance-packages", "gift-vouchers", "interior-deep-clean", "interior-deep-clean-steam", "mould-odour-removal"],
+    slugs: ["mini-full-valet", "valeting-service", "mobile-car-wash", "maintenance-packages", "gift-vouchers"],
   },
   {
     id: "lease",
+    cat: "popular",
     name: "Lease Return / Pre-Sale Restoration Valet",
     desc: "Inspection-ready full cabin deep clean, stain/odour removal & exterior gloss revival.",
     prices: { small: 165, medium: 190, large: 223 },
@@ -54,6 +68,7 @@ const PACKAGES: Pkg[] = [
   },
   {
     id: "paint",
+    cat: "popular",
     name: "Paint Correction & Ceramic Coating",
     desc: "Machine swirl removal & showroom hydrophobic ceramic shield for lasting paint protection.",
     prices: { small: 360, medium: 414, large: 486 },
@@ -64,6 +79,7 @@ const PACKAGES: Pkg[] = [
   },
   {
     id: "alloy",
+    cat: "popular",
     name: "Mobile Alloy Wheel Refurb / Bumper Scuff Repair",
     desc: "On-site smart cosmetic repair for kerbed alloys, bumper scuffs & panel scratches.",
     prices: { small: 140, medium: 161, large: 189 },
@@ -71,6 +87,89 @@ const PACKAGES: Pkg[] = [
     img: "/assets/img/opt/alloy-wheel-480.webp",
     option: "restoration-refurb",
     slugs: ["alloy-wheel-refurb", "bumper-scuff-repair"],
+  },
+  {
+    id: "interior",
+    cat: "interior",
+    name: "Interior Deep Clean",
+    desc: "Seats, carpets, headlining, leather and trim deep cleaned, shampooed and steam sanitised.",
+    prices: tiers(189),
+    time: "2–4 hrs",
+    img: "/images/interior-deep-clean-steering-wheel.webp",
+    option: "interior-deep-clean-steam",
+    detail: "Interior Deep Clean",
+    slugs: ["interior-deep-clean", "interior-deep-clean-steam"],
+  },
+  {
+    id: "steam",
+    cat: "interior",
+    name: "Steam Cleaning",
+    desc: "Chemical-free steam clean that lifts grime and kills most germs in seats, carpets, vents and trim.",
+    prices: tiers(189),
+    time: "2–3 hrs",
+    img: "/images/interior-vacuum-seat-clean.webp",
+    option: "interior-deep-clean-steam",
+    detail: "Steam Cleaning",
+    slugs: ["steam-cleaning"],
+  },
+  {
+    id: "mould",
+    cat: "interior",
+    name: "Mould & Odour Removal",
+    desc: "Steam sanitisation, anti-fungal treatment and ozone to clear damp, mould and stubborn smells.",
+    prices: tiers(189),
+    time: "2–4 hrs",
+    img: "/assets/img/opt/mould-removal-480.webp",
+    option: "interior-deep-clean-steam",
+    detail: "Mould & Odour Removal",
+    slugs: ["mould-odour-removal"],
+  },
+  {
+    id: "leather",
+    cat: "interior",
+    name: "Leather & Upholstery",
+    desc: "Deep clean, stain and dye-transfer removal, then condition and protect with pH-balanced products.",
+    prices: tiers(95),
+    time: "1–2 hrs",
+    img: "/images/menu-valeting-clean-car-interior.webp",
+    option: "premium-supercar-detailing",
+    detail: "Leather & Upholstery",
+    slugs: ["leather-upholstery"],
+  },
+  {
+    id: "supercar",
+    cat: "specialist",
+    name: "Supercar Detailing",
+    desc: "Discreet, marque-safe detailing for Ferrari, McLaren, Lamborghini, Porsche and Bentley.",
+    prices: tiers(289),
+    time: "5–8 hrs",
+    img: "/images/job-yellow-supercar-hand-finish.webp",
+    option: "premium-supercar-detailing",
+    detail: "Supercar Detailing",
+    slugs: ["supercar-detailing"],
+  },
+  {
+    id: "classic",
+    cat: "specialist",
+    name: "Classic Car Detailing",
+    desc: "Period-correct, paint-safe products and gentle techniques that respect original finishes.",
+    prices: tiers(289),
+    time: "5–8 hrs",
+    img: "/images/job-nissan-300zx-classic-detail.webp",
+    option: "premium-supercar-detailing",
+    detail: "Classic Car Detailing",
+    slugs: ["classic-car-detailing"],
+  },
+  {
+    id: "softtop",
+    cat: "specialist",
+    name: "Soft-Top Cleaning & Proofing",
+    desc: "Deep clean of fabric or vinyl roofs, then a premium proofer against rain, UV and staining.",
+    prices: tiers(149),
+    time: "Around 2 hrs",
+    img: "/assets/img/opt/soft-top-480.webp",
+    option: "soft-top-cleaning-proofing",
+    slugs: ["soft-top-cleaning", "soft-top-cleaning-proofing"],
   },
 ];
 
@@ -144,6 +243,7 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
   const successRef = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState("");
   const [pkgId, setPkgId] = useState("deep");
+  const [cat, setCat] = useState<CatId>("popular");
   // a service preselected from a page link that has no package card (e.g. Soft-Top Cleaning): used as the "Not sure" choice
   const [presetPkg, setPresetPkg] = useState<Pkg | null>(null);
   const slots = useMemo(() => slotOptions(), []);
@@ -160,10 +260,13 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
     setPresetPkg(null);
     if (r) {
       const match = preset ? PACKAGES.find((p) => p.slugs?.includes(preset)) : undefined;
-      if (match) setPkgId(match.id);
+      if (match) {
+        setPkgId(match.id);
+        setCat(match.cat ?? "popular");
+      }
       else {
         const label = r.detail || QUOTE_OPTIONS.find((o) => o.value === r.option)?.label || "Your chosen service";
-        // no card of its own: keep the list at four and pick "Not sure", still sending the service to John
+        // no card of its own: pick "Not sure", still sending the service to John
         setPresetPkg({ id: NOT_SURE_PKG.id, name: `${label} — John will advise`, desc: "", option: r.option, detail: r.detail });
         setPkgId(NOT_SURE_PKG.id);
       }
@@ -176,6 +279,7 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
   }, [status]);
 
   const list = PACKAGES;
+  const shown = list.filter((p) => p.cat === cat);
   const pkg = list.find((p) => p.id === pkgId) ?? presetPkg ?? NOT_SURE_PKG;
   const sizeLabel = SIZES.find((s) => s.id === size)?.label ?? "";
   const sizeId = size as SizeId | "";
@@ -365,8 +469,19 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
           <legend>
             <span>2.</span> Choose your package
           </legend>
-          <div className="qe__pkgs" role="radiogroup" aria-label="Package">
-            {list.map((p) => (
+          <div className="qe__cats" role="group" aria-label="Service type">
+            {CATS.map((c) => {
+              const holdsPick = c.id !== cat && list.some((p) => p.cat === c.id && p.id === pkgId);
+              return (
+                <button key={c.id} type="button" className={`qe__cat${cat === c.id ? " is-on" : ""}`} aria-pressed={cat === c.id} onClick={() => setCat(c.id)}>
+                  {c.label}
+                  {holdsPick && <span className="qe__cat-dot" aria-label="(your choice)" />}
+                </button>
+              );
+            })}
+          </div>
+          <div className="qe__pkgs" role="radiogroup" aria-label="Package" key={cat}>
+            {shown.map((p) => (
               <label key={p.id} className={`qe__pkg${pkgId === p.id ? " is-on" : ""}`}>
                 <input type="radio" name="package" className="sr-only" checked={pkgId === p.id} onChange={() => setPkgId(p.id)} />
                 {p.img ? (
