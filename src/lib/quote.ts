@@ -102,7 +102,8 @@ export function validateQuote(f: QuoteFields): FieldErrors {
   if (f.name.trim().length < 2) e.name = "Please enter your name.";
   else if (f.name.length > 100) e.name = "Please keep your name under 100 characters.";
   if (!UK_PHONE.test(f.phone.trim().replace(/[-()]/g, ""))) e.phone = "Please enter a valid UK phone number, e.g. 07123 456789.";
-  if (f.address.trim().length < 3) e.address = "Please tell us where we should come to you.";
+  // 2 characters minimum: a postcode district such as "W4" is enough to know where to come
+  if (f.address.trim().length < 2) e.address = "Please tell us your postcode or area.";
   else if (f.address.length > 200) e.address = "Please keep the address under 200 characters.";
   if (f.email.trim() && !EMAIL.test(f.email.trim())) e.email = "That email address doesn't look right.";
   if (f.car.trim().length < 2) e.car = "Please tell us the make and model.";
