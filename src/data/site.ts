@@ -250,7 +250,7 @@ export type ServiceCard = {
 export const SERVICES: ServiceCard[] = [
   {
     title: "Mini & Full Valets",
-    price: "From £109",
+    price: "From £95",
     category: "Valeting",
     description:
       "Inside-and-out valets — from a tidy mini valet to our deluxe full valet. Vacuum, steam, deep clean, protect and finish.",
@@ -272,7 +272,7 @@ export const SERVICES: ServiceCard[] = [
   },
   {
     title: "Paint Correction & Ceramic",
-    price: "From £289",
+    price: "From £360",
     category: "Paintwork",
     description:
       "Machine polishing, swirl & scratch removal, paint enhancement and long-lasting ceramic coating protection.",
@@ -316,7 +316,7 @@ export const SERVICES: ServiceCard[] = [
   },
   {
     title: "Lease Return Valet",
-    price: "From £289",
+    price: "From £165",
     category: "Valeting",
     description:
       "Handing a lease back? We deep clean the areas inspectors check to help you avoid end-of-lease charges, with a showroom-ready finish for the handback inspection.",
