@@ -2774,10 +2774,85 @@ textarea:where(:not(.lv *)) {
   align-items: center;
 }
 .qe__submit {
-  gap: 8px;
-  min-height: 50px;
-  border-radius: 14px;
-  font-size: 0.92rem;
+  position: relative;
+  overflow: hidden;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 54px;
+  padding: 7px 8px 7px 18px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #3fc07f 0%, #22a06b 45%, #128358 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 10px 22px -10px rgba(34, 160, 107, 0.9);
+  font-size: 0.9rem;
+  text-align: left;
+  transition: transform 180ms var(--ease), box-shadow 180ms var(--ease), filter 180ms var(--ease);
+}
+/* a soft light sweep every few seconds to draw the eye */
+.qe__submit::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -60%;
+  width: 45%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+  transform: skewX(-18deg);
+  animation: qe-shine 4.5s ease-in-out 1.2s infinite;
+  pointer-events: none;
+}
+@keyframes qe-shine {
+  0%,
+  70% {
+    left: -60%;
+  }
+  100% {
+    left: 130%;
+  }
+}
+.qe__submit:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 14px 26px -10px rgba(34, 160, 107, 0.95);
+}
+.qe__submit:active:not(:disabled) {
+  transform: translateY(0) scale(0.99);
+}
+.qe__submit-txt {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.15;
+}
+.qe__submit-main {
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+.qe__submit-sub {
+  font-size: 0.6rem;
+  font-weight: 600;
+  opacity: 0.88;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.qe__submit-arrow {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+  transition: transform 180ms var(--ease), background 180ms var(--ease);
+}
+.qe__submit:hover .qe__submit-arrow {
+  transform: translateX(2px);
+  background: rgba(255, 255, 255, 0.3);
+}
+@media (prefers-reduced-motion: reduce) {
+  .qe__submit::before {
+    animation: none;
+    display: none;
+  }
 }
 .qe__wa {
   display: flex;
