@@ -758,23 +758,17 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
           </div>
         )}
 
-          <button type="submit" className="btn btn--primary btn--block qe__submit" disabled={status === "sending"} aria-busy={status === "sending"}>
-            {status === "sending" ? (
-              <>
-                <span className="spinner" aria-hidden="true" /> Sending…
-              </>
-            ) : (
-              <>
-                <span className="qe__submit-txt">
-                  <span className="qe__submit-main">Book My Free Quote</span>
-                  <span className="qe__submit-sub">No obligation · John calls you back</span>
-                </span>
-                <span className="qe__submit-arrow" aria-hidden="true">
-                  <ArrowRight width={16} height={16} />
-                </span>
-              </>
-            )}
-          </button>
+        <button type="submit" className="btn btn--primary btn--block qe__submit" disabled={status === "sending"} aria-busy={status === "sending"}>
+          {status === "sending" ? (
+            <>
+              <span className="spinner" aria-hidden="true" /> Sending…
+            </>
+          ) : (
+            <>
+              Get a Free Quote{price !== undefined ? <span className="qe__submit-price">· {priceText(pkg)}</span> : null} <ArrowRight width={16} height={16} />
+            </>
+          )}
+        </button>
         <p className="qe__trust">
           <span>
             <b aria-hidden="true">★★★★★</b> {REVIEWS.rating} · {REVIEWS.total} reviews
