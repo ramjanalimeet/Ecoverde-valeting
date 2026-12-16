@@ -2557,6 +2557,125 @@ textarea:where(:not(.lv *)) {
     height: 48px;
   }
 }
+/* Sticky price + CTA bar: phones only (see the 640px rule below) */
+.qe__bar {
+  display: none;
+}
+/* Tablet: a roomier single column with packages two-up */
+@media (min-width: 641px) {
+  .quote-modal:has(form.qe) {
+    width: min(720px, calc(100vw - 32px));
+    max-height: min(calc(100dvh - 32px), 900px);
+  }
+  .qe {
+    padding: 24px 26px 20px;
+  }
+  .qe__pkgs {
+    grid-template-columns: 1fr 1fr;
+  }
+  .qe__pkg {
+    align-items: start;
+  }
+  .qe__pkg-price {
+    grid-column: 2 / -1;
+    grid-row: 2;
+    margin-top: -4px;
+  }
+}
+/* Desktop: a wide landscape card — choices on the left, details + estimate pinned on the right */
+@media (min-width: 1024px) {
+  .quote-modal:has(form.qe) {
+    width: min(980px, calc(100vw - 48px));
+    max-height: min(calc(100dvh - 40px), 860px);
+  }
+  form.qe {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    grid-template-areas: "head head" "intro intro" "main side";
+    column-gap: 26px;
+    padding: 26px 28px 24px;
+  }
+  .qe__head {
+    grid-area: head;
+    padding-right: 36px;
+  }
+  .qe__intro {
+    grid-area: intro;
+  }
+  .qe__main {
+    grid-area: main;
+    min-width: 0;
+  }
+  .qe__side {
+    grid-area: side;
+    align-self: start;
+    position: sticky;
+    top: 16px;
+    min-width: 0;
+    padding: 16px 16px 12px;
+    border-radius: 18px;
+    background: #fff;
+    border: 1px solid #d6e6dc;
+    box-shadow: 0 18px 40px -30px rgba(11, 51, 38, 0.55);
+  }
+  .qe__side .qe__row select,
+  .qe__side .qe__row input {
+    background: #f6faf7;
+  }
+}
+/* Phones: price + "Get a Free Quote" pinned to the bottom of the sheet; it replaces the in-flow button */
+@media (max-width: 640px) {
+  .quote-modal:has(form.qe) {
+    padding-bottom: 0;
+  }
+  .qe {
+    padding-bottom: 0;
+  }
+  .qe__submit {
+    display: none;
+  }
+  .qe__bar {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 14px -18px 0;
+    padding: 10px 18px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: rgba(255, 255, 255, 0.97);
+    border-top: 1px solid rgba(11, 51, 38, 0.1);
+    box-shadow: 0 -10px 24px -18px rgba(11, 51, 38, 0.6);
+  }
+  .qe__bar-price {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+    min-width: 0;
+  }
+  .qe__bar-price span {
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .qe__bar-price strong {
+    font-family: var(--serif);
+    font-size: 1.45rem;
+    font-weight: 600;
+    color: var(--heading);
+  }
+  .qe__bar-btn {
+    flex: none;
+    gap: 6px;
+    min-height: 48px;
+    padding: 0 18px;
+    border-radius: 14px;
+    font-size: 0.88rem;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .qe__live::before {
     animation: none;

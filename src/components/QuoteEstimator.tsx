@@ -287,181 +287,196 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
         </label>
       </div>
 
-      <fieldset className="qe__step">
-        <legend>
-          <span>1.</span> Select your car size
-        </legend>
-        <div className="qe__sizes" role="radiogroup" aria-label="Car size" {...a11y("size")}>
-          {SIZES.map((s) => (
-            <label key={s.id} className={`qe__size${size === s.id ? " is-on" : ""}`}>
-              <input
-                type="radio"
-                name="size"
-                className="sr-only"
-                checked={size === s.id}
-                onChange={() => {
-                  setSize(s.id);
-                  setErrors((e) => ({ ...e, size: undefined }));
-                }}
-              />
-              {s.label}
-            </label>
-          ))}
-        </div>
-        {err("size")}
-      </fieldset>
-
-      <fieldset className="qe__step">
-        <legend>
-          <span>2.</span> Choose your package
-        </legend>
-        <div className="qe__pkgs" role="radiogroup" aria-label="Package">
-          {list.map((p) => (
-            <label key={p.id} className={`qe__pkg${pkgId === p.id ? " is-on" : ""}`}>
-              <input type="radio" name="package" className="sr-only" checked={pkgId === p.id} onChange={() => setPkgId(p.id)} />
-              {p.img ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={p.img} alt="" width={64} height={64} loading="lazy" decoding="async" />
-              ) : (
-                <span className="qe__pkg-ph" aria-hidden="true">
-                  ★
-                </span>
-              )}
-              <span className="qe__pkg-body">
-                <span className="qe__pkg-name">{p.name}</span>
-                <span className="qe__pkg-desc">
-                  {p.desc}
-                  {p.time && (
-                    <>
-                      {" "}
-                      <span className="qe__pkg-time">{p.time}</span>
-                    </>
-                  )}
-                </span>
-              </span>
-              <span className="qe__pkg-price">{p.from ? <>from {money(p.from)}</> : "Quote"}</span>
-            </label>
-          ))}
-        </div>
-        <button
-          type="button"
-          className={`qe__notsure${pkgId === NOT_SURE_PKG.id ? " is-on" : ""}`}
-          aria-pressed={pkgId === NOT_SURE_PKG.id}
-          onClick={() => setPkgId(NOT_SURE_PKG.id)}
-        >
-          Not sure which one? Let John advise
-        </button>
-      </fieldset>
-
-      <fieldset className="qe__step">
-        <legend>
-          <span>3.</span> Preferred slot &amp; note
-        </legend>
-        <div className="qe__row">
-          <select aria-label="Preferred slot" value={slot} onChange={(e) => setSlot(e.target.value)}>
-            {SLOTS.map((s) => (
-              <option key={s}>{s}</option>
+      <div className="qe__main">
+        <fieldset className="qe__step">
+          <legend>
+            <span>1.</span> Select your car size
+          </legend>
+          <div className="qe__sizes" role="radiogroup" aria-label="Car size" {...a11y("size")}>
+            {SIZES.map((s) => (
+              <label key={s.id} className={`qe__size${size === s.id ? " is-on" : ""}`}>
+                <input
+                  type="radio"
+                  name="size"
+                  className="sr-only"
+                  checked={size === s.id}
+                  onChange={() => {
+                    setSize(s.id);
+                    setErrors((e) => ({ ...e, size: undefined }));
+                  }}
+                />
+                {s.label}
+              </label>
             ))}
-          </select>
-          <input aria-label="Car model or note (optional)" placeholder="Car model / note (optional)" maxLength={300} value={d.note} onChange={(e) => set("note", e.target.value)} />
-        </div>
-      </fieldset>
+          </div>
+          {err("size")}
+        </fieldset>
 
-      <fieldset className="qe__step">
-        <legend>
-          <span>4.</span> Your details
-        </legend>
-        <div className="qe__grid">
-          <div className="field">
-            <label htmlFor={`${uid}-name`}>
-              Name <span className="req">*</span>
-            </label>
-            <input id={`${uid}-name`} name="name" autoComplete="name" placeholder="Your name" value={d.name} onChange={(e) => set("name", e.target.value)} {...a11y("name")} />
-            {err("name")}
+        <fieldset className="qe__step">
+          <legend>
+            <span>2.</span> Choose your package
+          </legend>
+          <div className="qe__pkgs" role="radiogroup" aria-label="Package">
+            {list.map((p) => (
+              <label key={p.id} className={`qe__pkg${pkgId === p.id ? " is-on" : ""}`}>
+                <input type="radio" name="package" className="sr-only" checked={pkgId === p.id} onChange={() => setPkgId(p.id)} />
+                {p.img ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={p.img} alt="" width={64} height={64} loading="lazy" decoding="async" />
+                ) : (
+                  <span className="qe__pkg-ph" aria-hidden="true">
+                    ★
+                  </span>
+                )}
+                <span className="qe__pkg-body">
+                  <span className="qe__pkg-name">{p.name}</span>
+                  <span className="qe__pkg-desc">
+                    {p.desc}
+                    {p.time && (
+                      <>
+                        {" "}
+                        <span className="qe__pkg-time">{p.time}</span>
+                      </>
+                    )}
+                  </span>
+                </span>
+                <span className="qe__pkg-price">{p.from ? <>from {money(p.from)}</> : "Quote"}</span>
+              </label>
+            ))}
           </div>
-          <div className="field">
-            <label htmlFor={`${uid}-phone`}>
-              Phone <span className="req">*</span>
-            </label>
-            <input id={`${uid}-phone`} name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="07…" value={d.phone} onChange={(e) => set("phone", e.target.value)} {...a11y("phone")} />
-            {err("phone")}
-          </div>
-          <div className="field">
-            <label htmlFor={`${uid}-email`}>
-              Email <span className="opt">(optional)</span>
-            </label>
-            <input id={`${uid}-email`} name="email" type="email" autoComplete="email" placeholder="you@example.com" value={d.email} onChange={(e) => set("email", e.target.value)} {...a11y("email")} />
-            {err("email")}
-          </div>
-          <div className="field">
-            <label htmlFor={`${uid}-address`}>
-              Postcode / area <span className="req">*</span>
-            </label>
-            <input id={`${uid}-address`} name="address" autoComplete="postal-code" placeholder="e.g. W4 or Chiswick" value={d.address} onChange={(e) => set("address", e.target.value)} {...a11y("address")} />
-            {err("address")}
-          </div>
-        </div>
-      </fieldset>
-
-      <div className="qe__total" aria-live="polite">
-        <div>
-          <span className="qe__total-label">Estimated starting price</span>
-          <strong className="qe__total-price">{pkg.from ? <>from {money(pkg.from)}</> : "Free tailored quote"}</strong>
-          <span className="qe__total-pkg">
-            {pkg.name}
-            {sizeLabel ? ` · ${sizeLabel}` : ""}
-          </span>
-        </div>
-        <div className="qe__total-side">
-          {pkg.time && (
-            <span>
-              <ClockIcon width={13} height={13} /> {pkg.time}
-            </span>
-          )}
-          <span>Final price confirmed by John</span>
-          <span>No prepayment</span>
-        </div>
+          <button
+            type="button"
+            className={`qe__notsure${pkgId === NOT_SURE_PKG.id ? " is-on" : ""}`}
+            aria-pressed={pkgId === NOT_SURE_PKG.id}
+            onClick={() => setPkgId(NOT_SURE_PKG.id)}
+          >
+            Not sure which one? Let John advise
+          </button>
+        </fieldset>
       </div>
 
-      <div className="field">
-        <label className="consent" htmlFor={`${uid}-consent`}>
-          <input id={`${uid}-consent`} name="consent" type="checkbox" checked={d.consent} onChange={(e) => set("consent", e.target.checked)} {...a11y("consent")} />
-          <span>
-            I agree to the <Link href="/refund-policy">Cancellation &amp; Refund Policy</Link> and ask for my service to be carried out within 14 days.
-          </span>
-        </label>
-        {err("consent")}
-      </div>
+      <div className="qe__side">
+        <fieldset className="qe__step">
+          <legend>
+            <span>3.</span> Preferred slot &amp; note
+          </legend>
+          <div className="qe__row">
+            <select aria-label="Preferred slot" value={slot} onChange={(e) => setSlot(e.target.value)}>
+              {SLOTS.map((s) => (
+                <option key={s}>{s}</option>
+              ))}
+            </select>
+            <input aria-label="Car model or note (optional)" placeholder="Car model / note (optional)" maxLength={300} value={d.note} onChange={(e) => set("note", e.target.value)} />
+          </div>
+        </fieldset>
 
-      {status === "error" && (
-        <div className="form-alert" role="alert">
-          <p>{serverError}</p>
+        <fieldset className="qe__step">
+          <legend>
+            <span>4.</span> Your details
+          </legend>
+          <div className="qe__grid">
+            <div className="field">
+              <label htmlFor={`${uid}-name`}>
+                Name <span className="req">*</span>
+              </label>
+              <input id={`${uid}-name`} name="name" autoComplete="name" placeholder="Your name" value={d.name} onChange={(e) => set("name", e.target.value)} {...a11y("name")} />
+              {err("name")}
+            </div>
+            <div className="field">
+              <label htmlFor={`${uid}-phone`}>
+                Phone <span className="req">*</span>
+              </label>
+              <input id={`${uid}-phone`} name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="07…" value={d.phone} onChange={(e) => set("phone", e.target.value)} {...a11y("phone")} />
+              {err("phone")}
+            </div>
+            <div className="field">
+              <label htmlFor={`${uid}-email`}>
+                Email <span className="opt">(optional)</span>
+              </label>
+              <input id={`${uid}-email`} name="email" type="email" autoComplete="email" placeholder="you@example.com" value={d.email} onChange={(e) => set("email", e.target.value)} {...a11y("email")} />
+              {err("email")}
+            </div>
+            <div className="field">
+              <label htmlFor={`${uid}-address`}>
+                Postcode / area <span className="req">*</span>
+              </label>
+              <input id={`${uid}-address`} name="address" autoComplete="postal-code" placeholder="e.g. W4 or Chiswick" value={d.address} onChange={(e) => set("address", e.target.value)} {...a11y("address")} />
+              {err("address")}
+            </div>
+          </div>
+        </fieldset>
+
+        <div className="qe__total" aria-live="polite">
           <div>
-            <a href={`tel:${phone.tel}`}>Call {phone.display}</a> ·{" "}
-            <a href={whatsappLink(undefined, phone)} target="_blank" rel="noopener noreferrer">
-              WhatsApp us
-            </a>
+            <span className="qe__total-label">Estimated starting price</span>
+            <strong className="qe__total-price">{pkg.from ? <>from {money(pkg.from)}</> : "Free tailored quote"}</strong>
+            <span className="qe__total-pkg">
+              {pkg.name}
+              {sizeLabel ? ` · ${sizeLabel}` : ""}
+            </span>
+          </div>
+          <div className="qe__total-side">
+            {pkg.time && (
+              <span>
+                <ClockIcon width={13} height={13} /> {pkg.time}
+              </span>
+            )}
+            <span>Final price confirmed by John</span>
+            <span>No prepayment</span>
           </div>
         </div>
-      )}
 
-      <button type="submit" className="btn btn--primary btn--block qe__submit" disabled={status === "sending"} aria-busy={status === "sending"}>
-        {status === "sending" ? (
-          <>
-            <span className="spinner" aria-hidden="true" /> Sending…
-          </>
-        ) : (
-          <>
-            Get a Free Quote <ArrowRight width={16} height={16} />
-          </>
+        <div className="field">
+          <label className="consent" htmlFor={`${uid}-consent`}>
+            <input id={`${uid}-consent`} name="consent" type="checkbox" checked={d.consent} onChange={(e) => set("consent", e.target.checked)} {...a11y("consent")} />
+            <span>
+              I agree to the <Link href="/refund-policy">Cancellation &amp; Refund Policy</Link> and ask for my service to be carried out within 14 days.
+            </span>
+          </label>
+          {err("consent")}
+        </div>
+
+        {status === "error" && (
+          <div className="form-alert" role="alert">
+            <p>{serverError}</p>
+            <div>
+              <a href={`tel:${phone.tel}`}>Call {phone.display}</a> ·{" "}
+              <a href={whatsappLink(undefined, phone)} target="_blank" rel="noopener noreferrer">
+                WhatsApp us
+              </a>
+            </div>
+          </div>
         )}
-      </button>
-      <a className="qe__wa" href={whatsappLink(waText(), phone)} target="_blank" rel="noopener noreferrer">
-        <WhatsAppIcon width={15} height={15} /> Or send this on WhatsApp ({phone.display})
-      </a>
-      <p className="qf__privacy">
-        We use your details only to quote and arrange your valet. See our <Link href="/privacy-policy">Privacy Policy</Link>.
-      </p>
+
+        <button type="submit" className="btn btn--primary btn--block qe__submit" disabled={status === "sending"} aria-busy={status === "sending"}>
+          {status === "sending" ? (
+            <>
+              <span className="spinner" aria-hidden="true" /> Sending…
+            </>
+          ) : (
+            <>
+              Get a Free Quote <ArrowRight width={16} height={16} />
+            </>
+          )}
+        </button>
+        <a className="qe__wa" href={whatsappLink(waText(), phone)} target="_blank" rel="noopener noreferrer">
+          <WhatsAppIcon width={15} height={15} /> Or send this on WhatsApp ({phone.display})
+        </a>
+        <p className="qf__privacy">
+          We use your details only to quote and arrange your valet. See our <Link href="/privacy-policy">Privacy Policy</Link>.
+        </p>
+      </div>
+
+      {/* Phones only: price + CTA always in reach at the bottom of the sheet. CSS shows either this button or .qe__submit, never both */}
+      <div className="qe__bar">
+        <div className="qe__bar-price">
+          <span>{pkg.from ? "From" : "Your quote"}</span>
+          <strong>{pkg.from ? money(pkg.from) : "Free"}</strong>
+        </div>
+        <button type="submit" className="btn btn--primary qe__bar-btn" disabled={status === "sending"} aria-busy={status === "sending"}>
+          {status === "sending" ? "Sending…" : "Get a Free Quote"} <ArrowRight width={15} height={15} />
+        </button>
+      </div>
     </form>
   );
 }
