@@ -7,87 +7,124 @@ import { NOT_SURE, QUOTE_OPTIONS, resolvePreset, validateQuote, type FieldErrors
 import { ArrowRight, CheckIcon, ClockIcon, WhatsAppIcon } from "./Icons";
 import { useContactPhone } from "./LocalContact";
 
-/* Car sizes. The size does not change the price shown: prices are the site's advertised "from" prices,
-   and John confirms the final figure (which depends on size and condition). */
+/* Car sizes. Each package has its own price per size (see PACKAGES); before a size is picked the
+   cards show the hatchback price as "from". John confirms the final figure after seeing the car. */
 const SIZES = [
   { id: "small", label: "Hatchback / Coupe" },
   { id: "medium", label: "Saloon / Crossover" },
   { id: "large", label: "Range Rover / Large SUV / Supercar" },
 ] as const;
+type SizeId = (typeof SIZES)[number]["id"];
 
-/* Packages, with the advertised "from" prices and timings used across the site. `option` and `detail`
-   map each one onto the quote API's service field (see QUOTE_OPTIONS / serviceLabel in lib/quote.ts). */
-type Pkg = { id: string; name: string; desc: string; from?: number; time?: string; img?: string; option: string; detail?: string };
+/* The four pop-up packages with a price per car size. `option` / `detail` map each one onto the quote
+   API's service field (QUOTE_OPTIONS / serviceLabel in lib/quote.ts); `slugs` are the ?service= page
+   links that preselect it. */
+type Pkg = {
+  id: string;
+  name: string;
+  desc: string;
+  prices?: Record<SizeId, number>;
+  time?: string;
+  img?: string;
+  option: string;
+  detail?: string;
+  slugs?: string[];
+};
 const PACKAGES: Pkg[] = [
   {
-    id: "mini",
-    name: "Mini Valet",
-    desc: "Snow foam & hand wash, wheels, interior vacuum, dash & glass.",
-    from: 109,
-    time: "60–90 min",
-    img: "/assets/img/opt/menu-valeting-480.webp",
+    id: "deep",
+    name: "Full Interior & Exterior Deep Valet",
+    desc: "Snow-foam hand wash, steam sanitisation, upholstery shampoo & biodegradable protective finish.",
+    prices: { small: 95, medium: 109, large: 128 },
+    time: "2.5–3 hrs",
+    img: "/assets/img/opt/svc-interior-480.webp",
     option: "mini-full-valet",
-  },
-  {
-    id: "deluxe",
-    name: "Deluxe Full Valet",
-    desc: "A full exterior refresh with a deep interior clean.",
-    from: 189,
-    time: "Up to 2 hrs",
-    img: "/images/hand-wash-mini-full-valet.webp",
-    option: "mini-full-valet",
-  },
-  {
-    id: "extreme",
-    name: "Extreme Full Plus Valet",
-    desc: "Everything in a full valet, plus leather care and spray-on wax.",
-    from: 239,
-    time: "3–4 hrs",
-    img: "/assets/img/opt/valet-brentford-480.webp",
-    option: "mini-full-valet",
+    slugs: ["mini-full-valet", "valeting-service", "mobile-car-wash", "maintenance-packages", "gift-vouchers", "interior-deep-clean", "interior-deep-clean-steam", "mould-odour-removal"],
   },
   {
     id: "lease",
-    name: "Lease Return / Pre-Sale Valet",
-    desc: "A complete reset inside and out, timed to your handover or sale.",
-    from: 289,
-    time: "3–5 hrs",
+    name: "Lease Return / Pre-Sale Restoration Valet",
+    desc: "Inspection-ready full cabin deep clean, stain/odour removal & exterior gloss revival.",
+    prices: { small: 165, medium: 190, large: 223 },
+    time: "3.5–4 hrs",
     img: "/assets/img/opt/used-car-valet-640.webp",
     option: "mini-full-valet",
     detail: "Lease Return Valet",
-  },
-  {
-    id: "interior",
-    name: "Interior Deep Clean & Steam",
-    desc: "Seats, carpets, leather and trim deep cleaned and sanitised.",
-    from: 189,
-    time: "2–4 hrs",
-    img: "/images/interior-vacuum-seat-clean.webp",
-    option: "interior-deep-clean-steam",
-    detail: "Interior Deep Clean",
+    slugs: ["lease-return-valet", "pre-sale-valet", "used-car-valet"],
   },
   {
     id: "paint",
-    name: "Paint Correction",
-    desc: "Machine polishing for swirls and light scratches. Multi-stage from £289.",
-    from: 189,
+    name: "Paint Correction & Ceramic Coating",
+    desc: "Machine swirl removal & showroom hydrophobic ceramic shield for lasting paint protection.",
+    prices: { small: 360, medium: 414, large: 486 },
+    time: "5–6 hrs",
     img: "/assets/img/opt/paint-correction-480.webp",
     option: "paint-correction-ceramic",
-    detail: "Paint Correction",
+    slugs: ["paint-correction", "ceramic-coating", "paint-correction-ceramic"],
   },
   {
-    id: "ceramic",
-    name: "Ceramic Coating",
-    desc: "IGL or Gtechniq ceramic protection, applied at your home or work.",
-    from: 399,
-    img: "/images/ceramic-coating-water-beading-red-paint.webp",
-    option: "paint-correction-ceramic",
-    detail: "Ceramic Coating",
+    id: "alloy",
+    name: "Mobile Alloy Wheel Refurb / Bumper Scuff Repair",
+    desc: "On-site smart cosmetic repair for kerbed alloys, bumper scuffs & panel scratches.",
+    prices: { small: 140, medium: 161, large: 189 },
+    time: "2–3 hrs",
+    img: "/assets/img/opt/alloy-wheel-480.webp",
+    option: "restoration-refurb",
+    slugs: ["alloy-wheel-refurb", "bumper-scuff-repair"],
   },
 ];
+
 const NOT_SURE_PKG: Pkg = { id: "not-sure", name: "Not sure — John will advise", desc: "", option: NOT_SURE };
 
-const SLOTS = ["Next available slot", "This week (weekday)", "This weekend", "Next week", "I'm flexible"];
+type Slot = { id: string; label: string; sub: string; when: string; icon: React.ReactNode };
+
+const svg = (path: React.ReactNode) => (
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    {path}
+  </svg>
+);
+const SLOT_ICONS = {
+  next: svg(<path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" />),
+  morning: svg(
+    <>
+      <path d="M17 18a5 5 0 0 0-10 0" />
+      <path d="M12 2v7M4.2 10.2l1.4 1.4M1 18h2M21 18h2M18.4 11.6l1.4-1.4M23 22H1M8 6l4-4 4 4" />
+    </>,
+  ),
+  afternoon: svg(
+    <>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4" />
+    </>,
+  ),
+  weekend: svg(
+    <>
+      <rect x="3" y="4" width="18" height="18" rx="2" />
+      <path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01" />
+    </>,
+  ),
+};
+
+/** Slot choices with real dates worked out from today, so John sees exactly which day is meant. */
+function slotOptions(now = new Date()): Slot[] {
+  const day = (d: Date) => d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
+  const plus = (n: number) => new Date(now.getFullYear(), now.getMonth(), now.getDate() + n);
+  const tmr = day(plus(1));
+  const dow = now.getDay();
+  let weekend: string;
+  if (dow === 0) weekend = `Today, ${day(now)}`;
+  else {
+    const sat = plus(6 - dow);
+    const sun = plus(7 - dow);
+    weekend = `${sat.toLocaleDateString("en-GB", { weekday: "short", day: "numeric" })} – ${day(sun)}`;
+  }
+  return [
+    { id: "next", label: "Next Available Slot", sub: "Soonest John can do", when: "", icon: SLOT_ICONS.next },
+    { id: "morning", label: "Tomorrow Morning", sub: `${tmr} · AM`, when: `${tmr}, morning`, icon: SLOT_ICONS.morning },
+    { id: "afternoon", label: "Tomorrow Afternoon", sub: `${tmr} · PM`, when: `${tmr}, afternoon`, icon: SLOT_ICONS.afternoon },
+    { id: "weekend", label: "This Weekend", sub: weekend, when: weekend, icon: SLOT_ICONS.weekend },
+  ];
+}
 
 type Status = "idle" | "sending" | "success" | "error";
 type Details = { name: string; phone: string; email: string; address: string; note: string; consent: boolean };
@@ -106,10 +143,11 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
   const formRef = useRef<HTMLFormElement>(null);
   const successRef = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState("");
-  const [pkgId, setPkgId] = useState("deluxe");
-  // a service preselected from a page link that has no package card of its own (e.g. Soft-Top Cleaning)
+  const [pkgId, setPkgId] = useState("deep");
+  // a service preselected from a page link that has no package card (e.g. Soft-Top Cleaning): used as the "Not sure" choice
   const [presetPkg, setPresetPkg] = useState<Pkg | null>(null);
-  const [slot, setSlot] = useState(SLOTS[0]);
+  const slots = useMemo(() => slotOptions(), []);
+  const [slot, setSlot] = useState(slots[0].id);
   const [d, setD] = useState<Details>(EMPTY);
   const [errors, setErrors] = useState<FieldErrors & { size?: string }>({});
   const [status, setStatus] = useState<Status>("idle");
@@ -121,12 +159,13 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
     const r = resolvePreset(preset);
     setPresetPkg(null);
     if (r) {
-      const match = PACKAGES.find((p) => p.option === r.option && (p.detail ?? "") === r.detail) ?? PACKAGES.find((p) => p.option === r.option);
-      if (match && !(r.detail && match.detail && match.detail !== r.detail)) setPkgId(match.id);
+      const match = preset ? PACKAGES.find((p) => p.slugs?.includes(preset)) : undefined;
+      if (match) setPkgId(match.id);
       else {
         const label = r.detail || QUOTE_OPTIONS.find((o) => o.value === r.option)?.label || "Your chosen service";
-        setPresetPkg({ id: "preset", name: label, desc: "Tailored quote for your car.", option: r.option, detail: r.detail });
-        setPkgId("preset");
+        // no card of its own: keep the list at four and pick "Not sure", still sending the service to John
+        setPresetPkg({ id: NOT_SURE_PKG.id, name: `${label} — John will advise`, desc: "", option: r.option, detail: r.detail });
+        setPkgId(NOT_SURE_PKG.id);
       }
     }
     setStatus((st) => (st === "success" ? "idle" : st));
@@ -136,20 +175,30 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
     if (status === "success") successRef.current?.focus();
   }, [status]);
 
-  const list = useMemo(() => (presetPkg ? [presetPkg, ...PACKAGES] : PACKAGES), [presetPkg]);
-  const pkg = list.find((p) => p.id === pkgId) ?? NOT_SURE_PKG;
+  const list = PACKAGES;
+  const pkg = list.find((p) => p.id === pkgId) ?? presetPkg ?? NOT_SURE_PKG;
   const sizeLabel = SIZES.find((s) => s.id === size)?.label ?? "";
+  const sizeId = size as SizeId | "";
+  // the price for the chosen size, or the smallest-car price as a "from" figure until a size is picked
+  const priceOf = (p: Pkg) => (p.prices ? (sizeId ? p.prices[sizeId] : p.prices.small) : undefined);
+  const priceText = (p: Pkg) => {
+    const n = priceOf(p);
+    return n === undefined ? "" : sizeId ? money(n) : `from ${money(n)}`;
+  };
+  const price = priceOf(pkg);
 
   const set = <K extends keyof Details>(k: K, v: Details[K]) => {
     setD((x) => ({ ...x, [k]: v }));
     if (errors[k as keyof FieldErrors]) setErrors((e) => ({ ...e, [k]: undefined }));
   };
 
+  const slotPick = slots.find((x) => x.id === slot) ?? slots[0];
+
   const summary = () =>
     [
-      `Package: ${pkg.name}${pkg.from ? ` (from ${money(pkg.from)})` : ""}`,
+      `Package: ${pkg.name}${price !== undefined ? ` (${priceText(pkg)})` : ""}`,
       `Car size: ${sizeLabel}`,
-      `Preferred slot: ${slot}`,
+      `Preferred slot: ${slotPick.label}${slotPick.when ? ` (${slotPick.when})` : ""}`,
       d.note.trim() ? `Note: ${d.note.trim()}` : "",
     ]
       .filter(Boolean)
@@ -290,7 +339,7 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
       <div className="qe__main">
         <fieldset className="qe__step">
           <legend>
-            <span>1.</span> Select your car size
+            <span>1.</span> Select option / size
           </legend>
           <div className="qe__sizes" role="radiogroup" aria-label="Car size" {...a11y("size")}>
             {SIZES.map((s) => (
@@ -340,7 +389,7 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
                     )}
                   </span>
                 </span>
-                <span className="qe__pkg-price">{p.from ? <>from {money(p.from)}</> : "Quote"}</span>
+                <span className="qe__pkg-price">{priceText(p) || "Quote"}</span>
               </label>
             ))}
           </div>
@@ -360,14 +409,21 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
           <legend>
             <span>3.</span> Preferred slot &amp; note
           </legend>
-          <div className="qe__row">
-            <select aria-label="Preferred slot" value={slot} onChange={(e) => setSlot(e.target.value)}>
-              {SLOTS.map((s) => (
-                <option key={s}>{s}</option>
-              ))}
-            </select>
-            <input aria-label="Car model or note (optional)" placeholder="Car model / note (optional)" maxLength={300} value={d.note} onChange={(e) => set("note", e.target.value)} />
+          <div className="qe__slots" role="radiogroup" aria-label="Preferred slot">
+            {slots.map((s) => (
+              <label key={s.id} className={`qe__slot${slot === s.id ? " is-on" : ""}`}>
+                <input type="radio" name="slot" className="sr-only" checked={slot === s.id} onChange={() => setSlot(s.id)} />
+                <span className="qe__slot-ic" aria-hidden="true">
+                  {s.icon}
+                </span>
+                <span className="qe__slot-txt">
+                  <span className="qe__slot-name">{s.label}</span>
+                  <span className="qe__slot-sub">{s.sub}</span>
+                </span>
+              </label>
+            ))}
           </div>
+          <input className="qe__note" aria-label="Car model or note (optional)" placeholder="Car model / note (optional)" maxLength={300} value={d.note} onChange={(e) => set("note", e.target.value)} />
         </fieldset>
 
         <fieldset className="qe__step">
@@ -408,8 +464,8 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
 
         <div className="qe__total" aria-live="polite">
           <div>
-            <span className="qe__total-label">Estimated starting price</span>
-            <strong className="qe__total-price">{pkg.from ? <>from {money(pkg.from)}</> : "Free tailored quote"}</strong>
+            <span className="qe__total-label">{sizeId ? "Estimated price" : "Estimated starting price"}</span>
+            <strong className="qe__total-price">{priceText(pkg) || "Free tailored quote"}</strong>
             <span className="qe__total-pkg">
               {pkg.name}
               {sizeLabel ? ` · ${sizeLabel}` : ""}
@@ -470,8 +526,8 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
       {/* Phones only: price + CTA always in reach at the bottom of the sheet. CSS shows either this button or .qe__submit, never both */}
       <div className="qe__bar">
         <div className="qe__bar-price">
-          <span>{pkg.from ? "From" : "Your quote"}</span>
-          <strong>{pkg.from ? money(pkg.from) : "Free"}</strong>
+          <span>{price === undefined ? "Your quote" : sizeId ? "Estimate" : "From"}</span>
+          <strong>{price === undefined ? "Free" : money(price)}</strong>
         </div>
         <button type="submit" className="btn btn--primary qe__bar-btn" disabled={status === "sending"} aria-busy={status === "sending"}>
           {status === "sending" ? "Sending…" : "Get a Free Quote"} <ArrowRight width={15} height={15} />
