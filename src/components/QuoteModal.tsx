@@ -4,10 +4,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { CloseIcon } from "./Icons";
 import dynamic from "next/dynamic";
 
-// The form (validation, photo upload…) is kept out of the first page load, then fetched in the
+// The estimator form is kept out of the first page load, then fetched in the
 // background once the page is idle — or as soon as a quote button is touched/hovered — so the
 // pop-up opens instantly.
-const loadQuoteForm = () => import("./QuoteForm");
+const loadQuoteForm = () => import("./QuoteEstimator");
 const QuoteForm = dynamic(loadQuoteForm, { ssr: false });
 
 /**
