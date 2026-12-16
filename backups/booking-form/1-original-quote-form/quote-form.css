@@ -1,0 +1,389 @@
+/* ==========================================================================
+   Quote form (pop-up + /contact)
+   ========================================================================== */
+.quote-modal {
+  width: min(375px, calc(100vw - 20px));
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  background: var(--mint);
+  color: var(--text);
+  overflow: auto;
+  overscroll-behavior: contain;
+  box-shadow: rgba(0, 0, 0, 0.35) 0 40px 80px -30px;
+}
+/* Smooth open / close: card eases up and in, backdrop fades. Transform + opacity only (GPU-friendly).
+   Closing plays the reverse via .is-closing (see QuoteModal.tsx). */
+.quote-modal[open] {
+  animation: qm-in 340ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.quote-modal[open]::backdrop {
+  animation: qm-fade-in 340ms ease-out both;
+}
+.quote-modal.is-closing {
+  animation: qm-out 220ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+.quote-modal.is-closing::backdrop {
+  animation: qm-fade-out 220ms ease-in both;
+}
+@keyframes qm-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes qm-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+}
+@keyframes qm-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes qm-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+.quote-modal::backdrop {
+  background: rgba(6, 26, 19, 0.45);
+  backdrop-filter: blur(6px);
+}
+/* Zero-height sticky bar: on desktop the close button floats over the card corner exactly as before */
+.quote-modal__bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  height: 0;
+  display: flex;
+  justify-content: flex-end;
+}
+.quote-modal__close {
+  margin: 12px 12px 0 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+}
+/* Phones: a bottom sheet that fills the screen, with a real top bar for the close button */
+@media (max-width: 640px) {
+  .quote-modal {
+    width: 100%;
+    max-width: 100%;
+    max-height: calc(100dvh - 12px);
+    margin: auto 0 0;
+    border-radius: 22px 22px 0 0;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  /* bottom sheet slides all the way up from the bottom edge and back down on close */
+  .quote-modal[open] {
+    animation: sheet-in 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .quote-modal.is-closing {
+    animation: sheet-out 240ms cubic-bezier(0.4, 0, 1, 1) both;
+  }
+  @keyframes sheet-in {
+    from {
+      transform: translateY(100%);
+    }
+    to {
+      transform: none;
+    }
+  }
+  @keyframes sheet-out {
+    from {
+      transform: none;
+    }
+    to {
+      transform: translateY(100%);
+    }
+  }
+  /* a full-screen blur is expensive on phones and makes the slide stutter; a plain dim is smooth */
+  .quote-modal::backdrop {
+    backdrop-filter: none;
+    background: rgba(6, 26, 19, 0.55);
+  }
+  .quote-modal__bar {
+    height: auto;
+    align-items: center;
+    padding: 12px 14px 10px;
+    background: var(--mint);
+    border-bottom: 1px solid rgba(11, 51, 38, 0.08);
+  }
+  .quote-modal__close {
+    margin: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--r-pill);
+  }
+  .quote-modal .qf {
+    padding: 6px 18px 22px;
+  }
+  /* one field per row: nothing gets squeezed or cut off */
+  .quote-modal .qf__grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+.qf {
+  padding: 22px 22px 18px;
+}
+.qf .eyebrow:where(:not(.lv *)) {
+  margin-bottom: 6px;
+}
+.qf__title {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 1.45rem;
+  margin-bottom: 4px;
+}
+.qf__intro {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+.qf__intro strong:where(:not(.lv *)) {
+  color: var(--heading);
+}
+.qf__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.field--full {
+  grid-column: 1 / -1;
+}
+.field label:where(:not(.lv *)),
+.field__label {
+  font-weight: 700;
+  font-size: 0.66rem;
+  color: var(--heading);
+}
+.req {
+  color: var(--danger);
+}
+.opt {
+  font-weight: 500;
+  color: #8a9b93;
+}
+.field input:not([type="checkbox"]):not([type="file"]):where(:not(.lv *)),
+.field select:where(:not(.lv *)),
+.field textarea:where(:not(.lv *)) {
+  width: 100%;
+  min-height: 36px;
+  padding: 7px 10px;
+  border: 1px solid #cfe0d6;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 0.74rem;
+  transition: border-color 200ms var(--ease), box-shadow 200ms var(--ease);
+}
+.field textarea:where(:not(.lv *)) {
+  resize: vertical;
+  min-height: 46px;
+}
+.field select:where(:not(.lv *)) {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230c201a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  padding-right: 30px;
+}
+.field input:where(:not(.lv *))::placeholder,
+.field textarea:where(:not(.lv *))::placeholder {
+  color: #9aa8a1;
+}
+.field input:hover:where(:not(.lv *)),
+.field select:hover:where(:not(.lv *)),
+.field textarea:hover:where(:not(.lv *)) {
+  border-color: #9bb5a7;
+}
+.field input:focus-visible:where(:not(.lv *)),
+.field select:focus-visible:where(:not(.lv *)),
+.field textarea:focus-visible:where(:not(.lv *)) {
+  outline: none;
+  border-color: var(--green-bright);
+  box-shadow: 0 0 0 3px rgba(44, 165, 111, 0.18);
+}
+.field [aria-invalid="true"]:where(:not(.lv *)) {
+  border-color: var(--danger) !important;
+  background: var(--danger-tint) !important;
+}
+.field__error {
+  margin: 0;
+  color: var(--danger);
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+.drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 16px 12px;
+  border: 1.5px dashed #c4d8cc;
+  border-radius: 10px;
+  background: #fff;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 200ms var(--ease), background 200ms var(--ease);
+}
+.drop:hover,
+.drop.is-dragging {
+  border-color: var(--green-bright);
+  background: #f2faf5;
+}
+.drop:has(+ input:focus-visible) {
+  outline: 3px solid var(--green-bright);
+  outline-offset: 2px;
+}
+.drop--error {
+  border-color: var(--danger);
+}
+.drop__main {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--heading);
+}
+.drop__main svg:where(:not(.lv *)) {
+  color: var(--brand);
+}
+.drop small:where(:not(.lv *)) {
+  font-size: 0.66rem;
+  color: #c0392b;
+}
+.upload__list {
+  display: grid;
+  gap: 4px;
+}
+.upload__list li:where(:not(.lv *)) {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 3px 3px 3px 10px;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid var(--border);
+  font-size: 0.7rem;
+}
+.upload__list span:where(:not(.lv *)) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.consent {
+  display: flex !important;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid var(--border);
+  font-weight: 500 !important;
+  font-size: 0.68rem !important;
+  line-height: 1.5;
+  color: var(--text-muted) !important;
+  cursor: pointer;
+}
+.consent input:where(:not(.lv *)) {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  margin: 1px 0 0;
+  accent-color: var(--brand);
+}
+.consent a:where(:not(.lv *)) {
+  font-weight: 700;
+}
+.form-alert {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--danger-tint);
+  border: 1px solid #fecdca;
+  color: var(--danger);
+  font-weight: 600;
+  font-size: 0.74rem;
+}
+.form-alert p:where(:not(.lv *)) {
+  margin-bottom: 4px;
+}
+.form-alert a:where(:not(.lv *)) {
+  color: var(--danger);
+}
+.qf__submit {
+  min-height: 44px;
+}
+.qf__privacy {
+  margin: 10px 0 0;
+  font-size: 0.66rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+.qf__success {
+  text-align: center;
+  padding: 36px 22px 26px;
+}
+.qf__success:focus {
+  outline: none;
+}
+.qf__success h2:where(:not(.lv *)) {
+  font-size: 1.4rem;
+}
+.qf__success p:where(:not(.lv *)) {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.qf__success-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  background: var(--grad);
+  color: #fff;
+}
+.qf__success-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
