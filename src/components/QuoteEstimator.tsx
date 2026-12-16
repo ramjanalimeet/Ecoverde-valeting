@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useMemo, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type DragEvent, type FormEvent } from "react";
 import { REVIEWS, whatsappLink } from "@/data/site";
-import { NOT_SURE, QUOTE_OPTIONS, resolvePreset, validateQuote, type FieldErrors, type QuoteFields } from "@/lib/quote";
-import { ArrowRight, CheckIcon, ClockIcon, InfoIcon, WhatsAppIcon } from "./Icons";
+import { ACCEPT_ATTR, MAX_FILES, NOT_SURE, QUOTE_OPTIONS, resolvePreset, validatePhotos, validateQuote, type FieldErrors, type QuoteFields } from "@/lib/quote";
+import { ArrowRight, CheckIcon, ClockIcon, CloseIcon, UploadIcon, WhatsAppIcon } from "./Icons";
 import { useContactPhone } from "./LocalContact";
 
 /* Car sizes. Each package has its own price per size (see PACKAGES); before a size is picked the
@@ -292,6 +292,24 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
   const [status, setStatus] = useState<Status>("idle");
   const [serverError, setServerError] = useState("");
   const [sentName, setSentName] = useState("");
+  // optional photos of the car (same limits and API field as the full contact form)
+  const [photos, setPhotos] = useState<File[]>([]);
+  const [dragging, setDragging] = useState(false);
+  const fileRef = useRef<HTMLInputElement>(null);
+  const thumbs = useMemo(() => photos.map((f) => URL.createObjectURL(f)), [photos]);
+  useEffect(() => () => thumbs.forEach((u) => URL.revokeObjectURL(u)), [thumbs]);
+  const addFiles = (list: FileList | File[] | null) => {
+    const next = [...photos, ...Array.from(list ?? [])];
+    const err = validatePhotos(next);
+    setErrors((e) => ({ ...e, photos: err }));
+    if (!err) setPhotos(next);
+    if (fileRef.current) fileRef.current.value = "";
+  };
+  const onDrop = (e: DragEvent<HTMLLabelElement>) => {
+    e.preventDefault();
+    setDragging(false);
+    addFiles(e.dataTransfer.files);
+  };
 
   // Preselect from "?service=<slug>#quote" links each time the pop-up opens
   useEffect(() => {
@@ -410,11 +428,11 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
       message: summary(),
       consent: d.consent,
     };
-    const errs: FieldErrors & { size?: string } = { ...validateQuote(fields) };
+    const errs: FieldErrors & { size?: string } = { ...validateQuote(fields), photos: validatePhotos(photos) };
     delete errs.car; // covered by the size choice below
     delete errs.message;
     if (!size) errs.size = "Please choose your car size.";
-    const order = ["size", "name", "phone", "address", "email", "consent"] as const;
+    const order = ["size", "name", "phone", "address", "email", "photos", "consent"] as const;
     const first = order.find((k) => errs[k]);
     setErrors(errs);
     if (first) {
@@ -428,6 +446,7 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
     for (const [k, v] of Object.entries(fields)) if (k !== "consent") body.append(k, String(v));
     if (fields.consent) body.append("consent", "on");
     body.append("service_detail", pkg.detail ?? "");
+    photos.forEach((f) => body.append("photos", f));
     body.append("company", (formRef.current?.elements.namedItem("company") as HTMLInputElement | null)?.value ?? "");
 
     try {
@@ -442,6 +461,7 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
           /* never block the form */
         }
         setD(EMPTY);
+        setPhotos([]);
         return;
       }
       if (data.errors) setErrors(data.errors);
@@ -662,6 +682,58 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
               {err("address")}
             </div>
           </div>
+          <div className="qe__photos">
+            <label
+              className={`qe__drop${dragging ? " is-dragging" : ""}${errors.photos ? " is-error" : ""}`}
+              htmlFor={`${uid}-photos`}
+              onDragOver={(e) => {
+                e.preventDefault();
+                setDragging(true);
+              }}
+              onDragLeave={() => setDragging(false)}
+              onDrop={onDrop}
+            >
+              <span className="qe__drop-ic" aria-hidden="true">
+                <UploadIcon width={17} height={17} />
+              </span>
+              <span className="qe__drop-txt">
+                <span className="qe__drop-main">Add photos of your car</span>
+                <span className="qe__drop-sub" id={`${uid}-photos-hint`}>
+                  Optional · helps John quote accurately · up to {MAX_FILES}
+                </span>
+              </span>
+              <span className="qe__drop-btn" aria-hidden="true">
+                {photos.length ? `${photos.length}/${MAX_FILES}` : "Browse"}
+              </span>
+            </label>
+            <input
+              ref={fileRef}
+              id={`${uid}-photos`}
+              className="sr-only"
+              name="photos"
+              type="file"
+              accept={ACCEPT_ATTR}
+              multiple
+              onChange={(e) => addFiles(e.target.files)}
+              aria-label="Add photos of your car (optional)"
+              aria-describedby={errors.photos ? `${uid}-photos-err` : `${uid}-photos-hint`}
+              aria-invalid={errors.photos ? true : undefined}
+            />
+            {photos.length > 0 && (
+              <ul className="qe__thumbs" aria-label={`${photos.length} of ${MAX_FILES} photos added`}>
+                {photos.map((p, i) => (
+                  <li key={`${p.name}-${i}`}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={thumbs[i]} alt="" width={52} height={52} />
+                    <button type="button" aria-label={`Remove ${p.name}`} onClick={() => setPhotos((ps) => ps.filter((_, j) => j !== i))}>
+                      <CloseIcon width={11} height={11} />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {err("photos")}
+          </div>
         </fieldset>
 
         <div className="field">
@@ -686,38 +758,17 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
           </div>
         )}
 
-        <div className="qe__bar">
-          <div className="qe__bar-price" aria-live="polite">
-            <span className="qe__bar-label">{price !== undefined ? "Est. from" : "Price"}</span>
-            <strong>{price !== undefined ? money(price) : "Free quote"}</strong>
-            {pkg.time && (
-              <span className="qe__bar-time">
-                <ClockIcon width={11} height={11} /> {pkg.time}
-              </span>
-            )}
-          </div>
-          <button type="submit" className="btn btn--primary qe__submit" disabled={status === "sending"} aria-busy={status === "sending"}>
-            {status === "sending" ? (
-              <>
-                <span className="spinner" aria-hidden="true" /> Sending…
-              </>
-            ) : (
-              <>
-                <span className="qe__submit-txt">
-                  <span className="qe__submit-main">Book My Free Quote</span>
-                  <span className="qe__submit-sub">No obligation · John calls you back</span>
-                </span>
-                <span className="qe__submit-arrow" aria-hidden="true">
-                  <ArrowRight width={16} height={16} />
-                </span>
-              </>
-            )}
-          </button>
-        </div>
-        <p className="qe__note-price">
-          <InfoIcon width={12} height={12} aria-hidden="true" />
-          <span>Starting price &middot; final price depends on size &amp; condition</span>
-        </p>
+        <button type="submit" className="btn btn--primary btn--block qe__submit" disabled={status === "sending"} aria-busy={status === "sending"}>
+          {status === "sending" ? (
+            <>
+              <span className="spinner" aria-hidden="true" /> Sending…
+            </>
+          ) : (
+            <>
+              Get a Free Quote{price !== undefined ? <span className="qe__submit-price">· {priceText(pkg)}</span> : null} <ArrowRight width={16} height={16} />
+            </>
+          )}
+        </button>
         <p className="qe__trust">
           <span>
             <b aria-hidden="true">★★★★★</b> {REVIEWS.rating} · {REVIEWS.total} reviews

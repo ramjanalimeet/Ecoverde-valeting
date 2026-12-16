@@ -2505,22 +2505,6 @@ textarea:where(:not(.lv *)) {
   height: 1px;
   background: #d6e6dc;
 }
-/* starting-price note under the estimate card */
-.qe__note-price {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  margin: 7px 0 0;
-  font-size: 0.62rem;
-  line-height: 1.35;
-  color: var(--text-muted);
-  text-align: center;
-}
-.qe__note-price svg {
-  flex: none;
-  color: #b8860b;
-}
 /* compact row: thumb · name + 2-line summary · price over time */
 .qe__pkg {
   position: relative;
@@ -2721,51 +2705,102 @@ textarea:where(:not(.lv *)) {
   min-height: 40px;
   border-radius: 10px;
 }
-/* one row: estimated price on the left, CTA on the right */
-.qe__bar {
-  display: flex;
-  align-items: stretch;
-  gap: 8px;
-  padding: 6px;
-  border-radius: 16px;
-  background: radial-gradient(200px 100px at 0% 0%, rgba(63, 192, 127, 0.28), transparent 70%), linear-gradient(135deg, #0e4633, #0b3326);
-  box-shadow: 0 14px 28px -18px rgba(11, 51, 38, 0.8);
+/* optional photo upload under the details */
+.qe__photos {
+  margin-top: 10px;
 }
-.qe__bar-price {
+.qe__drop {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border: 1.5px dashed #a9d2bb;
+  border-radius: 12px;
+  background: #f7fcf9;
+  cursor: pointer;
+  transition: border-color 200ms var(--ease), background 200ms var(--ease);
+}
+.qe__drop:hover,
+.qe__drop.is-dragging {
+  border-color: var(--green-bright);
+  background: #e8f6ee;
+}
+.qe__drop.is-error {
+  border-color: var(--danger);
+}
+.qe__photos:has(input:focus-visible) .qe__drop {
+  outline: 2px solid var(--green-bright);
+  outline-offset: 2px;
+}
+.qe__drop-ic {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #e1f3e9;
+  color: var(--green);
+}
+.qe__drop-txt {
   display: flex;
   flex-direction: column;
-  justify-content: center;
   min-width: 0;
-  padding: 2px 6px 2px 10px;
-  color: #fff;
-  line-height: 1.1;
-}
-.qe__bar-label {
-  font-size: 0.56rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.72);
-}
-.qe__bar-price strong {
-  font-family: var(--serif);
-  font-size: 1.45rem;
-  font-weight: 600;
-  white-space: nowrap;
-}
-.qe__bar-time {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  font-size: 0.58rem;
-  font-weight: 600;
-  white-space: nowrap;
-  color: rgba(255, 255, 255, 0.8);
-}
-.qe__bar .qe__submit {
   flex: 1;
-  min-width: 0;
-  white-space: nowrap;
+  line-height: 1.25;
+}
+.qe__drop-main {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--heading);
+}
+.qe__drop-sub {
+  font-size: 0.6rem;
+  color: var(--text-muted);
+}
+.qe__drop-btn {
+  flex: none;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #bfe2cd;
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--green);
+}
+.qe__thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.qe__thumbs li {
+  position: relative;
+}
+.qe__thumbs img {
+  display: block;
+  width: 52px;
+  height: 52px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid #d6e6dc;
+}
+.qe__thumbs button {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--deep);
+  color: #fff;
+  cursor: pointer;
 }
 .qe .consent {
   margin-bottom: 10px;
@@ -2774,85 +2809,14 @@ textarea:where(:not(.lv *)) {
   align-items: center;
 }
 .qe__submit {
-  position: relative;
-  overflow: hidden;
-  justify-content: space-between;
-  gap: 10px;
-  min-height: 54px;
-  padding: 7px 8px 7px 18px;
-  border: 0;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #3fc07f 0%, #22a06b 45%, #128358 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 10px 22px -10px rgba(34, 160, 107, 0.9);
-  font-size: 0.9rem;
-  text-align: left;
-  transition: transform 180ms var(--ease), box-shadow 180ms var(--ease), filter 180ms var(--ease);
+  gap: 8px;
+  min-height: 50px;
+  border-radius: 14px;
+  font-size: 0.92rem;
 }
-/* a soft light sweep every few seconds to draw the eye */
-.qe__submit::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 -60%;
-  width: 45%;
-  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.32), transparent);
-  transform: skewX(-18deg);
-  animation: qe-shine 4.5s ease-in-out 1.2s infinite;
-  pointer-events: none;
-}
-@keyframes qe-shine {
-  0%,
-  70% {
-    left: -60%;
-  }
-  100% {
-    left: 130%;
-  }
-}
-.qe__submit:hover:not(:disabled) {
-  transform: translateY(-1px);
-  filter: brightness(1.06);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 14px 26px -10px rgba(34, 160, 107, 0.95);
-}
-.qe__submit:active:not(:disabled) {
-  transform: translateY(0) scale(0.99);
-}
-.qe__submit-txt {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  line-height: 1.15;
-}
-.qe__submit-main {
-  font-weight: 800;
-  letter-spacing: 0.01em;
-}
-.qe__submit-sub {
-  font-size: 0.6rem;
-  font-weight: 600;
-  opacity: 0.88;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.qe__submit-arrow {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.2);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
-  transition: transform 180ms var(--ease), background 180ms var(--ease);
-}
-.qe__submit:hover .qe__submit-arrow {
-  transform: translateX(2px);
-  background: rgba(255, 255, 255, 0.3);
-}
-@media (prefers-reduced-motion: reduce) {
-  .qe__submit::before {
-    animation: none;
-    display: none;
-  }
+.qe__submit-price {
+  font-weight: 700;
+  opacity: 0.92;
 }
 .qe__wa {
   display: flex;
