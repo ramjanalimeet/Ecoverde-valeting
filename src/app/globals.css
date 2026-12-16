@@ -2337,6 +2337,147 @@ textarea:where(:not(.lv *)) {
   color: var(--deep);
   box-shadow: 0 0 0 2px rgba(44, 165, 111, 0.22);
 }
+.qe__size {
+  gap: 3px;
+  align-content: center;
+  min-height: 84px;
+  padding: 10px 6px 8px;
+}
+.qe__size-ic {
+  width: 46px;
+  height: auto;
+  color: #4f8a6b;
+  transition: color 200ms var(--ease), transform 200ms var(--ease);
+}
+.qe__size:nth-child(2) .qe__size-ic {
+  width: 52px;
+}
+.qe__size:nth-child(3) .qe__size-ic {
+  width: 56px;
+}
+.qe__size.is-on .qe__size-ic {
+  color: var(--green);
+  transform: translateY(-1px);
+}
+.qe__size-from {
+  min-height: 1.2em;
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--green);
+}
+.qe__size-from:empty {
+  display: none;
+}
+/* progress chips under the title */
+.qe__progress {
+  display: flex;
+  gap: 6px;
+  margin: 10px 0 12px;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.qe__progress li {
+  flex: 1 1 0;
+  min-width: max-content;
+}
+.qe__chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 34px;
+  padding: 5px 10px 5px 6px;
+  border: 1px solid #d6e6dc;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 200ms var(--ease), background 200ms var(--ease), color 200ms var(--ease);
+}
+.qe__chip:hover {
+  border-color: #9bc9b0;
+}
+.qe__chip-n {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #e5efe9;
+  color: var(--heading);
+  font-size: 0.64rem;
+}
+.qe__chip.is-done {
+  border-color: #bfe2cd;
+  background: #e8f6ee;
+  color: var(--deep);
+}
+.qe__chip.is-done .qe__chip-n {
+  background: var(--green-bright);
+  color: #fff;
+}
+.qe [data-step] {
+  scroll-margin-top: 64px;
+}
+/* chosen package, folded */
+.qe__picked {
+  display: grid;
+  gap: 8px;
+}
+.qe__picked .qe__pkg-desc {
+  -webkit-line-clamp: 3;
+}
+.qe__change {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 14px;
+  border: 1px solid #bfe2cd;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--green);
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.qe__change::before {
+  content: "↻";
+}
+.qe__change:hover {
+  background: #e8f6ee;
+}
+/* trust line under the CTA */
+.qe__trust {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 14px;
+  margin: 10px 0 0;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.qe__trust span + span::before {
+  content: "✓ ";
+  color: var(--green-bright);
+}
+.qe__trust b {
+  color: #f5b301;
+  letter-spacing: 1px;
+}
+.qe__submit-price {
+  font-weight: 700;
+  opacity: 0.92;
+}
 .qe__sizes[aria-invalid="true"] .qe__size {
   border-color: var(--danger);
 }
@@ -2696,7 +2837,7 @@ textarea:where(:not(.lv *)) {
   form.qe {
     display: grid;
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-    grid-template-areas: "head head" "intro intro" "main side";
+    grid-template-areas: "head head" "progress progress" "intro intro" "main side";
     column-gap: 26px;
     padding: 26px 28px 24px;
   }
@@ -2706,6 +2847,11 @@ textarea:where(:not(.lv *)) {
   }
   .qe__intro {
     grid-area: intro;
+  }
+  .qe__progress {
+    grid-area: progress;
+    max-width: 560px;
+    margin: 10px 0 14px;
   }
   .qe__main {
     grid-area: main;
@@ -2760,6 +2906,18 @@ textarea:where(:not(.lv *)) {
   }
   .qe__title {
     flex: 1 1 100%;
+  }
+  .qe__progress {
+    gap: 4px;
+  }
+  .qe__chip {
+    gap: 4px;
+    padding: 4px 8px 4px 4px;
+    font-size: 0.66rem;
+  }
+  .qe__size {
+    min-height: 78px;
+    font-size: 0.64rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {
