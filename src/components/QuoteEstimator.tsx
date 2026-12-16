@@ -605,6 +605,9 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
           )}
         </fieldset>
 
+      </div>
+
+      <div className="qe__side">
         <fieldset className="qe__step" data-step="slot">
           <legend>
             <span>3.</span> Preferred slot &amp; note
@@ -625,9 +628,6 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
           </div>
           <input className="qe__note" aria-label="Car model or note (optional)" placeholder="Car model / note (optional)" maxLength={300} value={d.note} onChange={(e) => set("note", e.target.value)} />
         </fieldset>
-      </div>
-
-      <div className="qe__side">
         <fieldset className="qe__step" data-step="details">
           <legend>
             <span>4.</span> Your details

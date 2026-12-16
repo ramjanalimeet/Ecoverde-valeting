@@ -2858,7 +2858,7 @@ textarea:where(:not(.lv *)) {
     min-width: 0;
   }
   .qe__pkgs {
-    max-height: 320px;
+    max-height: min(470px, calc(100dvh - 330px));
     overflow-y: auto;
     overscroll-behavior: contain;
     margin-right: -6px;
