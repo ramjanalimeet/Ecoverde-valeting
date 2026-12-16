@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useId, useMemo, useRef, useState, type FormEvent } from "react";
-import { whatsappLink } from "@/data/site";
+import { REVIEWS, whatsappLink } from "@/data/site";
 import { NOT_SURE, QUOTE_OPTIONS, resolvePreset, validateQuote, type FieldErrors, type QuoteFields } from "@/lib/quote";
 import { ArrowRight, CheckIcon, ClockIcon, InfoIcon, WhatsAppIcon } from "./Icons";
 import { useContactPhone } from "./LocalContact";
@@ -14,6 +14,22 @@ const SIZES = [
   { id: "medium", label: "Saloon / Crossover" },
   { id: "large", label: "Range Rover / Large SUV / Supercar" },
 ] as const;
+
+/* Small car outlines for the size buttons (hatchback, saloon, SUV), drawn on a 64×28 box. */
+const SIZE_ICONS: Record<string, string> = {
+  small: "M6 21h3a4 4 0 0 1 8 0h22a4 4 0 0 1 8 0h4v-6l-4-2-8-7H17l-7 7-4 2z",
+  medium: "M3 21h4a4 4 0 0 1 8 0h28a4 4 0 0 1 8 0h7v-5l-6-3-10-6H22l-8 6-11 3z",
+  large: "M3 21h5a4 4 0 0 1 8 0h28a4 4 0 0 1 8 0h7V9l-5-4H18l-7 6-8 2z",
+};
+function CarIcon({ size }: { size: string }) {
+  return (
+    <svg className="qe__size-ic" viewBox="0 0 64 28" width="52" height="23" aria-hidden="true">
+      <path d={SIZE_ICONS[size]} fill="currentColor" opacity=".16" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+      <circle cx={size === "small" ? 13 : size === "medium" ? 11 : 12} cy="21" r="3.2" fill="none" stroke="currentColor" strokeWidth="1.8" />
+      <circle cx={size === "small" ? 43 : 47} cy="21" r="3.2" fill="none" stroke="currentColor" strokeWidth="1.8" />
+    </svg>
+  );
+}
 type SizeId = (typeof SIZES)[number]["id"];
 
 /* Groups in the package list, each under a small heading. */
@@ -63,6 +79,7 @@ const PACKAGES: Pkg[] = [
     time: "3–3.5 hrs",
     img: "/assets/img/opt/work-1-480.webp",
     option: "mini-full-valet",
+    slugs: ["used-car-valet"],
   },
   {
     id: "extreme",
@@ -84,7 +101,7 @@ const PACKAGES: Pkg[] = [
     img: "/assets/img/opt/used-car-valet-640.webp",
     option: "mini-full-valet",
     detail: "Lease Return Valet",
-    slugs: ["lease-return-valet", "pre-sale-valet", "used-car-valet"],
+    slugs: ["lease-return-valet", "pre-sale-valet"],
   },
   {
     id: "paint",
@@ -263,6 +280,8 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
   const successRef = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState("");
   const [pkgId, setPkgId] = useState("deep");
+  // the package list folds to the chosen card once a package is picked (or preset); "Change" opens it again
+  const [pkgOpen, setPkgOpen] = useState(true);
   const pkgsRef = useRef<HTMLDivElement>(null);
   // a service preselected from a page link that has no package card (e.g. Soft-Top Cleaning): used as the "Not sure" choice
   const [presetPkg, setPresetPkg] = useState<Pkg | null>(null);
@@ -278,6 +297,7 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
   useEffect(() => {
     const r = resolvePreset(preset);
     setPresetPkg(null);
+    setPkgOpen(!r);
     if (r) {
       const match = preset ? PACKAGES.find((p) => p.slugs?.includes(preset)) : undefined;
       if (match) setPkgId(match.id);
@@ -297,7 +317,7 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
     const on = box?.querySelector<HTMLElement>(".qe__pkg.is-on");
     if (!box || !on || box.scrollHeight <= box.clientHeight) return;
     box.scrollTop = Math.max(0, on.offsetTop - 34);
-  }, [pkgId]);
+  }, [pkgId, pkgOpen]);
 
   useEffect(() => {
     if (status === "success") successRef.current?.focus();
@@ -321,6 +341,49 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
   };
 
   const slotPick = slots.find((x) => x.id === slot) ?? slots[0];
+
+  // progress chips in the header: tick each step as it is done, tap one to jump to it
+  const steps = [
+    { id: "size", label: "Size", done: !!size },
+    { id: "package", label: "Package", done: !pkgOpen },
+    { id: "slot", label: "Slot", done: true },
+    { id: "details", label: "Details", done: d.name.trim().length > 1 && d.phone.trim().length > 6 && d.address.trim().length > 1 },
+  ];
+  const goTo = (id: string) => {
+    const el = formRef.current?.querySelector<HTMLElement>(`[data-step="${id}"]`);
+    el?.scrollIntoView({ behavior: "smooth", block: "start" });
+    el?.querySelector<HTMLElement>("input:not(.sr-only), input, button")?.focus({ preventScroll: true });
+  };
+  const pickPkg = (id: string) => {
+    setPkgId(id);
+    setPkgOpen(false);
+  };
+
+  const pkgCard = (p: Pkg, on: boolean) => (
+    <label key={p.id} className={`qe__pkg${on ? " is-on" : ""}`}>
+      <input type="radio" name="package" className="sr-only" checked={on} onChange={() => pickPkg(p.id)} onClick={() => on && setPkgOpen(false)} />
+      {p.img ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={p.img} alt="" width={52} height={52} loading="lazy" decoding="async" />
+      ) : (
+        <span className="qe__pkg-ph" aria-hidden="true">
+          ★
+        </span>
+      )}
+      <span className="qe__pkg-body">
+        <span className="qe__pkg-name">{p.name}</span>
+        <span className="qe__pkg-desc">{p.desc || "Tell John about your car and he'll recommend the right package."}</span>
+      </span>
+      <span className="qe__pkg-meta">
+        <span className="qe__pkg-price">{priceText(p) || "Quote"}</span>
+        {p.time && (
+          <span className="qe__pkg-time">
+            <ClockIcon width={11} height={11} /> {p.time}
+          </span>
+        )}
+      </span>
+    </label>
+  );
 
   const summary = () =>
     [
@@ -455,6 +518,19 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
         </h2>
         <span className="qe__live">Live interactive quote</span>
       </div>
+      <ol className="qe__progress" aria-label="Booking steps">
+        {steps.map((st, i) => (
+          <li key={st.id}>
+            <button type="button" className={`qe__chip${st.done ? " is-done" : ""}`} onClick={() => goTo(st.id)}>
+              <span className="qe__chip-n" aria-hidden="true">
+                {st.done ? <CheckIcon width={11} height={11} /> : i + 1}
+              </span>
+              {st.label}
+              <span className="sr-only">{st.done ? " (done)" : ""}</span>
+            </button>
+          </li>
+        ))}
+      </ol>
       <p className="qe__intro">Choose your car size and package to see your starting price, then get your free quote.</p>
 
       {/* Honeypot — hidden from people, tempting to bots */}
@@ -465,7 +541,7 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
       </div>
 
       <div className="qe__main">
-        <fieldset className="qe__step">
+        <fieldset className="qe__step" data-step="size">
           <legend>
             <span>1.</span> Select option / size
           </legend>
@@ -482,62 +558,54 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
                     setErrors((e) => ({ ...e, size: undefined }));
                   }}
                 />
-                {s.label}
+                <CarIcon size={s.id} />
+                <span className="qe__size-txt">{s.label}</span>
+                <span className="qe__size-from">{priceText(pkg) ? `from ${money(pkg.prices![s.id])}` : ""}</span>
               </label>
             ))}
           </div>
           {err("size")}
         </fieldset>
 
-        <fieldset className="qe__step">
+        <fieldset className="qe__step" data-step="package">
           <legend>
             <span>2.</span> Choose your package
           </legend>
-          <div className="qe__pkgs" role="radiogroup" aria-label="Package" ref={pkgsRef}>
-            {CATS.map((c) => (
-              <div key={c.id} className="qe__group" role="group" aria-label={c.label}>
-                <p className="qe__group-h" aria-hidden="true">
-                  {c.label}
-                </p>
-                {list.filter((p) => p.cat === c.id).map((p) => (
-                  <label key={p.id} className={`qe__pkg${pkgId === p.id ? " is-on" : ""}`}>
-                    <input type="radio" name="package" className="sr-only" checked={pkgId === p.id} onChange={() => setPkgId(p.id)} />
-                    {p.img ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={p.img} alt="" width={52} height={52} loading="lazy" decoding="async" />
-                    ) : (
-                      <span className="qe__pkg-ph" aria-hidden="true">
-                        ★
-                      </span>
-                    )}
-                    <span className="qe__pkg-body">
-                      <span className="qe__pkg-name">{p.name}</span>
-                      <span className="qe__pkg-desc">{p.desc}</span>
-                    </span>
-                    <span className="qe__pkg-meta">
-                      <span className="qe__pkg-price">{priceText(p) || "Quote"}</span>
-                      {p.time && (
-                        <span className="qe__pkg-time">
-                          <ClockIcon width={11} height={11} /> {p.time}
-                        </span>
-                      )}
-                    </span>
-                  </label>
+          {pkgOpen ? (
+            <>
+              <div className="qe__pkgs" role="radiogroup" aria-label="Package" ref={pkgsRef}>
+                {CATS.map((c) => (
+                  <div key={c.id} className="qe__group" role="group" aria-label={c.label}>
+                    <p className="qe__group-h" aria-hidden="true">
+                      {c.label}
+                    </p>
+                    {list.filter((p) => p.cat === c.id).map((p) => pkgCard(p, pkgId === p.id))}
+                  </div>
                 ))}
               </div>
-            ))}
-          </div>
-          <button
-            type="button"
-            className={`qe__notsure${pkgId === NOT_SURE_PKG.id ? " is-on" : ""}`}
-            aria-pressed={pkgId === NOT_SURE_PKG.id}
-            onClick={() => setPkgId(NOT_SURE_PKG.id)}
-          >
-            Not sure which one? Let John advise
-          </button>
+              <button
+                type="button"
+                className={`qe__notsure${pkgId === NOT_SURE_PKG.id ? " is-on" : ""}`}
+                aria-pressed={pkgId === NOT_SURE_PKG.id}
+                onClick={() => {
+                  setPresetPkg(null);
+                  pickPkg(NOT_SURE_PKG.id);
+                }}
+              >
+                Not sure which one? Let John advise
+              </button>
+            </>
+          ) : (
+            <div className="qe__picked">
+              {pkgCard(pkg, true)}
+              <button type="button" className="qe__change" onClick={() => setPkgOpen(true)}>
+                Change package
+              </button>
+            </div>
+          )}
         </fieldset>
 
-        <fieldset className="qe__step">
+        <fieldset className="qe__step" data-step="slot">
           <legend>
             <span>3.</span> Preferred slot &amp; note
           </legend>
@@ -560,7 +628,7 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
       </div>
 
       <div className="qe__side">
-        <fieldset className="qe__step">
+        <fieldset className="qe__step" data-step="details">
           <legend>
             <span>4.</span> Your details
           </legend>
@@ -590,7 +658,7 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
               <label htmlFor={`${uid}-address`}>
                 Postcode / area <span className="req">*</span>
               </label>
-              <input id={`${uid}-address`} name="address" autoComplete="postal-code" placeholder="e.g. W4 or Chiswick" value={d.address} onChange={(e) => set("address", e.target.value)} {...a11y("address")} />
+              <input id={`${uid}-address`} name="address" autoComplete="postal-code" placeholder="e.g. W4 or Chiswick" value={d.address} onChange={(e) => set("address", e.target.value)} onBlur={(e) => set("address", e.target.value.trim().replace(/^([a-z]{1,2}\d[a-z\d]?)(\s*\d[a-z]{2})?$/i, (m) => m.toUpperCase()))} {...a11y("address")} />
               {err("address")}
             </div>
           </div>
@@ -651,10 +719,17 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
             </>
           ) : (
             <>
-              Get a Free Quote <ArrowRight width={16} height={16} />
+              Get a Free Quote{price !== undefined ? <span className="qe__submit-price">· {priceText(pkg)}</span> : null} <ArrowRight width={16} height={16} />
             </>
           )}
         </button>
+        <p className="qe__trust">
+          <span>
+            <b aria-hidden="true">★★★★★</b> {REVIEWS.rating} · {REVIEWS.total} reviews
+          </span>
+          <span>No prepayment</span>
+          <span>Fully insured</span>
+        </p>
         <a className="qe__wa" href={whatsappLink(waText(), phone)} target="_blank" rel="noopener noreferrer">
           <WhatsAppIcon width={15} height={15} /> Or send this on WhatsApp ({phone.display})
         </a>
