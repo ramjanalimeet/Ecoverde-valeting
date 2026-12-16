@@ -2505,22 +2505,6 @@ textarea:where(:not(.lv *)) {
   height: 1px;
   background: #d6e6dc;
 }
-/* starting-price note under the estimate card */
-.qe__note-price {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  margin: 7px 0 0;
-  font-size: 0.62rem;
-  line-height: 1.35;
-  color: var(--text-muted);
-  text-align: center;
-}
-.qe__note-price svg {
-  flex: none;
-  color: #b8860b;
-}
 /* compact row: thumb · name + 2-line summary · price over time */
 .qe__pkg {
   position: relative;
@@ -2817,52 +2801,6 @@ textarea:where(:not(.lv *)) {
   background: var(--deep);
   color: #fff;
   cursor: pointer;
-}
-/* one row: estimated price on the left, CTA on the right */
-.qe__bar {
-  display: flex;
-  align-items: stretch;
-  gap: 8px;
-  padding: 6px;
-  border-radius: 16px;
-  background: radial-gradient(200px 100px at 0% 0%, rgba(63, 192, 127, 0.28), transparent 70%), linear-gradient(135deg, #0e4633, #0b3326);
-  box-shadow: 0 14px 28px -18px rgba(11, 51, 38, 0.8);
-}
-.qe__bar-price {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-width: 0;
-  padding: 2px 6px 2px 10px;
-  color: #fff;
-  line-height: 1.1;
-}
-.qe__bar-label {
-  font-size: 0.56rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.72);
-}
-.qe__bar-price strong {
-  font-family: var(--serif);
-  font-size: 1.45rem;
-  font-weight: 600;
-  white-space: nowrap;
-}
-.qe__bar-time {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  font-size: 0.58rem;
-  font-weight: 600;
-  white-space: nowrap;
-  color: rgba(255, 255, 255, 0.8);
-}
-.qe__bar .qe__submit {
-  flex: 1;
-  min-width: 0;
-  white-space: nowrap;
 }
 .qe .consent {
   margin-bottom: 10px;

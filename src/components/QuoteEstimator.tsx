@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useId, useMemo, useRef, useState, type DragEvent, type FormEvent } from "react";
 import { REVIEWS, whatsappLink } from "@/data/site";
 import { ACCEPT_ATTR, MAX_FILES, NOT_SURE, QUOTE_OPTIONS, resolvePreset, validatePhotos, validateQuote, type FieldErrors, type QuoteFields } from "@/lib/quote";
-import { ArrowRight, CheckIcon, ClockIcon, CloseIcon, InfoIcon, UploadIcon, WhatsAppIcon } from "./Icons";
+import { ArrowRight, CheckIcon, ClockIcon, CloseIcon, UploadIcon, WhatsAppIcon } from "./Icons";
 import { useContactPhone } from "./LocalContact";
 
 /* Car sizes. Each package has its own price per size (see PACKAGES); before a size is picked the
@@ -758,17 +758,7 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
           </div>
         )}
 
-        <div className="qe__bar">
-          <div className="qe__bar-price" aria-live="polite">
-            <span className="qe__bar-label">{price !== undefined ? "Est. from" : "Price"}</span>
-            <strong>{price !== undefined ? money(price) : "Free quote"}</strong>
-            {pkg.time && (
-              <span className="qe__bar-time">
-                <ClockIcon width={11} height={11} /> {pkg.time}
-              </span>
-            )}
-          </div>
-          <button type="submit" className="btn btn--primary qe__submit" disabled={status === "sending"} aria-busy={status === "sending"}>
+          <button type="submit" className="btn btn--primary btn--block qe__submit" disabled={status === "sending"} aria-busy={status === "sending"}>
             {status === "sending" ? (
               <>
                 <span className="spinner" aria-hidden="true" /> Sending…
@@ -785,11 +775,6 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
               </>
             )}
           </button>
-        </div>
-        <p className="qe__note-price">
-          <InfoIcon width={12} height={12} aria-hidden="true" />
-          <span>Starting price &middot; final price depends on size &amp; condition</span>
-        </p>
         <p className="qe__trust">
           <span>
             <b aria-hidden="true">★★★★★</b> {REVIEWS.rating} · {REVIEWS.total} reviews
