@@ -7,12 +7,12 @@ import { ACCEPT_ATTR, MAX_FILES, NOT_SURE, QUOTE_OPTIONS, resolvePreset, validat
 import { ArrowRight, CheckIcon, ClockIcon, CloseIcon, UploadIcon, WhatsAppIcon } from "./Icons";
 import { useContactPhone } from "./LocalContact";
 
-/* Car sizes. Each package has its own price per size (see PACKAGES); before a size is picked the
+/* Car sizes. Each package has its own fixed price per size (see PRICES); before a size is picked the
    cards show the hatchback price as "from". John confirms the final figure after seeing the car. */
 const SIZES = [
   { id: "small", label: "Hatchback / Coupe" },
   { id: "medium", label: "Saloon / Crossover" },
-  { id: "large", label: "Range Rover / Large SUV / Supercar" },
+  { id: "large", label: "Range Rover / Large SUV" },
 ] as const;
 
 /* Small car outlines for the size buttons (hatchback, saloon, SUV), drawn on a 64×28 box. */
@@ -40,8 +40,39 @@ const CATS = [
 ] as const;
 type CatId = (typeof CATS)[number]["id"];
 
-/** Price per size from a hatchback price: saloon +15%, large +35% (the same steps as the popular four). */
-const tiers = (small: number): Record<SizeId, number> => ({ small, medium: Math.round(small * 1.15), large: Math.round(small * 1.35) });
+/* ---------------------------------------------------------------------------------------------
+   PRICE LIST — the one place to change the prices shown in the quote pop-up.
+   • { small, medium, large }: a fixed price for each car size (hatchback, saloon, large SUV).
+   • { flat }: one price for every size (no size uplift).
+   • "inspection": no price, shows "Quote on inspection".
+   TODO(John): the figures marked "to confirm" are the ones the form showed before (worked out with a
+   flat +15% / +35% uplift). Replace them with John's real prices. Only the saloon prices of the Deep
+   Valet (£109) and the Deluxe Valet (£217) have been checked so far.
+   --------------------------------------------------------------------------------------------- */
+type Price = Record<SizeId, number> | { flat: number } | "inspection";
+const PRICES: Record<string, Price> = {
+  deep: { small: 95, medium: 109, large: 128 }, // large: to confirm
+  deluxe: { small: 189, medium: 217, large: 255 }, // large: to confirm
+  extreme: { small: 239, medium: 275, large: 323 }, // to confirm
+  lease: { small: 165, medium: 190, large: 223 }, // to confirm
+  paint: { small: 360, medium: 414, large: 486 }, // to confirm
+  interior: { small: 189, medium: 217, large: 255 }, // to confirm
+  steam: { small: 189, medium: 217, large: 255 }, // to confirm
+  mould: { small: 189, medium: 217, large: 255 }, // to confirm
+  leather: { small: 95, medium: 109, large: 128 }, // to confirm
+  softtop: { small: 149, medium: 171, large: 201 }, // to confirm
+  supercar: { flat: 289 }, // one price for all sizes
+  classic: { flat: 289 }, // one price for all sizes
+  bodywork: "inspection", // collection service: always quoted on inspection
+};
+
+/** The price of a package for a car size ("" = not picked yet: the hatchback price, shown as "from"). */
+const priceFor = (id: string, size: SizeId | ""): number | "inspection" | undefined => {
+  const p = PRICES[id];
+  if (!p || p === "inspection") return p;
+  if ("flat" in p) return p.flat;
+  return p[size || "small"];
+};
 
 /* The pop-up packages with a price per car size. `option` / `detail` map each one onto the quote
    API's service field (QUOTE_OPTIONS / serviceLabel in lib/quote.ts); `slugs` are the ?service= page
@@ -51,7 +82,6 @@ type Pkg = {
   cat?: CatId;
   name: string;
   desc: string;
-  prices?: Record<SizeId, number>;
   time?: string;
   img?: string;
   option: string;
@@ -64,7 +94,6 @@ const PACKAGES: Pkg[] = [
     cat: "popular",
     name: "Full Interior & Exterior Deep Valet",
     desc: "Snow-foam hand wash, steam sanitisation, upholstery shampoo & biodegradable protective finish.",
-    prices: { small: 95, medium: 109, large: 128 },
     time: "2.5–3 hrs",
     img: "/assets/img/opt/svc-interior-480.webp",
     option: "mini-full-valet",
@@ -75,9 +104,8 @@ const PACKAGES: Pkg[] = [
     cat: "popular",
     name: "Deluxe Full Valet",
     desc: "Everything in the Deep Valet, plus hand polish & HD wax, engine bay clean, trim dye and alloy deep clean.",
-    prices: tiers(189),
     time: "3–3.5 hrs",
-    img: "/assets/img/opt/work-1-480.webp",
+    img: "/images/porsche-taycan-valet-at-home.webp",
     option: "mini-full-valet",
     slugs: ["used-car-valet"],
   },
@@ -86,7 +114,6 @@ const PACKAGES: Pkg[] = [
     cat: "popular",
     name: "Extreme Full Plus Valet",
     desc: "Our most thorough valet: a bespoke clean & detail inside and out, with leather care and spray-on wax.",
-    prices: tiers(239),
     time: "3.5–4 hrs",
     img: "/assets/img/opt/valet-brentford-480.webp",
     option: "mini-full-valet",
@@ -96,7 +123,6 @@ const PACKAGES: Pkg[] = [
     cat: "popular",
     name: "Lease Return / Pre-Sale Restoration Valet",
     desc: "Inspection-ready full cabin deep clean, stain/odour removal & exterior gloss revival.",
-    prices: { small: 165, medium: 190, large: 223 },
     time: "3.5–4 hrs",
     img: "/assets/img/opt/used-car-valet-640.webp",
     option: "mini-full-valet",
@@ -108,29 +134,26 @@ const PACKAGES: Pkg[] = [
     cat: "popular",
     name: "Paint Correction & Ceramic Coating",
     desc: "Machine swirl removal & showroom hydrophobic ceramic shield for lasting paint protection.",
-    prices: { small: 360, medium: 414, large: 486 },
     time: "5–6 hrs",
     img: "/assets/img/opt/paint-correction-480.webp",
     option: "paint-correction-ceramic",
     slugs: ["paint-correction", "ceramic-coating", "paint-correction-ceramic"],
   },
   {
-    id: "alloy",
+    id: "bodywork",
     cat: "popular",
-    name: "Mobile Alloy Wheel Refurb / Bumper Scuff Repair",
-    desc: "On-site smart cosmetic repair for kerbed alloys, bumper scuffs & panel scratches.",
-    prices: { small: 140, medium: 161, large: 189 },
-    time: "2–3 hrs",
-    img: "/assets/img/opt/alloy-wheel-480.webp",
+    name: "Paint & Bodywork Restoration (Collection Service)",
+    desc: "We collect your car and take it to our trusted partner garage for paint restoration, including alloy wheel refurbishment, bumper scuffs, dents and resprays, then bring it back to you.",
+    time: "Collection and return",
+    img: "/images/job-blue-paint-gloss-finish.webp",
     option: "restoration-refurb",
-    slugs: ["alloy-wheel-refurb", "bumper-scuff-repair"],
+    slugs: ["restoration-refurb", "car-restoration", "alloy-wheel-refurb", "dent-removal", "bumper-scuff-repair", "bodywork-respray"],
   },
   {
     id: "interior",
     cat: "interior",
     name: "Interior Deep Clean",
     desc: "Seats, carpets, headlining, leather and trim deep cleaned, shampooed and steam sanitised.",
-    prices: tiers(189),
     time: "2–4 hrs",
     img: "/images/interior-deep-clean-steering-wheel.webp",
     option: "interior-deep-clean-steam",
@@ -142,7 +165,6 @@ const PACKAGES: Pkg[] = [
     cat: "interior",
     name: "Steam Cleaning",
     desc: "Chemical-free steam clean that lifts grime and kills most germs in seats, carpets, vents and trim.",
-    prices: tiers(189),
     time: "2–3 hrs",
     img: "/images/interior-vacuum-seat-clean.webp",
     option: "interior-deep-clean-steam",
@@ -154,7 +176,6 @@ const PACKAGES: Pkg[] = [
     cat: "interior",
     name: "Mould & Odour Removal",
     desc: "Steam sanitisation, anti-fungal treatment and ozone to clear damp, mould and stubborn smells.",
-    prices: tiers(189),
     time: "2–4 hrs",
     img: "/assets/img/opt/mould-removal-480.webp",
     option: "interior-deep-clean-steam",
@@ -166,7 +187,6 @@ const PACKAGES: Pkg[] = [
     cat: "interior",
     name: "Leather & Upholstery",
     desc: "Deep clean, stain and dye-transfer removal, then condition and protect with pH-balanced products.",
-    prices: tiers(95),
     time: "1–2 hrs",
     img: "/images/menu-valeting-clean-car-interior.webp",
     option: "premium-supercar-detailing",
@@ -178,7 +198,6 @@ const PACKAGES: Pkg[] = [
     cat: "specialist",
     name: "Supercar Detailing",
     desc: "Discreet, marque-safe detailing for Ferrari, McLaren, Lamborghini, Porsche and Bentley.",
-    prices: tiers(289),
     time: "5–8 hrs",
     img: "/images/job-yellow-supercar-hand-finish.webp",
     option: "premium-supercar-detailing",
@@ -190,7 +209,6 @@ const PACKAGES: Pkg[] = [
     cat: "specialist",
     name: "Classic Car Detailing",
     desc: "Period-correct, paint-safe products and gentle techniques that respect original finishes.",
-    prices: tiers(289),
     time: "5–8 hrs",
     img: "/images/job-nissan-300zx-classic-detail.webp",
     option: "premium-supercar-detailing",
@@ -202,7 +220,6 @@ const PACKAGES: Pkg[] = [
     cat: "specialist",
     name: "Soft-Top Cleaning & Proofing",
     desc: "Deep clean of fabric or vinyl roofs, then a premium proofer against rain, UV and staining.",
-    prices: tiers(149),
     time: "Around 2 hrs",
     img: "/assets/img/opt/soft-top-480.webp",
     option: "soft-top-cleaning-proofing",
@@ -210,7 +227,7 @@ const PACKAGES: Pkg[] = [
   },
 ];
 
-const NOT_SURE_PKG: Pkg = { id: "not-sure", name: "Not sure — John will advise", desc: "", option: NOT_SURE };
+const NOT_SURE_PKG: Pkg = { id: "not-sure", name: "Not sure, please advise", desc: "", option: NOT_SURE };
 
 type Slot = { id: string; label: string; sub: string; when: string; icon: React.ReactNode };
 
@@ -255,7 +272,7 @@ function slotOptions(now = new Date()): Slot[] {
     weekend = `${sat.toLocaleDateString("en-GB", { weekday: "short", day: "numeric" })} – ${day(sun)}`;
   }
   return [
-    { id: "next", label: "Next Available Slot", sub: "Soonest John can do", when: "", icon: SLOT_ICONS.next },
+    { id: "next", label: "Next available", sub: "Soonest John can do", when: "", icon: SLOT_ICONS.next },
     { id: "morning", label: "Tomorrow Morning", sub: `${tmr} · AM`, when: `${tmr}, morning`, icon: SLOT_ICONS.morning },
     { id: "afternoon", label: "Tomorrow Afternoon", sub: `${tmr} · PM`, when: `${tmr}, afternoon`, icon: SLOT_ICONS.afternoon },
     { id: "weekend", label: "This Weekend", sub: weekend, when: weekend, icon: SLOT_ICONS.weekend },
@@ -263,8 +280,11 @@ function slotOptions(now = new Date()): Slot[] {
 }
 
 type Status = "idle" | "sending" | "success" | "error";
-type Details = { name: string; phone: string; email: string; address: string; note: string; consent: boolean };
-const EMPTY: Details = { name: "", phone: "", email: "", address: "", note: "", consent: false };
+type Details = { name: string; phone: string; email: string; address: string; note: string };
+const EMPTY: Details = { name: "", phone: "", email: "", address: "", note: "" };
+
+/** Shown in the thank-you message: John's main WhatsApp line. */
+const WA_NUMBER = { display: "07495 400369", link: "https://wa.me/447495400369" };
 
 const money = (n: number) => `£${n}`;
 
@@ -279,19 +299,20 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
   const formRef = useRef<HTMLFormElement>(null);
   const successRef = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState("");
-  const [pkgId, setPkgId] = useState("deep");
+  // nothing is picked when the pop-up opens: no package ("" = not chosen yet) and no time
+  const [pkgId, setPkgId] = useState("");
   // the package list folds to the chosen card once a package is picked (or preset); "Change" opens it again
   const [pkgOpen, setPkgOpen] = useState(true);
   const pkgsRef = useRef<HTMLDivElement>(null);
   // a service preselected from a page link that has no package card (e.g. Soft-Top Cleaning): used as the "Not sure" choice
   const [presetPkg, setPresetPkg] = useState<Pkg | null>(null);
   const slots = useMemo(() => slotOptions(), []);
-  const [slot, setSlot] = useState(slots[0].id);
+  const [slot, setSlot] = useState("");
   const [d, setD] = useState<Details>(EMPTY);
   const [errors, setErrors] = useState<FieldErrors & { size?: string }>({});
   const [status, setStatus] = useState<Status>("idle");
   const [serverError, setServerError] = useState("");
-  const [sentName, setSentName] = useState("");
+  const [sent, setSent] = useState({ name: "", phone: "" });
   // optional photos of the car (same limits and API field as the full contact form)
   const [photos, setPhotos] = useState<File[]>([]);
   const [dragging, setDragging] = useState(false);
@@ -342,29 +363,39 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
   }, [status]);
 
   const list = PACKAGES;
+  const pkgChosen = pkgId !== "";
+  // not chosen yet, or "Not sure": sent as "Not sure, please advise" with no price
   const pkg = list.find((p) => p.id === pkgId) ?? presetPkg ?? NOT_SURE_PKG;
   const sizeLabel = SIZES.find((s) => s.id === size)?.label ?? "";
+  const sizeText = sizeLabel || "Not sure, please advise";
   const sizeId = size as SizeId | "";
   // the price for the chosen size, or the smallest-car price as a "from" figure until a size is picked
-  const priceOf = (p: Pkg) => (p.prices ? (sizeId ? p.prices[sizeId] : p.prices.small) : undefined);
+  const priceOf = (p: Pkg) => {
+    const n = priceFor(p.id, sizeId);
+    return typeof n === "number" ? n : undefined;
+  };
   const priceText = (p: Pkg) => {
-    const n = priceOf(p);
+    const n = priceFor(p.id, sizeId);
+    if (n === "inspection") return "Quote on inspection";
     return n === undefined ? "" : `from ${money(n)}`;
   };
-  const price = priceOf(pkg);
+  const price = pkgChosen ? priceOf(pkg) : undefined;
+  // sizes only matter for packages with a price per size
+  const sizeMatters = !pkgChosen || (typeof PRICES[pkg.id] === "object" && !("flat" in (PRICES[pkg.id] as object)));
 
   const set = <K extends keyof Details>(k: K, v: Details[K]) => {
     setD((x) => ({ ...x, [k]: v }));
     if (errors[k as keyof FieldErrors]) setErrors((e) => ({ ...e, [k]: undefined }));
   };
 
-  const slotPick = slots.find((x) => x.id === slot) ?? slots[0];
+  const slotPick = slots.find((x) => x.id === slot);
+  const timeText = slotPick ? `${slotPick.label}${slotPick.when ? ` (${slotPick.when})` : ""}` : "No preference, John will suggest";
 
-  // progress chips in the header: tick each step as it is done, tap one to jump to it
+  // progress chips in the header: tick a step only once the customer has made a choice there
   const steps = [
     { id: "size", label: "Size", done: !!size },
-    { id: "package", label: "Package", done: !pkgOpen },
-    { id: "slot", label: "Slot", done: true },
+    { id: "package", label: "Package", done: pkgChosen },
+    { id: "slot", label: "Time", done: !!slotPick },
     { id: "details", label: "Details", done: d.name.trim().length > 1 && d.phone.trim().length > 6 && d.address.trim().length > 1 },
   ];
   const goTo = (id: string) => {
@@ -393,7 +424,7 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
         <span className="qe__pkg-desc">{p.desc || "Tell John about your car and he'll recommend the right package."}</span>
       </span>
       <span className="qe__pkg-meta">
-        <span className="qe__pkg-price">{priceText(p) || "Quote"}</span>
+        <span className="qe__pkg-price">{priceText(p) || "John will advise"}</span>
         {p.time && (
           <span className="qe__pkg-time">
             <ClockIcon width={11} height={11} /> {p.time}
@@ -403,12 +434,13 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
     </label>
   );
 
+  const pkgText = () => `${pkg.name}${pkgChosen && priceText(pkg) ? ` (${priceText(pkg)})` : ""}`;
   const summary = () =>
     [
-      `Package: ${pkg.name}${price !== undefined ? ` (${priceText(pkg)})` : ""}`,
-      `Car size: ${sizeLabel}`,
-      `Preferred slot: ${slotPick.label}${slotPick.when ? ` (${slotPick.when})` : ""}`,
-      d.note.trim() ? `Note: ${d.note.trim()}` : "",
+      `Package: ${pkgText()}`,
+      `Car size: ${sizeText}`,
+      `Preferred time: ${timeText}`,
+      d.note.trim() ? `Car model / note: ${d.note.trim()}` : "",
     ]
       .filter(Boolean)
       .join("\n");
@@ -422,17 +454,17 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
       address: d.address,
       email: d.email,
       // the API needs the car: the note (make / model) if given, with the size
-      car: d.note.trim() ? `${d.note.trim().slice(0, 60)} (${sizeLabel})` : sizeLabel,
+      car: d.note.trim() ? `${d.note.trim().slice(0, 60)} (${sizeText})` : sizeText,
       pets: "", // not asked in the pop-up: left blank rather than stored as "No pets"
       service: pkg.option,
       message: summary(),
-      consent: d.consent,
     };
     const errs: FieldErrors & { size?: string } = { ...validateQuote(fields), photos: validatePhotos(photos) };
     delete errs.car; // covered by the size choice below
     delete errs.message;
-    if (!size) errs.size = "Please choose your car size.";
-    const order = ["size", "name", "phone", "address", "email", "photos", "consent"] as const;
+    // a size is needed to price a sized package; otherwise "Not sure, please advise" is sent
+    if (!size && pkgChosen && sizeMatters) errs.size = "Please choose your car size so we can show the right price.";
+    const order = ["size", "name", "phone", "address", "email", "photos"] as const;
     const first = order.find((k) => errs[k]);
     setErrors(errs);
     if (first) {
@@ -443,17 +475,22 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
     setStatus("sending");
     setServerError("");
     const body = new FormData();
-    for (const [k, v] of Object.entries(fields)) if (k !== "consent") body.append(k, String(v));
-    if (fields.consent) body.append("consent", "on");
+    for (const [k, v] of Object.entries(fields)) body.append(k, String(v));
     body.append("service_detail", pkg.detail ?? "");
+    // structured copies for the email to John
+    body.append("car_size", sizeText);
+    body.append("package", pkgText());
+    body.append("preferred_time", timeText);
+    body.append("note", d.note.trim());
     photos.forEach((f) => body.append("photos", f));
-    body.append("company", (formRef.current?.elements.namedItem("company") as HTMLInputElement | null)?.value ?? "");
+    // hidden spam-trap field: never blocks the request, the server only flags it
+    body.append("ecv_hp", (formRef.current?.elements.namedItem("ecv_hp") as HTMLInputElement | null)?.value ?? "");
 
     try {
       const res = await fetch("/api/quote", { method: "POST", body });
       const data = (await res.json().catch(() => ({}))) as { ok?: boolean; errors?: FieldErrors; message?: string };
       if (res.ok && data.ok) {
-        setSentName(d.name.trim().split(/\s+/)[0] || "there");
+        setSent({ name: d.name.trim(), phone: d.phone.trim() });
         setStatus("success");
         try {
           window.gtag?.("event", "Contact_Us", { transport_type: "beacon" });
@@ -493,18 +530,19 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
         <span className="qf__success-icon">
           <CheckIcon width={28} height={28} />
         </span>
-        <h2>Thanks, {sentName}! Your request is in.</h2>
-        <p>John will call you shortly to confirm your price and a time that suits you.</p>
-        <p>Want to speak now, or send photos of your car? Message us on WhatsApp.</p>
-        <div className="qf__success-actions">
-          <a
-            className="btn btn--wa"
-            href={whatsappLink(`Hi John, I've just sent a quote request on your website — my name is ${sentName}.`, phone)}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <WhatsAppIcon width={18} height={18} /> Continue on WhatsApp
+        <h2>Thanks, {sent.name}, your quote request is in.</h2>
+        <p>
+          John will call or WhatsApp you on <strong>{sent.phone}</strong> as soon as he can (7am–8pm, 7 days a week) to confirm your price and time.
+        </p>
+        <p>Nothing is booked yet and there’s nothing to pay now.</p>
+        <p>
+          In a hurry? Message us on WhatsApp:{" "}
+          <a href={WA_NUMBER.link} target="_blank" rel="noopener noreferrer">
+            {WA_NUMBER.display}
           </a>
+          .
+        </p>
+        <div className="qf__success-actions">
           <button
             type="button"
             className="btn btn--outline"
@@ -534,11 +572,11 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
           <span className="qe__bolt" aria-hidden="true">
             ⚡
           </span>
-          Instant Price &amp; Slot Estimator
+          Get Your Free Quote
         </h2>
-        <span className="qe__live">Live interactive quote</span>
+        <span className="qe__live">Instant price guide</span>
       </div>
-      <ol className="qe__progress" aria-label="Booking steps">
+      <ol className="qe__progress" aria-label="Quote steps">
         {steps.map((st, i) => (
           <li key={st.id}>
             <button type="button" className={`qe__chip${st.done ? " is-done" : ""}`} onClick={() => goTo(st.id)}>
@@ -553,11 +591,11 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
       </ol>
       <p className="qe__intro">Choose your car size and package to see your starting price, then get your free quote.</p>
 
-      {/* Honeypot — hidden from people, tempting to bots */}
-      <div className="hp" aria-hidden="true">
-        <label>
-          Company <input type="text" name="company" tabIndex={-1} autoComplete="off" />
-        </label>
+      {/* Spam trap: hidden from people, screen readers and keyboards; autofill is off and the name is
+          one browsers won't recognise. Filling it never blocks a request (the server only flags it). */}
+      <div className="hp-wrap" aria-hidden="true" style={{ position: "absolute", left: "-9999px" }}>
+        <label htmlFor={`${uid}-ecv_hp`}>Leave this empty</label>
+        <input type="text" id={`${uid}-ecv_hp`} name="ecv_hp" tabIndex={-1} autoComplete="off" />
       </div>
 
       <div className="qe__main">
@@ -580,7 +618,7 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
                 />
                 <CarIcon size={s.id} />
                 <span className="qe__size-txt">{s.label}</span>
-                <span className="qe__size-from">{priceText(pkg) ? `from ${money(pkg.prices![s.id])}` : ""}</span>
+                <span className="qe__size-from">{pkgChosen && sizeMatters && typeof priceFor(pkg.id, s.id) === "number" ? `from ${money(priceFor(pkg.id, s.id) as number)}` : ""}</span>
               </label>
             ))}
           </div>
@@ -630,9 +668,9 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
       <div className="qe__side">
         <fieldset className="qe__step" data-step="slot">
           <legend>
-            <span>3.</span> Preferred slot &amp; note
+            <span>3.</span> Preferred time (John will confirm)
           </legend>
-          <div className="qe__slots" role="radiogroup" aria-label="Preferred slot">
+          <div className="qe__slots" role="radiogroup" aria-label="Preferred time">
             {slots.map((s) => (
               <label key={s.id} className={`qe__slot${slot === s.id ? " is-on" : ""}`}>
                 <input type="radio" name="slot" className="sr-only" checked={slot === s.id} onChange={() => setSlot(s.id)} />
@@ -646,6 +684,11 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
               </label>
             ))}
           </div>
+          {pkgChosen && pkg.id === "paint" && (
+            <p className="qe__ceramic-note">
+              Ceramic coatings need dry, mild weather, so we mostly do them from spring to autumn. Pick any time and John will confirm the best date for your car.
+            </p>
+          )}
           <input className="qe__note" aria-label="Car model or note (optional)" placeholder="Car model / note (optional)" maxLength={300} value={d.note} onChange={(e) => set("note", e.target.value)} />
         </fieldset>
         <fieldset className="qe__step" data-step="details">
@@ -736,15 +779,6 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
           </div>
         </fieldset>
 
-        <div className="field">
-          <label className="consent" htmlFor={`${uid}-consent`}>
-            <input id={`${uid}-consent`} name="consent" type="checkbox" checked={d.consent} onChange={(e) => set("consent", e.target.checked)} {...a11y("consent")} />
-            <span>
-              I agree to the <Link href="/refund-policy">Refund Policy</Link> &amp; service within 14 days.
-            </span>
-          </label>
-          {err("consent")}
-        </div>
 
         {status === "error" && (
           <div className="form-alert" role="alert">
@@ -758,6 +792,10 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
           </div>
         )}
 
+        <p className="qe__nobook">
+          This is a free, no-obligation quote request. John will call or WhatsApp you to confirm the price and time. Nothing is booked yet and there’s nothing to pay now.
+        </p>
+
         <button type="submit" className="btn btn--primary btn--block qe__submit" disabled={status === "sending"} aria-busy={status === "sending"}>
           {status === "sending" ? (
             <>
@@ -765,7 +803,7 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
             </>
           ) : (
             <>
-              Get a Free Quote{price !== undefined ? <span className="qe__submit-price">· {priceText(pkg)}</span> : null} <ArrowRight width={16} height={16} />
+              Send My Free Quote Request{price !== undefined ? <span className="qe__submit-price">· {priceText(pkg)}</span> : null} <ArrowRight width={16} height={16} />
             </>
           )}
         </button>
@@ -780,7 +818,8 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
           <WhatsAppIcon width={15} height={15} /> Or send this on WhatsApp ({phone.display})
         </a>
         <p className="qf__privacy">
-          We use your details only to quote and arrange your valet. See our <Link href="/privacy-policy">Privacy Policy</Link>.
+          We use your details only to quote and arrange your valet. See our <Link href="/privacy-policy">Privacy Policy</Link> and{" "}
+          <Link href="/refund-policy">Refund Policy</Link>.
         </p>
       </div>
     </form>

@@ -28,14 +28,18 @@ ${rows.map(([label, value]) => `<tr><th align="left" valign="top" style="width:3
   return { html, text: `New quote request\n\n${rows.map(([label, value]) => `${label}: ${value}`).join("\n")}\n\nOpen request: ${dashboardUrl}` };
 }
 
-export function quoteConfirmation(service: string) {
+/** Customer copy of the thank-you message shown in the quote pop-up. */
+export function quoteConfirmation(name: string, phone: string) {
+  const wa = `https://wa.me/${SITE.whatsapp}`;
+  const waDisplay = "07495 400369";
   return {
-    subject: "We've received your quote request | Ecoverde Valeting",
-    html: emailLayout(`<h1 style="font-size:21px;line-height:1.3;margin:0 0 14px">We've received your request</h1>
-<p style="margin:0 0 14px">Thank you for contacting Ecoverde Valeting about <strong>${esc(service)}</strong>. John will be in touch to discuss your vehicle and confirm the next steps.</p>
-<p style="margin:0 0 14px">If you’d like to add anything, just reply to this email.</p>
+    subject: "Your Ecoverde quote request",
+    html: emailLayout(`<h1 style="font-size:21px;line-height:1.3;margin:0 0 14px">Your quote request is in</h1>
+<p style="margin:0 0 14px">Thanks, ${esc(name)}, your quote request is in. John will call or WhatsApp you on <strong>${esc(phone)}</strong> as soon as he can (7am–8pm, 7 days a week) to confirm your price and time.</p>
+<p style="margin:0 0 14px">Nothing is booked yet and there’s nothing to pay now.</p>
+<p style="margin:0 0 14px">In a hurry? Message us on WhatsApp: <a href="${wa}" style="color:#1b7a54;font-weight:bold">${waDisplay}</a></p>
 <p style="margin:0">Thanks,<br><strong>John — Ecoverde Valeting</strong></p>`),
-    text: `Thank you for contacting Ecoverde Valeting about ${service}. John will be in touch to discuss your vehicle and confirm the next steps.\n\nIf you’d like to add anything, just reply to this email.\n\nThanks,\nJohn — Ecoverde Valeting`,
+    text: `Thanks, ${name}, your quote request is in. John will call or WhatsApp you on ${phone} as soon as he can (7am–8pm, 7 days a week) to confirm your price and time.\n\nNothing is booked yet and there’s nothing to pay now.\n\nIn a hurry? Message us on WhatsApp: ${waDisplay} (${wa})\n\nThanks,\nJohn — Ecoverde Valeting`,
   };
 }
 

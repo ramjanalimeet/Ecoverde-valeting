@@ -11,7 +11,7 @@ export default async function Emails() {
   const db = await getDB();
   const templates = [
     { title: "New enquiry notification", html: quoteNotification([["Name", "Sarah"], ["Vehicle", "Volkswagen Golf"], ["Service", "Mini / Full Valet"]], "https://ecoverdevaleting.co.uk/login/bookings").html },
-    { title: "Customer enquiry confirmation", html: quoteConfirmation("Mini / Full Valet").html },
+    { title: "Customer enquiry confirmation", html: quoteConfirmation("Sarah", "07123 456789").html },
     { title: "Review request", html: reviewEmail("Sarah", await reviewUrl()).html },
   ];
   const key = await getEnv("RESEND_API_KEY");
