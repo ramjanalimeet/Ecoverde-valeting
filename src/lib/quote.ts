@@ -17,7 +17,6 @@ export type QuoteFields = {
   pets: string;
   service: string;
   message: string;
-  consent: boolean;
 };
 
 export type FieldErrors = Partial<Record<keyof QuoteFields | "photos", string>>;
@@ -27,13 +26,13 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 /** The options shown in the quote form's "Service you're interested in" dropdown. */
 export const QUOTE_OPTIONS = [
-  { value: NOT_SURE, label: "Not sure — please advise" },
+  { value: NOT_SURE, label: "Not sure, please advise" },
   { value: "mini-full-valet", label: "Mini / Full Valet" },
   { value: "premium-supercar-detailing", label: "Premium / Supercar Detailing" },
   { value: "paint-correction-ceramic", label: "Paint Correction & Ceramic Coating" },
   { value: "interior-deep-clean-steam", label: "Interior Deep Clean & Steam" },
   { value: "soft-top-cleaning-proofing", label: "Soft-Top Cleaning & Proofing" },
-  { value: "restoration-refurb", label: "Restoration & Refurb" },
+  { value: "restoration-refurb", label: "Paint & Bodywork Restoration (Collection)" },
 ] as const;
 
 /** Which dropdown option each service page / link preselects. */
@@ -113,7 +112,6 @@ export function validateQuote(f: QuoteFields): FieldErrors {
   if (!f.service) e.service = "Please choose a service, or “Not sure”.";
   else if (!serviceLabel(f.service)) e.service = "Please choose a service from the list.";
   if (f.message.length > 2000) e.message = "Please keep this under 2,000 characters.";
-  if (!f.consent) e.consent = "Please tick the box above to send your request.";
   return e;
 }
 

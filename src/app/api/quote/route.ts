@@ -29,8 +29,9 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, message: "Invalid submission." }, { status: 400 });
   }
 
-  // Honeypot: pretend success so bots learn nothing, but send nothing.
-  if (String(form.get("company") ?? "").trim()) return NextResponse.json({ ok: true });
+  // Hidden spam-trap field. Autofill or a screen reader can fill it for a real customer, so we never
+  // drop or block the request: it is saved and emailed as normal, only flagged "[Possible spam]".
+  const possibleSpam = Boolean(String(form.get("ecv_hp") ?? "").trim());
 
   if (rateLimited(ip)) {
     return NextResponse.json(
@@ -49,8 +50,12 @@ export async function POST(req: Request) {
     pets: str("pets"),
     service: str("service"),
     message: str("message"),
-    consent: form.get("consent") === "on",
   };
+  // Structured details from the quote pop-up (all optional; older clients only send `car` / `message`).
+  const carSize = str("car_size").slice(0, 80);
+  const pkgName = str("package").slice(0, 120);
+  const preferredTime = str("preferred_time").slice(0, 120);
+  const note = str("note").slice(0, 300);
   const photos = form.getAll("photos").filter((p): p is File => p instanceof File && p.size > 0);
 
   const errors = { ...validateQuote(fields) };
@@ -91,7 +96,7 @@ export async function POST(req: Request) {
   const apiKey = await getEnv("RESEND_API_KEY");
   const to = (await getSetting("notify_email")) || (await getEnv("QUOTE_TO_EMAIL")) || SITE.email;
   const from = (await getEnv("QUOTE_FROM_EMAIL")) || "Ecoverde Website <quotes@ecoverdevaleting.co.uk>";
-  const subject = `New quote request — ${fields.name} (${fields.car}, ${label})`;
+  const subject = `${possibleSpam ? "[Possible spam] " : ""}New quote request — ${fields.name} (${fields.car}, ${label})`;
   const logEmail = async (status: string, error?: string, resendId?: string) => {
     await db
       .prepare("INSERT INTO email_log (booking_id, to_addr, subject, status, error, resend_id) VALUES (?, ?, ?, ?, ?, ?)")
@@ -100,16 +105,35 @@ export async function POST(req: Request) {
       .catch((e: unknown) => console.error("[quote] email log failed", e));
   };
 
+  const popup = Boolean(carSize || pkgName || preferredTime);
   const rows: [string, string][] = [
     ["Name", fields.name],
     ["Phone", fields.phone],
-    ["Address / postcode", fields.address],
-    ["Email", fields.email],
-    ["Car", fields.car],
+    ["Email", fields.email || "Not given"],
+    ["Postcode / area", fields.address],
+    ...(popup
+      ? ([
+          ["Car size", carSize || "Not sure, please advise"],
+          ["Package", pkgName || label],
+          ["Preferred time", preferredTime || "No preference"],
+          ["Car model / note", note || "—"],
+          ["Service", label],
+        ] as [string, string][])
+      : ([
+          ["Car", fields.car],
+          ["Service", label],
+          ["Message", fields.message],
+        ] as [string, string][])),
     ["Pets", fields.pets],
-    ["Service", label],
-    ["Message", fields.message],
-    ["Photos", savedPhotos ? `${savedPhotos} available in the dashboard` : ""],
+    [
+      "Photos",
+      photos.length
+        ? `${photos.length} attached to this email${savedPhotos ? ` (also in the dashboard)` : ""}`
+        : "None",
+    ],
+    ...(possibleSpam
+      ? ([["Spam check", "The hidden spam-trap field was filled in. This may be a bot, or a real customer whose browser autofilled it. Please check before ignoring."]] as [string, string][])
+      : []),
   ];
 
   if (!apiKey) {
@@ -148,7 +172,7 @@ export async function POST(req: Request) {
   }
 
   if (fields.email && ![SITE.email, to].some((address) => address.toLowerCase() === fields.email.toLowerCase())) {
-    await sendEmail({ to: fields.email, ...quoteConfirmation(label), bookingId });
+    await sendEmail({ to: fields.email, ...quoteConfirmation(fields.name, fields.phone), bookingId });
   }
 
   return NextResponse.json({ ok: true, id: bookingId });
