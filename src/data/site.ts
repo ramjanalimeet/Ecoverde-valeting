@@ -272,7 +272,7 @@ export const SERVICES: ServiceCard[] = [
   },
   {
     title: "Paint Correction & Ceramic",
-    price: "From £360",
+    price: "From £310",
     category: "Paintwork",
     description:
       "Machine polishing, swirl & scratch removal, paint enhancement and long-lasting ceramic coating protection.",
