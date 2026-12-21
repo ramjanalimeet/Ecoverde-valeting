@@ -250,10 +250,10 @@ export type ServiceCard = {
 export const SERVICES: ServiceCard[] = [
   {
     title: "Deep & Full Valets",
-    price: "From £95",
+    price: "From £109",
     category: "Valeting",
     description:
-      "Inside-and-out valets — from our deep valet with steam and upholstery shampoo to the deluxe full valet. Vacuum, steam, deep clean, protect and finish.",
+      "Inside-and-out valets — from a quick mini valet to the deluxe full valet. Vacuum, steam, deep clean, protect and finish.",
     image: "/images/hand-wash-mini-full-valet.webp",
     alt: "Ecoverde valeter hand-washing a black car with a sheepskin wash mitt during a mobile valet",
     formValue: "valeting-service",
@@ -294,7 +294,7 @@ export const SERVICES: ServiceCard[] = [
   },
   {
     title: "Soft-Top Cleaning & Proofing",
-    price: "From £149",
+    price: "From £189",
     category: "Specialist",
     description:
       "Convertible roof deep clean, re-colour and re-proofing to keep fabric tops protected from the British weather.",
@@ -316,7 +316,7 @@ export const SERVICES: ServiceCard[] = [
   },
   {
     title: "Lease Return Valet",
-    price: "From £165",
+    price: "From £289",
     category: "Valeting",
     description:
       "Handing a lease back? We deep clean the areas inspectors check to help you avoid end-of-lease charges, with a showroom-ready finish for the handback inspection.",

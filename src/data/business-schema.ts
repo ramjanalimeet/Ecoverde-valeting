@@ -10,7 +10,7 @@ const offers = [
   ["Classic Car Detailing", 289, "/classic-car-detailing"],
   ["Mould and Odour Removal", 189, "/car-interior-mould-removal"],
   ["Ceramic Coating", 399, "/car-ceramic-coating"],
-  ["Soft Top Cleaning and Proofing", 149, "/soft-top-cleaning-proofing-in-london"],
+  ["Soft Top Cleaning and Proofing", 189, "/soft-top-cleaning-proofing-in-london"],
 ] as const;
 
 export const businessSchema = {
