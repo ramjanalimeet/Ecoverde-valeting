@@ -68,9 +68,9 @@ export const optionFor = (v: string) => (QUOTE_OPTIONS.some((o) => o.value === v
 /** Lowest advertised price per option — used for a conservative "value of enquiries" estimate. */
 export const OPTION_FLOOR_PRICE: Record<string, number> = {
   [NOT_SURE]: 95,
-  "mini-full-valet": 95,
+  "mini-full-valet": 109,
   "premium-supercar-detailing": 289,
-  "paint-correction-ceramic": 360,
+  "paint-correction-ceramic": 310,
   "interior-deep-clean-steam": 189,
   "soft-top-cleaning-proofing": 189,
   "restoration-refurb": 109,

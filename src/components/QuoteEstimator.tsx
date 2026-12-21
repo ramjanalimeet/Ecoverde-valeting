@@ -41,29 +41,27 @@ const CATS = [
 type CatId = (typeof CATS)[number]["id"];
 
 /* ---------------------------------------------------------------------------------------------
-   PRICE LIST — the one place to change the prices shown in the quote pop-up.
+   PRICE LIST — the one place to change the prices shown in the quote pop-up (John's table,
+   updated 21 December 2026). There is no percentage uplift: each size has its own set price.
    • { small, medium, large }: a fixed price for each car size (hatchback, saloon, large SUV).
-   • { flat }: one price for every size (no size uplift).
+   • { flat }: one "from" price for every size.
    • "inspection": no price, shows "Quote on inspection".
-   TODO(John): the figures marked "to confirm" are the ones the form showed before (worked out with a
-   flat +15% / +35% uplift). Replace them with John's real prices. Only the saloon prices of the Deep
-   Valet (£109) and the Deluxe Valet (£217) have been checked so far.
    --------------------------------------------------------------------------------------------- */
 type Price = Record<SizeId, number> | { flat: number } | "inspection";
 const PRICES: Record<string, Price> = {
-  deep: { small: 95, medium: 109, large: 128 }, // large: to confirm
-  deluxe: { small: 189, medium: 217, large: 255 }, // large: to confirm
-  extreme: { small: 239, medium: 275, large: 323 }, // to confirm
-  lease: { small: 165, medium: 190, large: 223 }, // to confirm
-  paint: { small: 360, medium: 414, large: 486 }, // to confirm
-  interior: { small: 189, medium: 217, large: 255 }, // to confirm
-  steam: { small: 189, medium: 217, large: 255 }, // to confirm
-  mould: { small: 189, medium: 217, large: 255 }, // to confirm
-  leather: { small: 95, medium: 109, large: 128 }, // to confirm
-  softtop: { small: 149, medium: 171, large: 201 }, // to confirm
-  supercar: { flat: 289 }, // one price for all sizes
-  classic: { flat: 289 }, // one price for all sizes
+  mini: { small: 109, medium: 129, large: 149 },
+  deluxe: { small: 189, medium: 209, large: 239 },
+  extreme: { small: 239, medium: 289, large: 329 },
+  lease: { small: 289, medium: 329, large: 360 },
+  paint: { small: 310, medium: 360, large: 410 },
+  ceramic: { flat: 399 }, // Entry from £399, Enhanced from £499, Premium from £699 (explained on the Ceramic Coating page)
   bodywork: "inspection", // collection service: always quoted on inspection
+  interior: { small: 189, medium: 239, large: 310 },
+  steam: { small: 189, medium: 239, large: 310 },
+  mould: { small: 189, medium: 239, large: 310 },
+  leather: { small: 95, medium: 129, large: 189 },
+  supercar: { flat: 289 },
+  softtop: { flat: 189 },
 };
 
 /** The price of a package for a car size ("" = not picked yet: the hatchback price, shown as "from"). */
@@ -90,12 +88,12 @@ type Pkg = {
 };
 const PACKAGES: Pkg[] = [
   {
-    id: "deep",
+    id: "mini",
     cat: "popular",
-    name: "Full Interior & Exterior Deep Valet",
-    desc: "Snow-foam hand wash, steam sanitisation, upholstery shampoo & biodegradable protective finish.",
-    time: "2.5–3 hrs",
-    img: "/assets/img/opt/svc-interior-480.webp",
+    name: "Mini Valet",
+    desc: "A quick inside-and-out refresh: hand wash, wheels, glass, interior vacuum and wipe-down.",
+    time: "1–2 hrs",
+    img: "/images/hand-wash-mini-full-valet.webp",
     option: "mini-full-valet",
     slugs: ["mini-full-valet", "valeting-service", "mobile-car-wash", "maintenance-packages", "gift-vouchers"],
   },
@@ -103,8 +101,8 @@ const PACKAGES: Pkg[] = [
     id: "deluxe",
     cat: "popular",
     name: "Deluxe Full Valet",
-    desc: "Everything in the Deep Valet, plus hand polish & HD wax, engine bay clean, trim dye and alloy deep clean.",
-    time: "3–3.5 hrs",
+    desc: "A full inside-and-out valet with hand polish & HD wax, engine bay clean, trim dye and alloy deep clean.",
+    time: "2–3 hrs",
     img: "/images/porsche-taycan-valet-at-home.webp",
     option: "mini-full-valet",
     slugs: ["used-car-valet"],
@@ -114,16 +112,16 @@ const PACKAGES: Pkg[] = [
     cat: "popular",
     name: "Extreme Full Plus Valet",
     desc: "Our most thorough valet: a bespoke clean & detail inside and out, with leather care and spray-on wax.",
-    time: "3.5–4 hrs",
+    time: "2–4 hrs",
     img: "/assets/img/opt/valet-brentford-480.webp",
     option: "mini-full-valet",
   },
   {
     id: "lease",
     cat: "popular",
-    name: "Lease Return / Pre-Sale Restoration Valet",
+    name: "Lease Return / Pre-Sale Detail",
     desc: "Inspection-ready full cabin deep clean, stain/odour removal & exterior gloss revival.",
-    time: "3.5–4 hrs",
+    time: "3–4 hrs",
     img: "/assets/img/opt/used-car-valet-640.webp",
     option: "mini-full-valet",
     detail: "Lease Return Valet",
@@ -132,12 +130,24 @@ const PACKAGES: Pkg[] = [
   {
     id: "paint",
     cat: "popular",
-    name: "Paint Correction & Ceramic Coating",
-    desc: "Machine swirl removal & showroom hydrophobic ceramic shield for lasting paint protection.",
-    time: "5–6 hrs",
+    name: "Paint Correction",
+    desc: "Machine polishing to remove swirl marks and light scratches and bring back the gloss. Ceramic coating is a separate option.",
+    time: "3–4 hrs",
     img: "/assets/img/opt/paint-correction-480.webp",
     option: "paint-correction-ceramic",
-    slugs: ["paint-correction", "ceramic-coating", "paint-correction-ceramic"],
+    detail: "Paint Correction",
+    slugs: ["paint-correction"],
+  },
+  {
+    id: "ceramic",
+    cat: "popular",
+    name: "Ceramic Coating",
+    desc: "IGL ceramic coating in three packages, Entry, Enhanced and Premium, which differ in paint preparation, correction and how long the coating lasts. John will recommend the right one.",
+    time: "Time varies",
+    img: "/images/ceramic-coating-water-beading-red-paint.webp",
+    option: "paint-correction-ceramic",
+    detail: "Ceramic Coating",
+    slugs: ["ceramic-coating", "paint-correction-ceramic"],
   },
   {
     id: "bodywork",
@@ -163,7 +173,7 @@ const PACKAGES: Pkg[] = [
   {
     id: "steam",
     cat: "interior",
-    name: "Steam Cleaning",
+    name: "Steam Cleaning & Sanitisation",
     desc: "Chemical-free steam clean that lifts grime and kills most germs in seats, carpets, vents and trim.",
     time: "2–3 hrs",
     img: "/images/interior-vacuum-seat-clean.webp",
@@ -175,7 +185,7 @@ const PACKAGES: Pkg[] = [
     id: "mould",
     cat: "interior",
     name: "Mould & Odour Removal",
-    desc: "Steam sanitisation, anti-fungal treatment and ozone to clear damp, mould and stubborn smells.",
+    desc: "Steam sanitisation, anti-fungal treatment and ozone to clear damp, mould and stubborn smells. Severe mould or water leaks may need a higher quote.",
     time: "2–4 hrs",
     img: "/assets/img/opt/mould-removal-480.webp",
     option: "interior-deep-clean-steam",
@@ -185,7 +195,7 @@ const PACKAGES: Pkg[] = [
   {
     id: "leather",
     cat: "interior",
-    name: "Leather & Upholstery",
+    name: "Leather & Upholstery Cleaning",
     desc: "Deep clean, stain and dye-transfer removal, then condition and protect with pH-balanced products.",
     time: "1–2 hrs",
     img: "/images/menu-valeting-clean-car-interior.webp",
@@ -196,31 +206,19 @@ const PACKAGES: Pkg[] = [
   {
     id: "supercar",
     cat: "specialist",
-    name: "Supercar Detailing",
-    desc: "Discreet, marque-safe detailing for Ferrari, McLaren, Lamborghini, Porsche and Bentley.",
-    time: "5–8 hrs",
+    name: "Supercar & Classic Car Detailing",
+    desc: "Discreet, marque-safe detailing for supercars and classics, from Ferrari, McLaren and Lamborghini to Porsche and Bentley, using paint-safe products that respect original finishes.",
+    time: "2–3 hrs",
     img: "/images/job-yellow-supercar-hand-finish.webp",
     option: "premium-supercar-detailing",
-    detail: "Supercar Detailing",
-    slugs: ["supercar-detailing"],
-  },
-  {
-    id: "classic",
-    cat: "specialist",
-    name: "Classic Car Detailing",
-    desc: "Period-correct, paint-safe products and gentle techniques that respect original finishes.",
-    time: "5–8 hrs",
-    img: "/images/job-nissan-300zx-classic-detail.webp",
-    option: "premium-supercar-detailing",
-    detail: "Classic Car Detailing",
-    slugs: ["classic-car-detailing"],
+    slugs: ["supercar-detailing", "classic-car-detailing", "car-detailing"],
   },
   {
     id: "softtop",
     cat: "specialist",
     name: "Soft-Top Cleaning & Proofing",
-    desc: "Deep clean of fabric or vinyl roofs, then a premium proofer against rain, UV and staining.",
-    time: "Around 2 hrs",
+    desc: "Deep clean of fabric or vinyl roofs, then a premium proofer against rain, UV and staining. Price depends on condition.",
+    time: "Up to 2 hrs",
     img: "/assets/img/opt/soft-top-480.webp",
     option: "soft-top-cleaning-proofing",
     slugs: ["soft-top-cleaning", "soft-top-cleaning-proofing"],
@@ -684,7 +682,7 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
               </label>
             ))}
           </div>
-          {pkgChosen && pkg.id === "paint" && (
+          {pkgChosen && pkg.id === "ceramic" && (
             <p className="qe__ceramic-note">
               Ceramic coatings need dry, mild weather, so we mostly do them from spring to autumn. Pick any time and John will confirm the best date for your car.
             </p>
