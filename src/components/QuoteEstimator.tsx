@@ -142,7 +142,7 @@ const PACKAGES: Pkg[] = [
     id: "ceramic",
     cat: "popular",
     name: "Ceramic Coating",
-    desc: "IGL ceramic coating in three packages, Entry, Enhanced and Premium, which differ in paint preparation, correction and how long the coating lasts. John will recommend the right one.",
+    desc: "Long-lasting paint protection in three packages: Entry, Enhanced and Premium. John will recommend the right one for your car.",
     time: "Time varies",
     img: "/images/ceramic-coating-water-beading-red-paint.webp",
     option: "paint-correction-ceramic",
@@ -590,10 +590,11 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
       <p className="qe__intro">Choose your car size and package to see your starting price, then get your free quote.</p>
 
       {/* Spam trap: hidden from people, screen readers and keyboards; autofill is off and the name is
-          one browsers won't recognise. Filling it never blocks a request (the server only flags it). */}
-      <div className="hp-wrap" aria-hidden="true" style={{ position: "absolute", left: "-9999px" }}>
+          one browsers won't recognise. aria-hidden + inert + visibility:hidden so no screen reader
+          (VoiceOver, TalkBack) reaches it. Filling it never blocks a request (the server only flags it). */}
+      <div className="hp-wrap" aria-hidden="true" inert style={{ position: "absolute", left: "-9999px", width: 1, height: 1, overflow: "hidden", visibility: "hidden" }}>
         <label htmlFor={`${uid}-ecv_hp`}>Leave this empty</label>
-        <input type="text" id={`${uid}-ecv_hp`} name="ecv_hp" tabIndex={-1} autoComplete="off" />
+        <input type="text" id={`${uid}-ecv_hp`} name="ecv_hp" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       </div>
 
       <div className="qe__main">
