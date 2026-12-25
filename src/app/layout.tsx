@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { fraunces, hanken } from "./fonts";
-import { businessSchema } from "@/data/business-schema";
 import { SITE } from "@/data/site";
 import SmoothScroll from "@/components/SmoothScroll";
 
@@ -38,7 +37,6 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-GB" className={`${hanken.variable} ${fraunces.variable}`} data-scroll-behavior="smooth">
-      <head><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(businessSchema).replace(/</g, "\\u003c") }} /></head>
       <body>
         {children}
         <SmoothScroll />

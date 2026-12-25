@@ -136,7 +136,9 @@ const plainText = (h: string) =>
     .replace(/\s+/g, " ")
     .trim();
 function faqJsonLd(html: string): string | undefined {
-  const qa = [...html.matchAll(/<details class="faq[^"]*">\s*<summary>([\s\S]*?)<\/summary>\s*<div class="ans">([\s\S]*?)<\/div>\s*<\/details>/g)].map(
+  // The shared "Just bought a used car?" block (id="used-car-valet") is about another service: not in this page's FAQs.
+  const own = html.replace(/<section[^>]*id="used-car-valet"[\s\S]*?<\/section>/, "");
+  const qa = [...own.matchAll(/<details class="faq[^"]*">\s*<summary>([\s\S]*?)<\/summary>\s*<div class="ans">([\s\S]*?)<\/div>\s*<\/details>/g)].map(
     (m) => ({ "@type": "Question", name: plainText(m[1]), acceptedAnswer: { "@type": "Answer", text: plainText(m[2]) } }),
   );
   return qa.length ? JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: qa }) : undefined;

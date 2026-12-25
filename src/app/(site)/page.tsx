@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import ClonePage from "@/components/ClonePage";
 import { Hero } from "@/components/Sections";
 import { cloneMetadata, getClonePage } from "@/lib/clone";
+import { businessSchema } from "@/data/business-schema";
 
 const page = getClonePage("")!;
 
@@ -16,6 +17,8 @@ export const metadata: Metadata = cloneMetadata(page);
 export default function Home() {
   return (
     <div className="home-page">
+      {/* The site's one business block (homepage only; other pages reference its @id) */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(businessSchema).replace(/</g, "\\u003c") }} />
       <Hero />
       <ClonePage page={page} path="/" html={body} />
     </div>

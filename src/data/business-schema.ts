@@ -9,30 +9,44 @@ const offers = [
   ["Supercar Detailing", 289, "/supercar-detailing"],
   ["Classic Car Detailing", 289, "/classic-car-detailing"],
   ["Mould and Odour Removal", 189, "/car-interior-mould-removal"],
+  ["Paint Correction", 310, "/paint-correction-london"],
   ["Ceramic Coating", 399, "/car-ceramic-coating"],
   ["Soft Top Cleaning and Proofing", 189, "/soft-top-cleaning-proofing-in-london"],
 ] as const;
 
+/**
+ * The one business block, on the homepage only (src/app/(site)/page.tsx). Other pages point to it by @id
+ * (WebSite publisher, Service provider, the Brentford and Ladbroke Grove parentOrganization).
+ * The street address is left out on purpose (mobile service; the West Row address is postal only), and
+ * there is no review or rating markup.
+ */
 export const businessSchema = {
   "@context": "https://schema.org",
-  "@type": "Organization",
+  "@type": "AutomotiveBusiness",
   "@id": `${SITE.url}/#business`,
   name: SITE.name,
   alternateName: [SITE.legalName, "Ecoverde Valeting Service", "Ecoverde Valeting", "Ecoverde"],
-  description: "Eco-friendly mobile car valeting and detailing in West London. We come to your home or workplace, using biodegradable products, low-water methods and a hybrid van. IGL Coatings certified installer with 600+ five-star reviews. The mailing address is for postal correspondence only.",
+  description: "Eco-friendly mobile car valeting and detailing in West London. We come to your home or workplace, using biodegradable products, low-water methods and a hybrid van. IGL Coatings certified installer with 600+ five-star reviews.",
   url: `${SITE.url}/`,
   logo: `${SITE.url}/images/logo.png`,
   image: `${SITE.url}/assets/img/eco-band.webp`,
   email: SITE.email,
   telephone: PRIMARY_PHONE.tel,
+  priceRange: "£40–£699",
   address: {
     "@type": "PostalAddress",
-    name: "Postal correspondence only",
-    streetAddress: "87 West Row",
     addressLocality: "London",
-    postalCode: "W10 5AX",
+    addressRegion: "West London",
     addressCountry: "GB",
   },
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      opens: "07:00",
+      closes: "20:00",
+    },
+  ],
   foundingDate: "2019",
   founder: { "@type": "Person", name: SITE.founder },
   areaServed: [
@@ -57,6 +71,11 @@ export const businessSchema = {
     "https://www.checkatrade.com/trades/ecoverdevaletingdetailing",
     "https://www.facebook.com/profile.php?id=61579096980560",
     "https://instagram.com/ecoverdevaletingservice/",
+    "https://www.tiktok.com/@ecoverdevaletingservice",
+    "https://www.youtube.com/@ecoverdevaletingservice",
+    "https://www.linkedin.com/company/ecoverde-valeting-services/",
+    "https://uk.pinterest.com/EcoVerdePro247/",
+    "https://x.com/eCoVerdeValet",
   ],
   hasOfferCatalog: {
     "@type": "OfferCatalog",
