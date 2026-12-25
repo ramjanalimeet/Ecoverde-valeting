@@ -55,8 +55,8 @@ export const REVIEWS = {
   total: "600+",
   rating: "5.0",
   breakdown: [
-    { source: "Google", count: 374 },
-    { source: "Checkatrade", count: 109 },
+    { source: "Google", count: "370+" },
+    { source: "Checkatrade", count: "110+" },
     { source: "Bark", count: 40 },
     { source: "Trustindex", count: 40 },
     { source: "Facebook", count: 22 },
@@ -338,7 +338,7 @@ export const SERVICES: ServiceCard[] = [
   },
   {
     title: "Machine Polishing & Paint Protection",
-    price: "From £189",
+    price: "From £310",
     category: "Paintwork",
     description:
       "Single or multi-stage machine polish to lift swirls and restore gloss — finished with wax, sealant or ceramic to lock in the shine.",
