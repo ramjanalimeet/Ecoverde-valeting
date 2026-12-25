@@ -63,18 +63,34 @@ const fixRetiredLinks = (html: string) => html.replace(RETIRED_HREF, (_, path: s
 
 /** Small hand-made additions to cloned pages, kept here so a live-site re-sync doesn't lose them. */
 const STEAM_LINK = '<a href="/steam-cleaning">steam cleaning</a>';
+const LEASE_HREF = 'href="/car-lease-return-valet-in-london"';
+const LEASE_STEP4 = (q: string) => [
+  // "Step 4: Enjoy the Results" on the area pages that share the old live template
+  `preparing for a lease return, you${q}ll enjoy a vehicle that looks its very best — with no stress or hassle on your end.`,
+  `preparing for a lease return, you${q}ll enjoy a vehicle that looks its very best — with no stress or hassle on your end. Handing a lease car back? See our <a ${LEASE_HREF}>lease return valet</a>.`,
+] as [string, string];
 const PAGE_PATCHES: Record<string, [string, string][]> = {
-  // Internal links to /steam-cleaning from the two bases and Kingston (anchor text "steam cleaning").
+  // Internal links to /steam-cleaning from the two bases and Kingston (anchor text "steam cleaning"), and to the
+  // lease return page from Chiswick, Ealing, Hammersmith, Brentford and Ladbroke Grove (December 2026 brief).
   "car-valeting-brentford": [
     [
       "all delivered to your home, workplace, or car park:</p>",
-      `all delivered to your home, workplace, or car park. For engine bays and chemical-free interiors, see our ${STEAM_LINK} service.</p>`,
+      `all delivered to your home, workplace, or car park. For engine bays and chemical-free interiors, see our ${STEAM_LINK} service. Handing a lease car back? Book an <a ${LEASE_HREF}>end of lease valet</a>.</p>`,
     ],
   ],
   "ladbroke-grove-w10": [
     [
       "covers steam sanitisation, upholstery and odour removal in more depth.</p>",
       `covers steam sanitisation, upholstery and odour removal in more depth. For engine bays and chemical-free interiors, see our ${STEAM_LINK} service.</p>`,
+    ],
+    LEASE_STEP4("'"),
+  ],
+  chiswick: [["no stress or hassle on your end..</p>", "no stress or hassle on your end.</p>"], LEASE_STEP4("’")],
+  ealing: [["no stress or hassle on your end..</p>", "no stress or hassle on your end.</p>"], LEASE_STEP4("’")],
+  "mobile-car-valeting-hammersmith": [
+    [
+      `Also available in Hammersmith: <a ${LEASE_HREF}>lease return valets</a>, <a href="/ultimate-pre-sale-valet-in-london">pre-sale valets</a>, <a href="/used-car-valet-london">used car valets</a> and <a href="/monthly-car-valeting-service">monthly maintenance plans</a>.</p>`,
+      `Also available in Hammersmith: <a href="/ultimate-pre-sale-valet-in-london">pre-sale valets</a>, <a href="/used-car-valet-london">used car valets</a> and <a href="/monthly-car-valeting-service">monthly maintenance plans</a>. Handing a lease car back? Book a <a ${LEASE_HREF}>lease return valet</a>.</p>`,
     ],
   ],
   "mobile-car-valeting-kingston": [
@@ -106,17 +122,39 @@ const wrapTables = (html: string) =>
     inBox ? m : `<div class="tbl-scroll">${table}</div>`,
   );
 
+/**
+ * FAQPage schema built from the FAQ accordion that is on the page (<details class="faq">), so every question
+ * and answer in the schema matches the visible text word for word. Used on the pages listed here instead of
+ * the FAQPage schema stored with the page.
+ */
+const FAQ_FROM_HTML = new Set(["car-lease-return-valet-in-london", "valeting-service"]);
+const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', "#39": "'", apos: "'", nbsp: " ", rsquo: "’", lsquo: "‘", ndash: "–", mdash: "—", pound: "£" };
+const plainText = (h: string) =>
+  h
+    .replace(/<[^>]+>/g, "")
+    .replace(/&(#?\w+);/g, (m, e: string) => ENTITIES[e] ?? m)
+    .replace(/\s+/g, " ")
+    .trim();
+function faqJsonLd(html: string): string | undefined {
+  const qa = [...html.matchAll(/<details class="faq[^"]*">\s*<summary>([\s\S]*?)<\/summary>\s*<div class="ans">([\s\S]*?)<\/div>\s*<\/details>/g)].map(
+    (m) => ({ "@type": "Question", name: plainText(m[1]), acceptedAnswer: { "@type": "Answer", text: plainText(m[2]) } }),
+  );
+  return qa.length ? JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: qa }) : undefined;
+}
+function withFaqFromHtml(slug: string, jsonLd: string[], html: string): string[] {
+  if (!FAQ_FROM_HTML.has(slug)) return jsonLd;
+  const faq = faqJsonLd(html);
+  const rest = jsonLd.filter((j) => JSON.parse(j)["@type"] !== "FAQPage");
+  return faq ? [...rest, faq] : rest;
+}
+
 const PAGES = Object.fromEntries(
   Object.entries({ ...(pages as Record<string, ClonePage>), ...OWN_PAGES })
     .filter(([slug]) => !RETIRED_SLUGS.has(slug))
-    .map(([slug, p]) => [
-    slug,
-    {
-      ...p,
-      html: wrapTables(addInternalLinks(fixHeadingOrder(enhanceBlogHtml(slug, patchPage(slug, fixRetiredLinks(fixUsedCarLead(p.html))))), slug)),
-      jsonLd: enhanceBlogJsonLd(slug, p.jsonLd, p.html, p.description),
-    },
-  ]),
+    .map(([slug, p]) => {
+      const html = wrapTables(addInternalLinks(fixHeadingOrder(enhanceBlogHtml(slug, patchPage(slug, fixRetiredLinks(fixUsedCarLead(p.html))))), slug));
+      return [slug, { ...p, html, jsonLd: withFaqFromHtml(slug, enhanceBlogJsonLd(slug, p.jsonLd, p.html, p.description), html) }];
+    }),
 );
 
 /** Slug without leading slash; "" is the homepage. */

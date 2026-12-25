@@ -35,3 +35,28 @@
 
 # Journal index: straight to /blog in one hop (Next.js alone would first 308 the slash away)
 /journal/  /blog  301
+
+# Old links from Google Business Profile posts and the previous site (Search Console, December 2026).
+# Keep in step with RETIRED_URLS in src/data/live-urls.ts. Anything else with a trailing slash, a capital
+# letter or a "/utm_source=…" segment is sent to its clean URL by src/middleware.ts, also in one 301.
+/book-mobile-car-valeting  /contact  301
+/book-mobile-car-valeting/  /contact  301
+/mobile-car-wash-2  /mobile-car-wash  301
+/mobile-car-wash-2/  /mobile-car-wash  301
+/transform-your-workday  /valeting-service  301
+/transform-your-workday/  /valeting-service  301
+/pricing  /car-valet-cost-guide  301
+/pricing/  /car-valet-cost-guide  301
+/paint-car-repair  /bodywork-paint-respraying-london  301
+/paint-car-repair/  /bodywork-paint-respraying-london  301
+/winter-car-care-essential-tips-to-prepare-your-vehicle-for-harsh-conditions  /winter-car-care-road-salt  301
+/winter-car-care-essential-tips-to-prepare-your-vehicle-for-harsh-conditions/  /winter-car-care-road-salt  301
+/car-ceramic-coating-and-detailing-benefits  /role-of-ceramic-coating  301
+/car-ceramic-coating-and-detailing-benefits/  /role-of-ceramic-coating  301
+
+# Old Brentford area page → the one in the menu
+/brentford-tw8-mobile-car-valeting  /car-valeting-brentford  301
+/brentford-tw8-mobile-car-valeting/  /car-valeting-brentford  301
+
+# Lease return page: trailing-slash form (indexed separately in Search Console)
+/car-lease-return-valet-in-london/  /car-lease-return-valet-in-london  301

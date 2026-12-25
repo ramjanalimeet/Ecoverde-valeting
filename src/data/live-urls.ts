@@ -89,6 +89,16 @@ export const RETIRED_URLS: Record<string, string> = {
   "/vehicle-steam-cleaning": "/steam-cleaning",
   "/interior-steam-clean": "/steam-cleaning",
   "/interior-deep-clean-valet": "/car-interior-deep-clean-west-london",
+  // Old links from Google Business Profile posts and the previous site (Search Console, December 2026)
+  "/book-mobile-car-valeting": "/contact",
+  "/mobile-car-wash-2": "/mobile-car-wash",
+  "/transform-your-workday": "/valeting-service",
+  "/pricing": "/car-valet-cost-guide",
+  "/paint-car-repair": "/bodywork-paint-respraying-london",
+  "/winter-car-care-essential-tips-to-prepare-your-vehicle-for-harsh-conditions": "/winter-car-care-road-salt",
+  "/car-ceramic-coating-and-detailing-benefits": "/role-of-ceramic-coating",
+  // Old Brentford area page; /car-valeting-brentford is the one in the menu
+  "/brentford-tw8-mobile-car-valeting": "/car-valeting-brentford",
 };
 
 /** Old paths from the previous build of this app → live URL (permanent redirects). */
@@ -113,3 +123,13 @@ export const LEGACY_REDIRECTS: { source: string; destination: string }[] = [
   { source: "/index.php", destination: "/" },
   { source: "/index.html", destination: "/" },
 ];
+
+/**
+ * Every exact redirect above, plus the next.config.ts ones, as one lookup for src/middleware.ts. The middleware
+ * tidies a URL (lowercase, no trailing slash, no stray "/utm_source=…" segment) and then looks the tidy path up
+ * here, so a messy old link reaches its final page in a single 301 rather than a chain.
+ */
+export const REDIRECT_MAP: Record<string, string> = Object.fromEntries([
+  ["/dashboard", "/login"],
+  ...LEGACY_REDIRECTS.map((r) => [r.source, r.destination]),
+]);
