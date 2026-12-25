@@ -696,6 +696,8 @@
 .lv .svc-row-faq{padding-top:4px}
 .lv .svc-faq-h{font-family:var(--display);font-weight:500;font-size:1.18rem;color:var(--forest);margin:0 0 16px}
 .lv .svc-faq-list{display:flex;flex-direction:column;gap:11px}
+.lv .svc-faq-more{margin:14px 0 0;font-size:.95rem}
+.lv .svc-faq-more a{color:var(--forest);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .lv .svc-row-faq .faq{background:#fff}
 @media(max-width:880px){.lv .svc-row{grid-template-columns:1fr;gap:24px;padding:30px 0}}
 .lv .price-row .pr-name{font-weight:600;color:var(--forest)}

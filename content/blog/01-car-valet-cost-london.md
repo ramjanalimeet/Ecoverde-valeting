@@ -47,7 +47,7 @@ We are a fully mobile, eco-friendly service across West London, so we come to yo
 | [Extreme full plus valet](/services/valeting-service) | From £239 | Up to 4 hours |
 | [Interior deep clean & steam](/services/interior-deep-clean) | From £189 | Depends on condition |
 | [Used car fresh-start valet](/services/used-car-valet) | From £189 | 2–4 hours |
-| [Paint correction](/services/paint-correction) | From £189 | Single or multi-stage |
+| [Paint correction](/services/paint-correction) | From £310 | Single or multi-stage |
 | [Ceramic coating](/services/ceramic-coating) | From £289 | Includes prep and polish |
 | [Lease return valet](/services/lease-return-valet) | From £289 | Book 1–3 days before handback |
 

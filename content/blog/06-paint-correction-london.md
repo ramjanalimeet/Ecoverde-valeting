@@ -37,7 +37,7 @@ Dark colours show defects most, so they often need at least a two-stage correcti
 
 Price depends on the size of the car, the paint condition and how many stages are needed. Published UK quotes for a two-stage correction run into the hundreds of pounds, and full multi-stage work on a large or neglected car costs more ([Detailed Image](https://www.detailedimage.com/Ask-a-Pro/how-much-should-paint-correction-cost/)).
 
-At Ecoverde, [paint correction starts from £189](/services/paint-correction) for a single-stage machine polish. We inspect the paint first and give you a fixed quote before any polishing starts.
+At Ecoverde, [paint correction starts from £310](/services/paint-correction) for a single-stage machine polish. We inspect the paint first and give you a fixed quote before any polishing starts.
 
 > **Tip:** paint correction removes a tiny amount of clear coat. A good detailer uses the least aggressive method that works — and tells you when a scratch is too deep to polish safely.
 
@@ -78,4 +78,4 @@ Yes. We carry everything we need and work at your home or office across West Lon
 It is the ideal time. The paint is perfectly clean and corrected, so the coating bonds well and protects the finish you have just paid for.
 
 ### How much is paint correction at Ecoverde?
-From £189 for a single-stage machine polish. Multi-stage work is quoted after a paint inspection.
+From £310 for a single-stage machine polish. Multi-stage work is quoted after a paint inspection.

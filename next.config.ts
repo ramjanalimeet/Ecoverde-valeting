@@ -9,6 +9,9 @@ const nextConfig: NextConfig = {
     unoptimized: true,
   },
   poweredByHeader: false,
+  // Trailing slashes are removed with a single 301 in src/middleware.ts (straight to the final page for old
+  // URLs), instead of Next.js's own 308 to the slashless path.
+  skipTrailingSlashRedirect: true,
   // The dashboard now lives at /login — keep old links (incl. notification emails) working.
   async redirects() {
     return [
