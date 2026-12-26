@@ -28,7 +28,7 @@ We work across W8, W11, W14 and SW7 from our [Ladbroke Grove (W10) base](/areas/
 | [Supercar detailing](/services/supercar-detailing) | Multi-stage, paint-safe detail, wheels, aero and interior | From £289 |
 | [Classic car detailing](/services/classic-car-detailing) | Gentle care for original paint, chrome and leather | Free tailored quote |
 | [Paint correction](/services/paint-correction) | Machine polishing to remove swirls and restore gloss | From £310 |
-| [Ceramic coating](/services/ceramic-coating) | Long-term gloss and protection | From £289 |
+| [Ceramic coating](/services/ceramic-coating) | Long-term gloss and protection | From £399 |
 | [Leather & upholstery](/services/leather-upholstery) | Clean, condition and protect leather and Alcantara | Free tailored quote |
 | [Soft-top cleaning & proofing](/services/soft-top-cleaning) | Deep clean, re-colour and reproof fabric roofs | From £189 |
 

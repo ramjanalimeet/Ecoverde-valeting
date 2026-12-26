@@ -43,7 +43,7 @@ We are a fully mobile, eco-friendly service across West London, so we come to yo
 | [Interior deep clean & steam](/services/interior-deep-clean) | From £189 | Depends on condition |
 | [Used car fresh-start valet](/services/used-car-valet) | From £189 | 2–4 hours |
 | [Paint correction](/services/paint-correction) | From £189 | Single or multi-stage |
-| [Ceramic coating](/services/ceramic-coating) | From £289 | Includes prep and polish |
+| [Ceramic coating](/services/ceramic-coating) | From £399 | Includes prep and polish |
 | [Lease return valet](/services/lease-return-valet) | From £289 | Book 1–3 days before handback |
 
 Why do we sit above the cheapest quotes you will find? Because every valet includes steam sanitisation of the interior, biodegradable and solvent-free products, a hand finish and our electric, generator-free setup — no noise, no fumes and no run-off on your street.
@@ -108,7 +108,7 @@ At Ecoverde we work from an **electric van with no generator**, so there is no e
 | [Interior deep clean & steam](/services/interior-deep-clean) | Stains, smells, pet hair, allergies | From £189 |
 | [Lease return valet](/services/lease-return-valet) | Avoiding end-of-lease charges | From £289 |
 | [Paint correction](/services/paint-correction) | Swirls, haze and light scratches | From £189 |
-| [Ceramic coating](/services/ceramic-coating) | Long-term gloss and protection | From £289 |
+| [Ceramic coating](/services/ceramic-coating) | Long-term gloss and protection | From £399 |
 
 Not sure which you need? Send a photo and we will recommend the right level — it is often less than people expect.
 
@@ -372,7 +372,7 @@ There is no single price, because the coating itself is only part of the job. UK
 | Coating product | Durability and layers vary |
 | Extras | Wheels, glass, trim and interior coatings |
 
-At Ecoverde, [ceramic coating starts from £289](/services/ceramic-coating) and includes the decontamination wash, clay, enhancement polish and panel wipe. If your paint needs more correction we will show you under detailing lights and quote it before we start.
+At Ecoverde, [ceramic coating starts from £399](/services/ceramic-coating) and includes the decontamination wash, clay, enhancement polish and panel wipe. If your paint needs more correction we will show you under detailing lights and quote it before we start.
 
 > **Tip:** ask any detailer what prep is included. A "cheap" coating with no decontamination or polish will not bond well and will not last.
 
@@ -415,7 +415,7 @@ Coatings need time to cure before the first wash — the exact period depends on
 Often, yes. New cars still pick up swirls in transit and at the dealer, so a light enhancement polish before coating gives the best result.
 
 ### How much does ceramic coating cost at Ecoverde?
-From £289, including prep and polish. Send photos for a tailored quote based on your car''s size and paint condition.', '/images/ceramic-coating-water-beading-red-paint.webp', 'published', '2026-10-24T09:00:00.000Z', '2026-10-24T09:00:00.000Z', '2026-10-24T09:00:00.000Z') ON CONFLICT(slug) DO NOTHING;
+From £399, including prep and polish. Send photos for a tailored quote based on your car''s size and paint condition.', '/images/ceramic-coating-water-beading-red-paint.webp', 'published', '2026-10-24T09:00:00.000Z', '2026-10-24T09:00:00.000Z', '2026-10-24T09:00:00.000Z') ON CONFLICT(slug) DO NOTHING;
 
 INSERT INTO posts (slug, title, excerpt, body, cover, status, created_at, updated_at, published_at) VALUES ('paint-correction-london-swirl-mark-removal', 'Paint Correction London: Swirl Mark Removal Guide', 'What causes swirl marks, how single and multi-stage paint correction works, what it costs in London and how to keep paint swirl-free.', 'Look at your car in direct sunlight. If the paint is covered in fine circular scratches that look like a spider''s web, those are **swirl marks** — and almost every car in London has them. The fix is **paint correction**: carefully machine polishing the clear coat until the defects are gone and the gloss comes back.
 
@@ -594,7 +594,7 @@ We cover all of W4 from our nearby [Brentford (TW8) base](/areas/brentford), so 
 | [Deluxe full valet](/services/valeting-service) | A complete inside-and-out reset | From £189 |
 | [Lease return valet](/services/lease-return-valet) | Avoid end-of-lease charges | From £289 |
 | [Interior deep clean & steam](/services/interior-deep-clean) | Family cars, pet hair, allergies | From £189 |
-| [Ceramic coating](/services/ceramic-coating) | Protects cars parked outdoors under trees | From £289 |
+| [Ceramic coating](/services/ceramic-coating) | Protects cars parked outdoors under trees | From £399 |
 | [Soft-top cleaning & proofing](/services/soft-top-cleaning) | Convertibles parked on the street | From £189 |
 
 ## Parking and access tips for a valet in W4
@@ -732,8 +732,8 @@ We work across W8, W11, W14 and SW7 from our [Ladbroke Grove (W10) base](/areas/
 |---|---|---|
 | [Supercar detailing](/services/supercar-detailing) | Multi-stage, paint-safe detail, wheels, aero and interior | From £289 |
 | [Classic car detailing](/services/classic-car-detailing) | Gentle care for original paint, chrome and leather | Free tailored quote |
-| [Paint correction](/services/paint-correction) | Machine polishing to remove swirls and restore gloss | From £189 |
-| [Ceramic coating](/services/ceramic-coating) | Long-term gloss and protection | From £289 |
+| [Paint correction](/services/paint-correction) | Machine polishing to remove swirls and restore gloss | From £310 |
+| [Ceramic coating](/services/ceramic-coating) | Long-term gloss and protection | From £399 |
 | [Leather & upholstery](/services/leather-upholstery) | Clean, condition and protect leather and Alcantara | Free tailored quote |
 | [Soft-top cleaning & proofing](/services/soft-top-cleaning) | Deep clean, re-colour and reproof fabric roofs | From £189 |
 

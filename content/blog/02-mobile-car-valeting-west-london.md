@@ -27,7 +27,7 @@ At Ecoverde we work from an **hybrid van with no generator**, so there is no eng
 | [Interior deep clean & steam](/services/interior-deep-clean) | Stains, smells, pet hair, allergies | From £189 |
 | [Lease return valet](/services/lease-return-valet) | Avoiding end-of-lease charges | From £289 |
 | [Paint correction](/services/paint-correction) | Swirls, haze and light scratches | From £310 |
-| [Ceramic coating](/services/ceramic-coating) | Long-term gloss and protection | From £289 |
+| [Ceramic coating](/services/ceramic-coating) | Long-term gloss and protection | From £399 |
 
 Not sure which you need? Send a photo and we will recommend the right level — it is often less than people expect.
 

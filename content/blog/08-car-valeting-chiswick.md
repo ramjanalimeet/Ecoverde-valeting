@@ -27,7 +27,7 @@ We cover all of W4 from our nearby [Brentford (TW8) base](/areas/brentford), so 
 | [Deluxe full valet](/services/valeting-service) | A complete inside-and-out reset | From £189 |
 | [Lease return valet](/services/lease-return-valet) | Avoid end-of-lease charges | From £289 |
 | [Interior deep clean & steam](/services/interior-deep-clean) | Family cars, pet hair, allergies | From £189 |
-| [Ceramic coating](/services/ceramic-coating) | Protects cars parked outdoors under trees | From £289 |
+| [Ceramic coating](/services/ceramic-coating) | Protects cars parked outdoors under trees | From £399 |
 | [Soft-top cleaning & proofing](/services/soft-top-cleaning) | Convertibles parked on the street | From £189 |
 
 ## Parking and access tips for a valet in W4
