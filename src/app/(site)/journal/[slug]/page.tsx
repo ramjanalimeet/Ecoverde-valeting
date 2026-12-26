@@ -9,7 +9,8 @@ import { PHOTOS, altFor } from "@/data/images";
 import { PRIMARY_PHONE, SITE, localisePhones, locationPhone, quoteHref } from "@/data/site";
 import { getDB, type Post } from "@/lib/db";
 import { RichText, analyse } from "@/lib/richtext";
-import { journalRelated, journalService } from "@/lib/blog";
+import { journalRelated, journalSeo, journalService } from "@/lib/blog";
+import FAQ_SCHEMA from "@/data/faq-schema.json";
 
 export const dynamic = "force-dynamic";
 
@@ -27,9 +28,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const post = await getPost((await params).slug);
   if (!post) return { title: "Article not found", robots: { index: false } };
   const image = post.cover || PHOTOS.heroBmw.src;
+  const seo = journalSeo(post.slug);
   return {
     // Keep titles within ~60 characters for search results
-    title: { absolute: post.title.length <= 48 ? `${post.title} | Ecoverde` : post.title },
+    title: { absolute: seo.title ?? (post.title.length <= 48 ? `${post.title} | Ecoverde` : post.title) },
     description: post.excerpt ?? undefined,
     alternates: { canonical: `/journal/${post.slug}` },
     openGraph: {
@@ -39,7 +41,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       publishedTime: post.published_at ?? undefined,
       modifiedTime: post.updated_at,
       authors: [SITE.founder],
-      images: [{ url: image, alt: altFor(image, post.title) }],
+      images: [{ url: image, alt: seo.coverAlt ?? altFor(image, post.title) }],
     },
     twitter: { card: "summary_large_image" },
   };
@@ -100,7 +102,10 @@ export default async function JournalPost({ params }: { params: Promise<{ slug: 
       ],
     },
   ];
-  if (faqs.length)
+  // FAQ schema supplied word for word for a post (src/data/faq-schema.json) wins over the one read from the body.
+  const givenFaq = (FAQ_SCHEMA as Record<string, Record<string, unknown>>)[`journal/${post.slug}`];
+  if (givenFaq) jsonLd.push(givenFaq);
+  else if (faqs.length)
     jsonLd.push({
       "@context": "https://schema.org",
       "@type": "FAQPage",
@@ -132,7 +137,7 @@ export default async function JournalPost({ params }: { params: Promise<{ slug: 
           <div className="container">
             <figure className="article__cover">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={cover} alt={altFor(cover, post.title)} fetchPriority="high" />
+              <img src={cover} alt={journalSeo(post.slug).coverAlt ?? altFor(cover, post.title)} fetchPriority="high" />
             </figure>
           </div>
         )}

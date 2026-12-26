@@ -54,14 +54,8 @@ export function whatsappLink(message = "Hi Ecoverde, I'd like a free quote for m
 export const REVIEWS = {
   total: "600+",
   rating: "5.0",
-  breakdown: [
-    { source: "Google", count: "370+" },
-    { source: "Checkatrade", count: "110+" },
-    { source: "Bark", count: 40 },
-    { source: "Trustindex", count: 40 },
-    { source: "Facebook", count: 22 },
-    { source: "Yell", count: 14 },
-  ],
+  /** Platforms only: review counts are shown as one total ("600+"), never per platform. */
+  platforms: ["Google", "Checkatrade", "Bark", "Trustindex", "Facebook", "Yell"],
 };
 
 export type MenuService = { label: string; slug: string };
@@ -110,7 +104,7 @@ export const SERVICE_GROUPS: { title: string; category: string; items: MenuServi
     category: "valeting-service",
     items: [
       { label: "Lease Return Valet", slug: "lease-return-valet" },
-      { label: "Pre-Sale Valet", slug: "pre-sale-valet" },
+      { label: "Pre-Sale Valet & Detailing", slug: "pre-sale-valet" },
       { label: "Used Car Valet", slug: "used-car-valet" },
       { label: "Maintenance Packages", slug: "maintenance-packages" },
       { label: "Gift Vouchers", slug: "gift-vouchers" },

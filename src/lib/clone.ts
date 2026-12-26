@@ -4,6 +4,7 @@ import { QUALITY_CHECKLIST_PAGE } from "@/content/quality-checklist";
 import { STEAM_CLEANING_PAGE } from "@/content/steam-cleaning";
 import { INTERIOR_DEEP_CLEAN_PAGE } from "@/content/interior-deep-clean";
 import { RETIRED_URLS } from "@/data/live-urls";
+import FAQ_SCHEMA from "@/data/faq-schema.json";
 import { addInternalLinks } from "@/lib/internal-links";
 import { enhanceBlogHtml, enhanceBlogJsonLd } from "@/lib/blog";
 
@@ -123,11 +124,14 @@ const wrapTables = (html: string) =>
   );
 
 /**
+ * FAQPage schema written for a page (src/data/faq-schema.json, keyed by slug) replaces any stored with it.
+ * The questions and answers in it are shown on the page word for word.
+ *
  * FAQPage schema built from the FAQ accordion that is on the page (<details class="faq">), so every question
  * and answer in the schema matches the visible text word for word. Used on the pages listed here instead of
  * the FAQPage schema stored with the page.
  */
-const FAQ_FROM_HTML = new Set(["car-lease-return-valet-in-london", "valeting-service"]);
+const FAQ_FROM_HTML = new Set(["car-lease-return-valet-in-london"]);
 const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', "#39": "'", apos: "'", nbsp: " ", rsquo: "’", lsquo: "‘", ndash: "–", mdash: "—", pound: "£" };
 const plainText = (h: string) =>
   h
@@ -144,8 +148,9 @@ function faqJsonLd(html: string): string | undefined {
   return qa.length ? JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: qa }) : undefined;
 }
 function withFaqFromHtml(slug: string, jsonLd: string[], html: string): string[] {
-  if (!FAQ_FROM_HTML.has(slug)) return jsonLd;
-  const faq = faqJsonLd(html);
+  const given = (FAQ_SCHEMA as Record<string, object>)[slug];
+  if (!given && !FAQ_FROM_HTML.has(slug)) return jsonLd;
+  const faq = given ? JSON.stringify(given) : faqJsonLd(html);
   const rest = jsonLd.filter((j) => JSON.parse(j)["@type"] !== "FAQPage");
   return faq ? [...rest, faq] : rest;
 }
