@@ -5,7 +5,7 @@ const offers = [
   ["Deluxe Full Valet", 189, "/valeting-service"],
   ["Extreme Full Plus Valet", 239, "/valeting-service"],
   ["Lease Return Valet", 289, "/car-lease-return-valet-in-london"],
-  ["Pre-Sale Valet", 289, "/ultimate-pre-sale-valet-in-london"],
+  ["Pre-Sale Valet & Detailing", 289, "/ultimate-pre-sale-valet-in-london"],
   ["Supercar Detailing", 289, "/supercar-detailing"],
   ["Classic Car Detailing", 289, "/classic-car-detailing"],
   ["Mould and Odour Removal", 189, "/car-interior-mould-removal"],
@@ -32,7 +32,7 @@ export const businessSchema = {
   image: `${SITE.url}/assets/img/eco-band.webp`,
   email: SITE.email,
   telephone: PRIMARY_PHONE.tel,
-  priceRange: "£40–£699",
+  priceRange: "£45–£699",
   address: {
     "@type": "PostalAddress",
     addressLocality: "London",

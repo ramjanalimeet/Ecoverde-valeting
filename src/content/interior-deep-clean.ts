@@ -1,47 +1,31 @@
 import type { ClonePage } from "@/lib/clone";
 import schema from "./schema/interior-deep-clean.json";
-import { BASE, bookBand, btn, faqSection, hero, picture, section, type Faq } from "./service-page-parts";
+import FAQ_SCHEMA from "@/data/faq-schema.json";
+import { BASE, bookBand, btn, esc, faqSection, hero, picture, section, type Faq } from "./service-page-parts";
 
 /**
  * /car-interior-deep-clean-west-london — rewrite (December 2026 brief "Interior Deep Clean Page - Ecoverde").
  * Replaces the cloned ~8,000-word page: this entry overrides the one in clone/pages.json (see OWN_PAGES in
  * src/lib/clone.ts), so a live-site re-sync can't bring the old copy or its old Service/FAQPage schema back.
  * Title, meta, canonical, Open Graph and JSON-LD are from the brief's <head>; the copy is its <main>, unchanged.
- * The FAQ answers must match the FAQPage text in ./schema/interior-deep-clean.json word for word.
+ * Title, meta, H1, opening, prices, FAQ and the two sections after "What's included": "Ecoverde website update"
+ * (25 December 2026), section 3. The FAQ is built from this page's block in src/data/faq-schema.json, which is
+ * also its FAQPage schema (see src/lib/clone.ts), so the two match word for word.
  */
 
-export const INTERIOR_DEEP_CLEAN_UPDATED = "2026-12-13";
+export const INTERIOR_DEEP_CLEAN_UPDATED = "2026-12-26";
 
 const URL = `${BASE}/car-interior-deep-clean-west-london`;
-const TITLE = "Car Interior Deep Clean West London | From £189 | Ecoverde";
+const TITLE = "Car Interior Deep Clean & Steam London | Ecoverde";
 const DESCRIPTION =
-  "Car interior deep clean in West London from £189. Seats, carpets, leather and trim cleaned at your home or work by Ecoverde. 600+ five-star reviews.";
+  "Interior car cleaning at your home or work in West London. Seats, carpets, leather and pet hair, cleaned with steam. From £189. Get a free quote.";
 
-const FAQ: Faq[] = [
-  {
-    q: "How much is a car interior deep clean?",
-    a: "Our interior deep clean starts from £189. The final price depends on the size and condition of the car. Send us a photo on WhatsApp for a free quote.",
-  },
-  { q: "How long does an interior deep clean take?", a: "Usually 2 to 4 hours, depending on the size of the car and how dirty it is." },
-  { q: "Can you get dog hair out of seats and carpets?", a: "Yes. Pet hair removal is part of the interior deep clean." },
-  {
-    q: "Do you shampoo car seats?",
-    a: "Yes. Fabric seats are shampooed and steam cleaned, and embedded dirt is extracted. It's all included in the deep clean, from £189.",
-  },
-  {
-    q: "Can you remove smoke or bad smells?",
-    a: 'Yes. Steam cleaning and odour treatment deal with most smells from food, pets and smoke. For mould or strong damp smells we recommend our <a href="/car-interior-mould-removal">mould and odour removal treatment</a>. Send us a few details for a quote.',
-  },
-  {
-    q: "Are your products safe for leather and Alcantara?",
-    a: "Yes. We check the material first and choose eco-friendly products to suit it. Leather is cleaned and then conditioned.",
-  },
-  {
-    q: "Do you come to me?",
-    a: "Yes. We're fully mobile and come to your home or workplace across West London, seven days a week, 7am to 8pm.",
-  },
-  { q: "How often should I get an interior deep clean?", a: "Every 3 to 6 months for most cars. More often if you have children or pets." },
-];
+/** Links added to answers; the text stays exactly as in the schema. */
+const FAQ_LINKS: Record<string, string> = { "car mould and odour removal": "/car-interior-mould-removal" };
+const FAQ: Faq[] = FAQ_SCHEMA["car-interior-deep-clean-west-london"].mainEntity.map((x) => ({
+  q: x.name,
+  a: Object.entries(FAQ_LINKS).reduce((t, [ph, href]) => t.replace(ph, `<a href="${href}">${ph}</a>`), esc(x.acceptedAnswer.text)),
+}));
 
 const html = [
   hero({
@@ -50,7 +34,7 @@ const html = [
     eyebrow: "Interior Deep Clean · West London",
     h1: "Car Interior Deep Clean in West London",
     intro:
-      "<strong>A proper top-to-bottom clean of your car's interior, done at your home or workplace. From £189.</strong> We clean the seats, carpets, leather, dashboard and all the hidden corners, using eco-friendly products and steam instead of harsh chemicals.",
+      "Our interior deep clean is a full, careful clean of everything inside your car: seats, carpets, leather, trim, vents, glass and boot. We come to your home or workplace in West London with steam, shampoo and biodegradable products. Prices start from £189, and most cars take two to four hours.",
     trust: ["<b>★</b> 600+ five-star reviews", "From £189", "Usually 2–4 hours", "We come to you, 7 days a week", "Eco-friendly products"],
     actions: btn.quote("Get a free quote") + btn.whatsapp("WhatsApp a photo"),
   }),
@@ -79,6 +63,20 @@ const html = [
     { paper: true, id: "included" },
   ),
 
+  section(`<h2>Professional interior car cleaning, done by hand</h2>
+<p>A quick vacuum only lifts what is on the surface. Our interior car cleaning goes further. We shampoo and steam fabric seats, and pull dirt out of carpets and mats. Leather is cleaned and then conditioned.</p>
+<p>We also clean the places most people notice but few cleaners reach: seat runners, belt slots, cup holders, door pockets and air vents. If you like things done properly, this is the service for you.</p>
+
+<h2>Who our interior deep clean is for</h2>
+<ul>
+  <li><strong>Families:</strong> crumbs under child seats, spilt drinks and muddy footwells.</li>
+  <li><strong>Dog owners:</strong> hair woven into carpet and boot lining. Read more about <a href="/pet-hair-removal-car">removing pet hair from a car</a>.</li>
+  <li><strong>People with allergies:</strong> a deep clean lifts dust, hair and dirt from fabric and vents. It can't promise an allergen-free car, but it does leave far less behind.</li>
+  <li><strong>SUV and seven-seater owners:</strong> every row, plus the boot.</li>
+  <li><strong>Luxury and classic car owners:</strong> we check leather, Alcantara and older trim before using anything on it.</li>
+  <li><strong>Busy professionals:</strong> we work while you work.</li>
+</ul>`),
+
   section(`<h2>How your deep clean works</h2>
 <ol>
   <li><strong>Get a quote.</strong> Send us your car, postcode and a photo or two. We'll reply with a clear price.</li>
@@ -102,28 +100,20 @@ const html = [
 </ul>`),
 
   section(
-    `<h2>Price and timing</h2>
+    `<h2>Interior deep clean prices</h2>
 <div class="sp-table"><table>
-  <thead><tr><th>Service</th><th>Price</th><th>Time</th></tr></thead>
+  <thead><tr><th>Service</th><th>Small (hatchback)</th><th>Medium (saloon)</th><th>Large (SUV)</th></tr></thead>
   <tbody>
-    <tr><td>Car interior deep clean</td><td>From £189</td><td>Usually 2–4 hours</td></tr>
-    <tr><td>Mould and odour removal (add-on or on its own)</td><td>From £189</td><td>Ask for a quote</td></tr>
+    <tr><td>Interior Deep Clean</td><td>£189</td><td>£239</td><td>£310</td></tr>
+    <tr><td><a href="/car-interior-mould-removal">Mould &amp; Odour Removal</a></td><td>£189</td><td>£239</td><td>£310</td></tr>
+    <tr><td><a href="/car-leather-upholstery-detailing">Leather &amp; Upholstery</a></td><td>£95</td><td>£129</td><td>£189</td></tr>
   </tbody>
 </table></div>
-<p>The final price depends on the size and condition of your car. Send us a photo and we'll give you a clear, fixed price before we start. No surprises.</p>`,
+<p>These are starting prices. Send us a few photos and we'll confirm yours before we start.</p>`,
     { paper: true, id: "price" },
   ),
 
-  section(`<h2>Who books an interior deep clean?</h2>
-<ul>
-  <li><strong>Pet owners</strong> – dog hair, muddy paws and that doggy smell, gone.</li>
-  <li><strong>Families</strong> – crumbs, spilt drinks, sticky seats and car sickness.</li>
-  <li><strong>People with allergies</strong> – dust and allergens lifted out of fabric, with no strong chemical smells left behind.</li>
-  <li><strong>Used car buyers</strong> – a fresh, clean start in a car that's new to you.</li>
-  <li><strong>Busy professionals</strong> – we clean the car while you work, at home or in the office car park.</li>
-</ul>
-
-<h2>Eco-friendly cleaning, with steam</h2>
+  section(`<h2>Eco-friendly cleaning, with steam</h2>
 <p>We use biodegradable products and very little water. Steam does a lot of the hard work, lifting dirt and helping to sanitise surfaces without harsh chemicals. Want to know more? Read about our <a href="/steam-cleaning">car steam cleaning</a>.</p>`),
 
   section(
@@ -184,8 +174,8 @@ export const INTERIOR_DEEP_CLEAN_PAGE: ClonePage = {
   canonical: URL,
   og: {
     type: "website",
-    title: "Car Interior Deep Clean West London | Ecoverde",
-    description: "A full interior deep clean at your home or workplace. From £189. Brentford TW8, Ladbroke Grove W10 and across West London.",
+    title: TITLE,
+    description: DESCRIPTION,
     url: URL,
     image: `${BASE}/assets/img/og-cover.jpg`,
     site_name: "Ecoverde Valeting & Detailing",

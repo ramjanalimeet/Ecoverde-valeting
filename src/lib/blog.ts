@@ -62,14 +62,26 @@ const ARTICLES: Record<string, GuideMeta> = {
 };
 
 /** Journal posts (database, seeded from content/blog/*.md). Keep in step with those files. */
-const JOURNAL: (GuideMeta & { slug: string; title: string; excerpt: string; cover: string; date: string; cat: string; area?: string[] })[] = [
+const JOURNAL: (GuideMeta & {
+  slug: string;
+  title: string;
+  excerpt: string;
+  cover: string;
+  date: string;
+  cat: string;
+  area?: string[];
+  /** Title tag, when it should differ from the post's H1. */
+  seoTitle?: string;
+  /** Alt text for this post's main photo, when the photo's usual alt doesn't fit the post. */
+  coverAlt?: string;
+})[] = [
+  { slug: "should-i-valet-my-car-before-selling", title: "Should I valet my car before selling it?", seoTitle: "Should I Valet My Car Before Selling It? | Ecoverde", excerpt: "Selling your car? When a valet is worth paying for, when a simple clean will do, and what to fix first. Honest advice from a West London valeter.", cover: "/images/hero-green-bmw-valeted-west-london-1440.webp", coverAlt: "Freshly valeted car ready to be photographed for sale in West London", date: "2026-12-26", cat: "Valeting", topics: ["sale", "valeting"], service: "/ultimate-pre-sale-valet-in-london" },
   { slug: "how-much-does-a-car-valet-cost-in-london", title: "How Much Does a Car Valet Cost in London? (2026 Prices)", excerpt: "What car valeting really costs in London in 2026 — mini valet, full valet, deep clean and detailing prices, what changes the price, and how to get a quote.", cover: "/images/hand-wash-mini-full-valet.webp", date: "2026-11-10", cat: "Valeting", topics: ["cost", "valeting"], service: "/valeting-service" },
   { slug: "mobile-car-valeting-west-london-guide", title: "Mobile Car Valeting in West London: 2026 Guide", excerpt: "How mobile car valeting works in West London — services, areas covered, what happens on the day, prices and how to choose a valeter you can trust.", cover: "/images/bmw-i3-snow-foam-ecoverde-van.webp", date: "2026-11-06", cat: "Valeting", topics: ["valeting", "choosing", "local"], service: "/valeting-service" },
   { slug: "mini-valet-vs-full-valet", title: "Mini Valet vs Full Valet: Which Does Your Car Need?", excerpt: "Mini valet vs full valet compared — what each includes, how long they take, typical UK prices and which one your car actually needs.", cover: "/images/menu-valeting-clean-car-interior.webp", date: "2026-11-02", cat: "Valeting", topics: ["valeting", "cost"], service: "/valeting-service" },
   { slug: "end-of-lease-car-valet-avoid-charges", title: "End of Lease Car Valet: Avoid Return Charges (2026)", excerpt: "Returning a lease car? How fair wear and tear works, what inspectors check, a handback checklist and how a lease return valet avoids charges.", cover: "/images/snow-foam-valet-brentford.webp", date: "2026-10-29", cat: "Valeting", topics: ["lease", "sale", "valeting"], service: "/car-lease-return-valet-in-london" },
   { slug: "ceramic-coating-london-cost-guide", title: "Ceramic Coating London: Cost, Lifespan & Is It Worth It?", excerpt: "Ceramic coating in London explained — how it works, how long it lasts, what drives the cost, ceramic vs wax vs sealant and how to make it last.", cover: "/images/ceramic-coating-water-beading-red-paint.webp", date: "2026-10-24", cat: "Detailing", topics: ["ceramic", "paint", "cost"], service: "/car-ceramic-coating" },
   { slug: "paint-correction-london-swirl-mark-removal", title: "Paint Correction London: Swirl Mark Removal Guide", excerpt: "What causes swirl marks, how single and multi-stage paint correction works, what it costs in London and how to keep paint swirl-free.", cover: "/images/machine-polish-paint-correction-red-car.webp", date: "2026-10-19", cat: "Detailing", topics: ["paint"], service: "/paint-correction-london" },
-  { slug: "how-to-remove-mould-from-car-interior", title: "Mould in Your Car? How to Remove It and Stop It Returning", excerpt: "Why mould grows in cars, the health risks, what you can do yourself, how professional steam and ozone treatment works and how to stop it returning.", cover: "/images/mould-car-interior-before-cleaning.webp", date: "2026-10-14", cat: "Valeting", topics: ["mould", "interior"], service: "/car-interior-mould-removal" },
   { slug: "car-valeting-chiswick-w4", title: "Car Valeting Chiswick (W4): Mobile Valets at Your Door", excerpt: "Mobile car valeting in Chiswick W4 — services, street parking tips, prices and how to book an eco-friendly valet at home or work.", cover: "/images/john-muriel-founder-ecoverde-van.webp", date: "2026-10-09", cat: "Local", topics: ["valeting", "local"], service: "/valeting-service", area: ["/chiswick"] },
   { slug: "mobile-car-wash-ealing-eco-friendly", title: "Mobile Car Wash Ealing: Eco-Friendly Washes at Home", excerpt: "Eco-friendly mobile car wash in Ealing — water use compared, our four wash packages and how to book a wash at home, at work or on the street.", cover: "/images/snow-foam-pre-wash-cta.webp", date: "2026-10-03", cat: "Local", topics: ["wash", "eco", "local"], service: "/mobile-car-wash", area: ["/ealing"] },
   { slug: "car-detailing-kensington-notting-hill", title: "Car Detailing in Kensington & Notting Hill", excerpt: "Mobile car detailing in Kensington, Notting Hill and Holland Park — supercar and classic care, paint correction, ceramic coating and soft-top proofing.", cover: "/images/porsche-taycan-valet-at-home.webp", date: "2026-09-26", cat: "Local", topics: ["detailing", "classic", "local"], service: "/car-detailing", area: ["/mobile-car-valeting-kensington", "/mobile-car-valeting-notting-hill", "/car-valeting-holland-park", "/south-kensington"] },
@@ -369,6 +381,12 @@ export const journalRelated = (slug: string) =>
     image: /<img[^>]*\ssrc="([^"]+)"/.exec(g.card)?.[1] ?? "",
     excerpt: text(/<p>([\s\S]*?)<\/p>/.exec(g.card)?.[1] ?? "").replace(/&amp;/g, "&").replace(/&#39;|&rsquo;/g, "’"),
   }));
+
+/** Title tag and main-photo alt overrides for a Journal post. */
+export const journalSeo = (slug: string) => {
+  const j = JOURNAL.find((x) => x.slug === slug);
+  return { title: j?.seoTitle, coverAlt: j?.coverAlt };
+};
 
 /** The service page a Journal post supports. */
 export const journalService = (slug: string) => {

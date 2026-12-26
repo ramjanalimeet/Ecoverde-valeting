@@ -1008,3 +1008,9 @@
 .lv .service-answer h3 { margin: 0 0 0.35rem; font-size: 1.05rem; }
 .lv .service-answer p { margin: 0; }
 .service-review-date { margin: 1rem auto; width: min(90%, 72rem); color: #49605a; font-size: 0.875rem; }
+/* Valeting page: package notes under the price table, and narrow text sections */
+.lv .pkg-notes p{margin:0 0 12px;line-height:1.6}
+.lv .pkg-notes a{color:var(--emerald);font-weight:600}
+.lv .prose-narrow{max-width:860px}
+.lv .prose-narrow .feat-list a,.lv #maintenance-packages a{color:var(--emerald);font-weight:600}
+.lv .inc-col .inc-note{margin:12px 0 0;font-size:.9rem;color:var(--ink-soft)}

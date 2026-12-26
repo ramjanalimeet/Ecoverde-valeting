@@ -1,0 +1,663 @@
+{
+  "car-valet-cost-guide": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "url": "https://ecoverdevaleting.co.uk/car-valet-cost-guide",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How much is a full car valet?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Our Deluxe Full Valet is £189 for a small car, £209 for a medium car and £239 for a large SUV. The Extreme Full Plus Valet, for cars that need more work, starts from £239."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much does it cost to valet an SUV?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For a large SUV, a Mini Valet is £149, a Deluxe Full Valet is £239 and an Interior Deep Clean is £310."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much is an interior-only valet?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "An Interior Deep Clean starts from £189. It covers seats, carpets, trim, vents, glass and the boot, and usually takes two to four hours."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does pet hair cost extra?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Pet hair removal is part of our Interior Deep Clean. If the hair is very heavy, send us a photo first so we can allow enough time and confirm your price."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you charge more to come to me?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "We are a mobile service, so coming to your home or workplace across West London is how we normally work. We confirm the full price before we start."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How often should a car be valeted?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For most family cars, a deep clean every three to six months works well. If you have children or dogs, you may want it more often."
+        }
+      }
+    ]
+  },
+  "mobile-car-valeting-wimbledon": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "url": "https://ecoverdevaleting.co.uk/mobile-car-valeting-wimbledon",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How much is car valeting in Wimbledon?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A Mini Valet starts from £109, and a Deluxe Full Valet or Interior Deep Clean from £189. The final price depends on your car's size and condition."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you valet luxury and classic cars in Wimbledon?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Supercar and classic car detailing starts from £289. We use careful hand methods and check the paint, leather and trim before we begin."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can you valet my car on the street?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Usually, yes. Tell us where the car is parked and about any permit rules when you book, so we can plan the visit."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need to supply water?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. We bring our own water, products and tools."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can you get dog hair out of my car?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Pet hair removal is part of our Interior Deep Clean, including seats, carpets and the boot."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which Wimbledon postcodes do you cover?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "We cover SW19 and SW20, including Wimbledon Village, Wimbledon Park, Southfields and Raynes Park. We also cover nearby parts of SW15 and SW18."
+        }
+      }
+    ]
+  },
+  "car-interior-deep-clean-west-london": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "url": "https://ecoverdevaleting.co.uk/car-interior-deep-clean-west-london",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How much is a car interior deep clean?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It starts from £189 for a small car, £239 for a medium car and £310 for a large SUV. We confirm the price from photos before we begin."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How long does an interior deep clean take?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Usually two to four hours, depending on the size and condition of the car."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you shampoo and steam car seats?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Fabric seats are shampooed, steamed and extracted. They may feel slightly damp for a few hours afterwards."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can you get dog hair out of seats and carpets?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Pet hair removal is part of the deep clean, including the boot."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is an interior deep clean good for people with allergies?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It lifts dust, pet hair and dirt that build up in fabric and vents. We can't promise to remove every allergen. Tell us about any product sensitivities before we visit."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are your products safe for leather and Alcantara?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "We check the material first and choose a product to suit it. Leather is cleaned and then conditioned."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can you remove mould or a damp smell?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, as a separate treatment from £189. See car mould and odour removal."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I bring my car to you?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. If we can't clean your car at home, you can bring it to us in Brentford, TW8 0JH, by appointment."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How often should I have an interior deep clean?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Every three to six months suits most cars. Choose more often if you have children or pets."
+        }
+      }
+    ]
+  },
+  "car-ceramic-coating": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "url": "https://ecoverdevaleting.co.uk/car-ceramic-coating",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How much does ceramic coating cost in London?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Our packages start from £399 for Entry, £499 for Enhanced and £699 for Premium. The final price depends on your car's size and paint condition."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How long does ceramic coating last?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A professional coating usually lasts two to five years. It depends on the product, how often you drive and how the car is washed."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can you apply ceramic coating at my home?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, in dry, still summer weather. In winter we need to work inside your own garage."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Will ceramic coating stop scratches and stone chips?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. It helps against sun, salt, sap and bird droppings, but not stone chips or poor washing. Paint protection film is the option for chips."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can you coat a car with swirl marks?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, but the marks should be polished out first. A coating seals in whatever is underneath."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you coat new cars?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. New cars often suit our Entry package, as long as the paint is in good condition."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I use an automatic car wash afterwards?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "We advise against it. Use pH-neutral shampoo, two buckets and a clean mitt instead."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What if I want protection in winter?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "We can apply a wax or spray sealant all year. It lasts around three to six months."
+        }
+      }
+    ]
+  },
+  "role-of-ceramic-coating": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "url": "https://ecoverdevaleting.co.uk/role-of-ceramic-coating",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is ceramic coating for cars?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It is a liquid that bonds to the paint and cures into a thin, hard layer. Water and dirt slide off more easily, and the paint is better protected from sun, salt and bird droppings."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is ceramic coating worth it on a new car?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Often, yes. New paint usually needs less preparation, and the coating helps to keep it looking fresh for longer."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is ceramic coating better than wax?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It lasts much longer. Wax or spray sealant lasts around three to six months, while a professional coating usually lasts two to five years. Wax costs less and can be applied all year."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does ceramic coating stop scratches?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Careless washing can still mark the paint, and stones can still chip it."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you wash a ceramic-coated car?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Use pH-neutral shampoo, two buckets and a clean mitt, then dry with a soft towel. Don't wash it for the first seven days."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much does ceramic coating cost?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Our coatings start from £399. See the packages and prices."
+        }
+      }
+    ]
+  },
+  "car-interior-mould-removal": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "url": "https://ecoverdevaleting.co.uk/car-interior-mould-removal",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How much does car mould removal cost?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It starts from £189 for a small car, £239 for a medium car and £310 for a large SUV. We confirm the price from photos before we start."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How long does car mould removal take?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Most treatments take two to four hours. Very wet cars take longer, because carpets may need lifting and drying."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Will the mould come back?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It can if the car is still letting in water. That's why we look for the source first and tell you if it needs a garage."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you come to my home?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. We work across West London, seven days a week, 7am to 8pm."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is ozone treatment?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It's a finishing step for stubborn smells, used after cleaning. We air the cabin fully before you drive the car."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can you remove smoke, milk and pet smells too?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. We clean the source and use enzyme products that break the smell down, rather than covering it with fragrance."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Will my carpets need replacing?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Rarely. It's usually only needed when the padding under the carpet has broken down after being wet for a long time."
+        }
+      }
+    ]
+  },
+  "how-to-remove-mould-and-damp-smell-from-your-car": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "url": "https://ecoverdevaleting.co.uk/how-to-remove-mould-and-damp-smell-from-your-car",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is mould in a car dangerous?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Mould spores can trigger allergy symptoms and make asthma worse in some people. Clear it promptly, and speak to your GP or pharmacist if you're worried about symptoms."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I use bleach on car mould?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Bleach can damage fabric, trim and carpet colour, and the fumes are harmful in a small space."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does mould keep coming back in my car?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Water is probably still getting in, or the padding under the carpet is still wet. Check door seals, sunroof drains and the boot."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does baking soda remove the smell?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It can help with a light smell. Leave an open tub in the car overnight. It won't fix damp carpets or treat mould."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I stop mould in a car I don't use much?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Make sure it's fully dry before you store it. Air it on dry days, run the air conditioning now and then, and use a moisture-absorbing bag."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much does professional car mould removal cost?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Our service starts from £189 for a small car, £239 for a medium car and £310 for a large SUV."
+        }
+      }
+    ]
+  },
+  "mobile-car-detailing-richmond": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "url": "https://ecoverdevaleting.co.uk/mobile-car-detailing-richmond",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How much is car detailing in Richmond?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Supercar and classic car detailing starts from £289, and paint correction from £310. The final price depends on the size of your car and the condition of its paint."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you detail classic cars and supercars in Richmond?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. We check the paint, leather and trim first, then choose gentle hand methods to suit the car."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can you remove tree sap from my car?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. We treat the sap before washing. If it has already etched the paint, polishing may be needed, and we'll tell you before we start."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can you apply ceramic coating at my home?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, in dry, still summer weather. In winter we need to work inside your own garage."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which parts of Richmond do you cover?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "We cover TW9 and TW10, including Richmond Green, Richmond Hill and the roads around Richmond Park. We also visit Kew, Sheen, Barnes and Twickenham."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need to be at home?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Not always. If we can get to the car at the agreed time, you can carry on with your day."
+        }
+      }
+    ]
+  },
+  "valeting-service": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "url": "https://ecoverdevaleting.co.uk/valeting-service",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is mobile valeting?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It's a professional car clean, inside, outside or both, done where your car is parked. We bring the products, tools, water and power to you."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much does mobile valeting cost?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A Mini Valet starts from £109, a Deluxe Full Valet from £189 and an Extreme Full Plus Valet from £239. The price depends on your car's size and condition."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What's the difference between a Mini and a Deluxe Full Valet?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A Mini Valet is a basic spruce-up that takes one to two hours. A Deluxe is far more thorough. It takes around three hours or more and adds a hand polish, wax, engine bay clean and dressed trims."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need to provide water or electricity?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. We bring both."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you clean the inside of the wheels?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "We clean the wheel faces as standard. Inner barrels can be added if you ask when you book."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How often should I book a full valet?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Every two to three months suits most cars. Some customers choose a monthly package instead."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Where do you work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "We work across West London and nearby areas, seven days a week, 7am to 8pm. If we can't clean your car at home, you can bring it to us in Brentford, TW8 0JH, by appointment."
+        }
+      }
+    ]
+  },
+  "ultimate-pre-sale-valet-in-london": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "url": "https://ecoverdevaleting.co.uk/ultimate-pre-sale-valet-in-london",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How much is a pre-sale valet?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It starts from £289 for a small car, £329 for a medium car and £360 for a large SUV."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does the Pre-Sale Valet include paint correction?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It includes buffing out light marks on the panels where they show. It doesn't include machine polishing the whole car, which is a separate package from £310."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can you remove deep scratches?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Not as part of this valet. Deep scratches may need filling and respraying at a bodyshop, which we quote separately."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can you repair kerbed alloys before I sell?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Light kerb rash can often be improved by sanding and a part respray. It depends on the type of wheel and its colour, so we quote for it separately."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Will a valet help me sell my car for more?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A clean, well-presented car makes a better first impression, but nobody can promise a higher price. We focus on making yours look its best."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Should I have the car valeted before taking photos?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Have it valeted first, then take photos in soft daylight against a plain background."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How is this different from a Deluxe Full Valet?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The Pre-Sale Valet adds panel-by-panel buffing of light marks and spray-on ceramic protection. If you're part exchanging, a Deluxe Full Valet from £189 may be enough."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you come to me?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. We work at homes and workplaces across West London, seven days a week, 7am to 8pm. We bring our own water, power and products."
+        }
+      }
+    ]
+  },
+  "journal/should-i-valet-my-car-before-selling": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "url": "https://ecoverdevaleting.co.uk/journal/should-i-valet-my-car-before-selling",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Should I valet my car before part exchange?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A good clean is worth doing. A full pre-sale valet often isn't, because dealers usually price against trade values."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Should I clean my car before selling to an online car buyer?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, but a simple, thorough clean is normally enough. It lets you describe the condition fairly."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How long does a pre-sale valet take?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Usually three to five hours, depending on the size and condition of the car."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Should I repair scratches before selling my car?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Light marks are often worth buffing out. For deeper damage, get a repair price first, then decide if it's worth it for your car."
+        }
+      }
+    ]
+  }
+}

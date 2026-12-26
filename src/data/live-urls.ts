@@ -89,6 +89,8 @@ export const RETIRED_URLS: Record<string, string> = {
   "/vehicle-steam-cleaning": "/steam-cleaning",
   "/interior-steam-clean": "/steam-cleaning",
   "/interior-deep-clean-valet": "/car-interior-deep-clean-west-london",
+  // Old Journal mould post, merged into the mould guide (December 2026 brief)
+  "/journal/how-to-remove-mould-from-car-interior": "/how-to-remove-mould-and-damp-smell-from-your-car",
   // Old links from Google Business Profile posts and the previous site (Search Console, December 2026)
   "/book-mobile-car-valeting": "/contact",
   "/mobile-car-wash-2": "/mobile-car-wash",
