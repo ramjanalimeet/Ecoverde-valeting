@@ -17,8 +17,8 @@ const offers = [
 /**
  * The one business block, on the homepage only (src/app/(site)/page.tsx). Other pages point to it by @id
  * (WebSite publisher, Service provider, the Brentford and Ladbroke Grove parentOrganization).
- * The street address is left out on purpose (mobile service; the West Row address is postal only), and
- * there is no review or rating markup.
+ * The address is the Brentford base, the same as on /car-valeting-brentford and matching PRIMARY_PHONE
+ * (the West Row address is postal only, so it is not used here). There is no review or rating markup.
  */
 export const businessSchema = {
   "@context": "https://schema.org",
@@ -35,8 +35,10 @@ export const businessSchema = {
   priceRange: "£45–£699",
   address: {
     "@type": "PostalAddress",
-    addressLocality: "London",
-    addressRegion: "West London",
+    streetAddress: "3 Wilkes Road",
+    addressLocality: "Brentford",
+    addressRegion: "London",
+    postalCode: "TW8 0JH",
     addressCountry: "GB",
   },
   openingHoursSpecification: [
