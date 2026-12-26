@@ -48,7 +48,7 @@ We are a fully mobile, eco-friendly service across West London, so we come to yo
 | [Interior deep clean & steam](/services/interior-deep-clean) | From £189 | Depends on condition |
 | [Used car fresh-start valet](/services/used-car-valet) | From £189 | 2–4 hours |
 | [Paint correction](/services/paint-correction) | From £310 | Single or multi-stage |
-| [Ceramic coating](/services/ceramic-coating) | From £289 | Includes prep and polish |
+| [Ceramic coating](/services/ceramic-coating) | From £399 | Includes prep and polish |
 | [Lease return valet](/services/lease-return-valet) | From £289 | Book 1–3 days before handback |
 
 Why do we sit above the cheapest quotes you will find? Because every valet includes steam sanitisation of the interior, biodegradable and solvent-free products, a hand finish and our hybrid van and generator-free setup — no noise, no fumes and no run-off on your street.

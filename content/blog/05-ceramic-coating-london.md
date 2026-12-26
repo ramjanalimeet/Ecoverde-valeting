@@ -47,7 +47,7 @@ There is no single price, because the coating itself is only part of the job. UK
 | Coating product | Durability and layers vary |
 | Extras | Wheels, glass, trim and interior coatings |
 
-At Ecoverde, [ceramic coating starts from £289](/services/ceramic-coating) and includes the decontamination wash, clay, enhancement polish and panel wipe. If your paint needs more correction we will show you under detailing lights and quote it before we start.
+At Ecoverde, [ceramic coating starts from £399](/services/ceramic-coating) and includes the decontamination wash, clay, enhancement polish and panel wipe. If your paint needs more correction we will show you under detailing lights and quote it before we start.
 
 > **Tip:** ask any detailer what prep is included. A "cheap" coating with no decontamination or polish will not bond well and will not last.
 
@@ -90,4 +90,4 @@ Coatings need time to cure before the first wash — the exact period depends on
 Often, yes. New cars still pick up swirls in transit and at the dealer, so a light enhancement polish before coating gives the best result.
 
 ### How much does ceramic coating cost at Ecoverde?
-From £289, including prep and polish. Send photos for a tailored quote based on your car's size and paint condition.
+From £399, including prep and polish. Send photos for a tailored quote based on your car's size and paint condition.
