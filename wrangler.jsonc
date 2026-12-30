@@ -25,7 +25,7 @@
       // Bookings, blog posts, email log and settings for the /dashboard
       "binding": "DB",
       "database_name": "ecoverde-db",
-      "database_id": "d1f32605-47d1-4b22-8de0-389a9d9da888",
+      "database_id": "f4630fd4-756d-4792-827d-7357a41adb7f",
       "migrations_dir": "migrations"
     }
   ],
