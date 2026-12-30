@@ -1,5 +1,5 @@
 import pages from "@/content/clone/pages.json";
-import { LIVE_AREA_URLS } from "@/data/live-urls";
+import { LIVE_AREA_URLS, RETIRED_URLS } from "@/data/live-urls";
 import { SITE } from "@/data/site";
 
 /**
@@ -7,7 +7,7 @@ import { SITE } from "@/data/site";
  *  - add a table of contents to long articles,
  *  - end each article with its most relevant service and three related guides,
  *  - give every service and location page a "Helpful guides" block (links into the blog),
- *  - list the Journal posts (database, /journal/…) on the /blog index with the other guides,
+ *  - list the Journal posts (database, /journal/…) on the /blog index with the other guides (withJournalPosts),
  *  - fill gaps in the article schema (description, author/publisher URLs, FAQPage).
  */
 
@@ -150,8 +150,9 @@ const INDEX_CARDS = new Map(
   ]),
 );
 
-const journalCard = (j: (typeof JOURNAL)[number]) =>
-  `<a class="blog-card" href="/journal/${j.slug}"><span class="bc-img"><img src="${j.cover}" alt="${esc(j.title)}" loading="lazy" width="800" height="500"></span>` +
+type JournalCard = { slug: string; title: string; excerpt: string; cover: string; date: string; cat: string };
+const journalCard = (j: JournalCard) =>
+  `<a class="blog-card" href="/journal/${j.slug}"><span class="bc-img"><img src="${esc(j.cover)}" alt="${esc(j.title)}" loading="lazy" width="800" height="500"></span>` +
   `<span class="bc-body"><span class="bc-meta"><span class="cat">${j.cat}</span><span class="date">${longDate(j.date)}</span></span>` +
   `<h2>${esc(j.title)}</h2><p>${esc(j.excerpt)}</p><span class="bc-more">Read article →</span></span></a>`;
 
@@ -285,8 +286,14 @@ function blogIndex(html: string): string {
   html = html.replace('<section class="page-hero">', '<section class="page-hero blog-index-hero">');
   if (WHATSAPP_BTN && !html.includes("wa.me/"))
     html = html.replace(/(<section class="imgband cta-band-img" id="quote-cta">[\s\S]*?Call 07495 400369<\/a>)/, `$1${WHATSAPP_BTN}`);
+  return blogGrid(html, GUIDES);
+}
+
+/** Fills the index with these guides, newest first, under the topic filter (replacing any already there). */
+function blogGrid(html: string, guides: Pick<Guide, "date" | "card">[]): string {
+  html = html.replace(/<div class="blog-filter"[\s\S]*?<\/div>\n/, "");
   return html.replace(/(<div class="blog-grid">)([\s\S]*?)(\n  <\/div>\n<\/div><\/section>)/, (_, open: string, _inner: string, close: string) => {
-    const all = [...GUIDES].sort((a, b) => b.date.localeCompare(a.date));
+    const all = [...guides].sort((a, b) => b.date.localeCompare(a.date));
     // Each card is tagged with its topic, for the filter buttons (handled in CloneEnhancer.tsx)
     const cards = all.map((g) => {
       const cat = /<span class="cat">([^<]+)<\/span>/.exec(g.card)?.[1] ?? "";
@@ -303,6 +310,25 @@ function blogIndex(html: string): string {
       `</div>\n`;
     return filter + open + "\n" + cards.map((c) => c.card).join("\n") + close;
   });
+}
+
+export type PublishedPost = { slug: string; title: string; excerpt: string | null; cover: string | null; published_at: string };
+
+/**
+ * The /blog index with the Journal posts as they are in the database now, so a post published, edited or
+ * unpublished in the dashboard shows (or goes) straight away. JOURNAL above only supplies the topic label;
+ * posts not listed there are labelled "Journal".
+ */
+export function withJournalPosts(html: string, posts: PublishedPost[]): string {
+  const live = posts
+    .filter((p) => !(`/journal/${p.slug}` in RETIRED_URLS))
+    .map((p) => {
+      const date = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London" }).format(new Date(p.published_at)); // yyyy-mm-dd
+      const cat = JOURNAL.find((j) => j.slug === p.slug)?.cat ?? "Journal";
+      const cover = p.cover || "/images/hero-green-bmw-valeted-west-london-1440.webp";
+      return { date, card: journalCard({ slug: p.slug, title: p.title, excerpt: p.excerpt ?? "", cover, date, cat }) };
+    });
+  return blogGrid(html, [...GUIDES.filter((g) => !g.href.startsWith("/journal/")), ...live]);
 }
 
 /** Page-level enhancements, applied to every cloned page before internal linking. */

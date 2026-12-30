@@ -372,7 +372,7 @@ export const SOCIAL: { label: string; icon: "facebook" | "instagram" | "x" | "yo
   { label: "X (Twitter)", icon: "x", href: "https://x.com/ecoverdevalet" },
   { label: "YouTube", icon: "youtube", href: "https://www.youtube.com/@ecoverdevaletingservice" },
   { label: "LinkedIn", icon: "linkedin", href: "https://www.linkedin.com/company/ecoverde-valeting-services/" },
-  { label: "TikTok", icon: "tiktok", href: "https://www.tiktok.com/@ecoverdevaleting" },
+  { label: "TikTok", icon: "tiktok", href: "https://www.tiktok.com/@ecoverdevaletingservice" },
 ]
 
 export const WHY = [

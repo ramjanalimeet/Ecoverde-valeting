@@ -72,6 +72,8 @@ export const businessSchema = {
     "https://maps.google.com/maps?cid=8099284669386707780",
     "https://www.checkatrade.com/trades/ecoverdevaletingdetailing",
     "https://www.facebook.com/profile.php?id=61579096980560",
+    // Second Facebook page (Ladbroke Grove base), the one the footer links to
+    "https://www.facebook.com/EcoverdeValetingServices",
     "https://instagram.com/ecoverdevaletingservice/",
     "https://www.tiktok.com/@ecoverdevaletingservice",
     "https://www.youtube.com/@ecoverdevaletingservice",

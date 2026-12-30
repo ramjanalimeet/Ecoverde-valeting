@@ -8,7 +8,8 @@ import { localisePhones, locationPhone } from "@/data/site";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return CLONE_SLUGS.filter(Boolean).map((slug) => ({ slug }));
+  // "" is the homepage; /blog has its own route (it reads the published posts from the database)
+  return CLONE_SLUGS.filter((slug) => slug && slug !== "blog").map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
