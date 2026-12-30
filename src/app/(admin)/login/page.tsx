@@ -22,7 +22,7 @@ export default async function LoginOrOverview() {
            SUM(CASE WHEN created_at >= ? THEN 1 ELSE 0 END) AS week,
            SUM(CASE WHEN status = 'new' THEN 1 ELSE 0 END) AS fresh,
            SUM(CASE WHEN status = 'completed' THEN 1 ELSE 0 END) AS done
-         FROM bookings`
+         FROM bookings WHERE status != 'cancelled'`
       )
       .bind(weekAgo)
       .first<{ total: number; week: number | null; fresh: number | null; done: number | null }>(),

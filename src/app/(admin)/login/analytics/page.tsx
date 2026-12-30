@@ -42,8 +42,9 @@ export default async function Analytics({ searchParams }: { searchParams: Promis
   const bucketSql =
     bucket === "day" ? "substr(ts, 1, 10)" : bucket === "week" ? "strftime('%Y-%W', ts)" : "substr(ts, 1, 7)";
 
+  // Requests marked as spam (status 'cancelled') are left out of every figure except the pipeline, which lists them.
   const [byService, wa, totals, traffic, avgVisit, newVisitors, series, pages, sources, statuses] = await Promise.all([
-    db.prepare("SELECT service, COUNT(*) AS n FROM bookings WHERE created_at >= ? GROUP BY service").bind(sinceIso).all<{ service: string; n: number }>(),
+    db.prepare("SELECT service, COUNT(*) AS n FROM bookings WHERE created_at >= ? AND status != 'cancelled' GROUP BY service").bind(sinceIso).all<{ service: string; n: number }>(),
     db.prepare("SELECT COUNT(DISTINCT vid) AS n FROM events WHERE type = 'wa' AND ts >= ?").bind(sinceIso).first<{ n: number }>(),
     db
       .prepare(
@@ -51,7 +52,7 @@ export default async function Analytics({ searchParams }: { searchParams: Promis
            SUM(CASE WHEN created_at >= ? THEN 1 ELSE 0 END) AS month,
            SUM(CASE WHEN created_at >= ? THEN 1 ELSE 0 END) AS week,
            SUM(CASE WHEN status = 'completed' THEN 1 ELSE 0 END) AS done
-         FROM bookings`
+         FROM bookings WHERE status != 'cancelled'`
       )
       .bind(monthStart.toISOString(), weekAgo)
       .first<{ total: number; month: number | null; week: number | null; done: number | null }>(),
@@ -181,8 +182,8 @@ export default async function Analytics({ searchParams }: { searchParams: Promis
       </div>
       <p className="an-note">
         A conservative floor: each of your <strong>{enquiries}</strong> booking-form enquiries valued at the <strong>lowest</strong> price of the
-        service they chose. It shows sales the website likely generated as warm leads — not confirmed revenue. WhatsApp clicks are counted once per
-        visitor.
+        service they chose. It shows sales the website likely generated as warm leads — not confirmed revenue. Requests marked as spam
+        aren&apos;t counted. WhatsApp clicks are counted once per visitor.
       </p>
 
       <h2 className="an-title">From your bookings (live)</h2>

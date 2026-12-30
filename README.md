@@ -78,9 +78,9 @@ sign-in screen; signed in, it is the dashboard, with sections at `/login/booking
 | Bookings | Every quote request with status filters + search; open one to call/WhatsApp, change status (New → Contacted → Quoted → Booked → Completed / Cancelled) and keep private notes |
 | Messages | Customer notes from the form ("Anything else?"), read/unread |
 | Emails | Preview of the review-request email (sent from a booking via "Complete & request review") and a log of sent emails |
-| Blog | Write, publish or unpublish posts — published posts appear on `/journal` |
+| Blog | Write, publish or unpublish posts — published posts appear on `/blog` and at `/journal/<slug>` |
 | Analytics | Date ranges (7 days–1 year): estimated value from enquiries, WhatsApp clicks, enquiries by service, live booking totals, cookieless website traffic (visitors, page views, time on site, new visitors), visitors over time, top pages, sources, pipeline |
-| Settings | Change password |
+| Settings | Notification email address, your name, change password |
 | Support | How-to and troubleshooting |
 
 **Data:** Cloudflare D1 database `ecoverde-db` (binding `DB`, schema in `migrations/`). Every quote request is

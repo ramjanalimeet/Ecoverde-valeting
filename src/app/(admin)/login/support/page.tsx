@@ -17,7 +17,7 @@ export default async function Support() {
             <h3>New requests</h3>
             <p>
               Every quote form submission lands in <strong>Bookings</strong> with status <em>New</em>, and an email is sent to
-              your notification address. Open a request to call or WhatsApp the customer in one tap.
+              your notification address (change it under <strong>Settings</strong>). Open a request to call or WhatsApp the customer in one tap.
             </p>
             <h3>Keeping track</h3>
             <ul>
