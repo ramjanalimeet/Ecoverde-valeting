@@ -239,7 +239,7 @@ export function Logo({ light = false }: { light?: boolean }) {
       <span className="logo__text">
         <span className="logo__name">
           Eco<span>verde</span>
-        </span>
+        </span>{" "}
         <span className="logo__sub">Valeting &amp; Detailing</span>
       </span>
     </span>

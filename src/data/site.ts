@@ -280,7 +280,7 @@ export const SERVICES: ServiceCard[] = [
     price: "From £189",
     category: "Interior",
     description:
-      "Steam sanitisation, stain & odour removal, mould treatment and ozone — a fresh, hygienic, allergy-friendly cabin.",
+      "Steam sanitisation, stain & odour removal and mould treatment — a fresh, hygienic, allergy-friendly cabin.",
     image: "/images/interior-deep-clean-steering-wheel.webp",
     alt: "Valeter cleaning the steering wheel and dashboard during an interior deep clean",
     formValue: "interior-deep-clean",
@@ -324,7 +324,7 @@ export const SERVICES: ServiceCard[] = [
     price: "From £189",
     category: "Interior",
     description:
-      "Mould thrives in damp cabins — we remove it at the source with eco-friendly steam sanitisation, stain treatment and ozone for stubborn, deeply embedded odours.",
+      "Mould thrives in damp cabins — we remove it at the source with eco-friendly steam sanitisation and stain treatment. Ozone for stubborn smells is £50 extra, only when needed.",
     image: "/images/mould-car-interior-before-cleaning.webp",
     alt: "Mould-covered car seats and dashboard before an eco steam clean",
     formValue: "mould-odour-removal",
