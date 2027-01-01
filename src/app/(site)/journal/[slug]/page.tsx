@@ -89,8 +89,8 @@ export default async function JournalPost({ params }: { params: Promise<{ slug: 
       wordCount: words,
       mainEntityOfPage: `${SITE.url}/journal/${post.slug}`,
       isPartOf: { "@type": "Blog", name: "The Ecoverde Journal", url: `${SITE.url}/blog` },
-      author: { "@type": "Person", name: SITE.founder, url: `${SITE.url}/about`, jobTitle: "Founder", worksFor: { "@type": "Organization", name: SITE.legalName } },
-      publisher: { "@type": "Organization", name: SITE.legalName, url: SITE.url, logo: { "@type": "ImageObject", url: `${SITE.url}/assets/img/logo.png` } },
+      author: { "@type": "Person", name: SITE.founder, url: `${SITE.url}/about`, jobTitle: "Founder", worksFor: { "@type": "Organization", name: SITE.name } },
+      publisher: { "@type": "Organization", name: SITE.name, url: SITE.url, logo: { "@type": "ImageObject", url: `${SITE.url}/assets/img/logo.png` } },
     },
     {
       "@context": "https://schema.org",
