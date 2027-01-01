@@ -324,7 +324,7 @@
         "name": "How much does car mould removal cost?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "It starts from £189 for a small car, £239 for a medium car and £310 for a large SUV. We confirm the price from photos before we start."
+          "text": "It starts from £189 for a small car, £239 for a medium car and £310 for a large SUV. Prices may vary, so we assess the car and agree a quote with you before starting any work. Ozone treatment is £50 extra, only if it is needed."
         }
       },
       {
@@ -356,7 +356,7 @@
         "name": "What is ozone treatment?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "It's a finishing step for stubborn smells, used after cleaning. We air the cabin fully before you drive the car."
+          "text": "It's a finishing step for stubborn smells, used after cleaning. It is not included in the mould removal price: it costs £50 extra, and we only suggest it when your car needs it. We air the cabin fully before you drive the car."
         }
       },
       {

@@ -123,7 +123,7 @@ export default function InsuranceCertificate() {
             height={2105}
             loading="lazy"
             decoding="async"
-            alt="Certificate of Public Liability Insurance for EcoVerde Valeting Service: £1m indemnity limit, insurer U K Insurance Limited, valid 10 May 2026 to 09 May 2027"
+            alt="Ecoverde Valeting &amp; Detailing insurance certificate"
           />
         </div>
       </dialog>
