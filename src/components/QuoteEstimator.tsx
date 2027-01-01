@@ -185,7 +185,7 @@ const PACKAGES: Pkg[] = [
     id: "mould",
     cat: "interior",
     name: "Mould & Odour Removal",
-    desc: "Steam sanitisation and anti-fungal treatment to clear damp, mould and smells. Prices may vary, so we agree a quote before starting. Ozone is £50 extra, only if needed.",
+    desc: "Steam cleaning and anti-fungal treatment to clear damp, mould and stubborn smells. Ozone treatment is £50 extra if needed. Prices may vary. John will assess your car and agree a quote with you before starting any work.",
     time: "2–4 hrs",
     img: "/assets/img/opt/mould-removal-480.webp",
     option: "interior-deep-clean-steam",

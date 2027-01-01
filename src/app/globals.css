@@ -4253,6 +4253,9 @@ html.ft-on .wa-fab {
   color: rgba(255, 255, 255, 0.86) !important;
   font-size: 0.9rem;
 }
+.article__body .article__cta p a {
+  color: #fff;
+}
 .article__cta-title {
   margin-bottom: 4px !important;
   font-family: var(--serif);

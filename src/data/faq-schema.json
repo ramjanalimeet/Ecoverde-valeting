@@ -324,7 +324,7 @@
         "name": "How much does car mould removal cost?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "It starts from £189 for a small car, £239 for a medium car and £310 for a large SUV. Prices may vary, so we assess the car and agree a quote with you before starting any work. Ozone treatment is £50 extra, only if it is needed."
+          "text": "Prices start from £189 for a small car, £239 for a medium car and £310 for a large SUV. The final price may vary, as it depends on how bad the mould is. I’ll assess your car, advise on the treatment and agree a quote with you before I start. Ozone treatment is £50 extra if your car needs it."
         }
       },
       {
@@ -356,7 +356,7 @@
         "name": "What is ozone treatment?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "It's a finishing step for stubborn smells, used after cleaning. It is not included in the mould removal price: it costs £50 extra, and we only suggest it when your car needs it. We air the cabin fully before you drive the car."
+          "text": "It's a finishing step for stubborn smells, used after cleaning. We air the cabin fully before you drive the car. It’s £50 extra, and I only advise it when the mould is severe or a smell is still there after the clean."
         }
       },
       {
@@ -373,6 +373,38 @@
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "Rarely. It's usually only needed when the padding under the carpet has broken down after being wet for a long time."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need dehumidifier bags after a mould clean?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No, they’re optional. They’re most useful if your car is parked outside, isn’t driven often or gets misty windows. I suggest 2 bags (£30) for small cars and hatchbacks, or 4 (£55) for bigger cars, SUVs and vans."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Will dehumidifier bags stop mould coming back?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "They help by soaking up moisture in the air inside your car. They can’t kill mould or fix a leak. If water is still getting in, that needs repairing first."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I look after my car after mould removal?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Keep wet things out, air the car on dry days and check the carpets for damp. My aftercare guide explains each step."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "When do you advise ozone treatment and a new air filter?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "When the mould build-up is heavy, or a damp or mouldy smell is still there after the clean. Ozone treatment is £50 extra. I’ll check your car and tell you honestly if it needs either one."
         }
       }
     ]
