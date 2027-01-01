@@ -64,6 +64,17 @@ const PRICES: Record<string, Price> = {
   softtop: { flat: 189 },
 };
 
+/* ---------------------------------------------------------------------------------------------
+   DAMP PROTECTION PACK — optional extra, shown only with Mould & Odour Removal.
+   OFF until John says the bags are in stock: then change PACK_IN_STOCK to true. Nothing else to do.
+   --------------------------------------------------------------------------------------------- */
+const PACK_IN_STOCK: boolean = false;
+const PACKS = [
+  { id: "", label: "No thanks", fits: "", price: 0 },
+  { id: "2", label: "2 reusable dehumidifier bags", fits: "small cars and hatchbacks", price: 30 },
+  { id: "4", label: "4 reusable dehumidifier bags", fits: "bigger cars, SUVs and vans", price: 55 },
+] as const;
+
 /** The price of a package for a car size ("" = not picked yet: the hatchback price, shown as "from"). */
 const priceFor = (id: string, size: SizeId | ""): number | "inspection" | undefined => {
   const p = PRICES[id];
@@ -301,6 +312,8 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
   const [pkgId, setPkgId] = useState("");
   // the package list folds to the chosen card once a package is picked (or preset); "Change" opens it again
   const [pkgOpen, setPkgOpen] = useState(true);
+  // Damp Protection Pack: null = not answered (nothing is pre-ticked)
+  const [packId, setPackId] = useState<string | null>(null);
   const pkgsRef = useRef<HTMLDivElement>(null);
   // a service preselected from a page link that has no package card (e.g. Soft-Top Cleaning): used as the "Not sure" choice
   const [presetPkg, setPresetPkg] = useState<Pkg | null>(null);
@@ -377,7 +390,10 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
     if (n === "inspection") return "Quote on inspection";
     return n === undefined ? "" : `from ${money(n)}`;
   };
-  const price = pkgChosen ? priceOf(pkg) : undefined;
+  const showPack = PACK_IN_STOCK && pkgChosen && pkg.id === "mould";
+  const pack = showPack ? PACKS.find((p) => p.id && p.id === packId) : undefined;
+  const basePrice = pkgChosen ? priceOf(pkg) : undefined;
+  const price = basePrice === undefined ? undefined : basePrice + (pack?.price ?? 0);
   // sizes only matter for packages with a price per size
   const sizeMatters = !pkgChosen || (typeof PRICES[pkg.id] === "object" && !("flat" in (PRICES[pkg.id] as object)));
 
@@ -432,7 +448,8 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
     </label>
   );
 
-  const pkgText = () => `${pkg.name}${pkgChosen && priceText(pkg) ? ` (${priceText(pkg)})` : ""}`;
+  const pkgText = () =>
+    `${pkg.name}${pkgChosen && priceText(pkg) ? ` (${priceText(pkg)})` : ""}${pack && price !== undefined ? ` + ${pack.label} (+${money(pack.price)}), total from ${money(price)}` : ""}`;
   const summary = () =>
     [
       `Package: ${pkgText()}`,
@@ -497,6 +514,7 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
         }
         setD(EMPTY);
         setPhotos([]);
+        setPackId(null);
         return;
       }
       if (data.errors) setErrors(data.errors);
@@ -660,6 +678,26 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
               </button>
             </div>
           )}
+          {showPack && (
+            <div className="qe__pack" role="radiogroup" aria-labelledby={`${uid}-pack`}>
+              <p className="qe__pack-h" id={`${uid}-pack`}>
+                Add a Damp Protection Pack? (optional)
+              </p>
+              {PACKS.map((p) => (
+                <label key={p.id || "none"} className={`qe__pack-opt${packId === p.id ? " is-on" : ""}`}>
+                  <input type="radio" name="pack" checked={packId === p.id} onChange={() => setPackId(p.id)} />
+                  <span>
+                    {p.label}
+                    {p.price ? (
+                      <>
+                        , <b>+{money(p.price)}</b> ({p.fits})
+                      </>
+                    ) : null}
+                  </span>
+                </label>
+              ))}
+            </div>
+          )}
         </fieldset>
 
       </div>
@@ -802,7 +840,7 @@ export default function QuoteEstimator({ preset, nonce, onClose }: { preset?: st
             </>
           ) : (
             <>
-              Send My Free Quote Request{price !== undefined ? <span className="qe__submit-price">· {priceText(pkg)}</span> : null} <ArrowRight width={16} height={16} />
+              Send My Free Quote Request{price !== undefined ? <span className="qe__submit-price">· {pack ? `from ${money(price)}` : priceText(pkg)}</span> : null} <ArrowRight width={16} height={16} />
             </>
           )}
         </button>
