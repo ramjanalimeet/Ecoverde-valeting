@@ -2303,6 +2303,42 @@ textarea:where(:not(.lv *)) {
 .qe__step legend span {
   margin-right: 2px;
 }
+/* Damp Protection Pack (mould package only) */
+.qe__pack {
+  display: grid;
+  gap: 6px;
+  margin-top: 12px;
+}
+.qe__pack-h {
+  margin: 0;
+  color: var(--heading);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.qe__pack-opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #cfe0d6;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--heading);
+  font-size: 0.82rem;
+  line-height: 1.35;
+  cursor: pointer;
+}
+.qe__pack-opt input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--green);
+}
+.qe__pack-opt.is-on {
+  border-color: var(--green-bright);
+  background: #e8f6ee;
+}
 /* 1. sizes */
 .qe__sizes {
   display: grid;
