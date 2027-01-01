@@ -72,7 +72,7 @@ const LEASE_STEP4 = (q: string) => [
 ] as [string, string];
 const PAGE_PATCHES: Record<string, [string, string][]> = {
   // Internal links to /steam-cleaning from the two bases and Kingston (anchor text "steam cleaning"), and to the
-  // lease return page from Chiswick, Ealing, Hammersmith, Brentford and Ladbroke Grove (December 2026 brief).
+  // lease return page from Ealing, Hammersmith, Brentford and Ladbroke Grove (December 2026 brief).
   "car-valeting-brentford": [
     [
       "all delivered to your home, workplace, or car park:</p>",
@@ -86,7 +86,6 @@ const PAGE_PATCHES: Record<string, [string, string][]> = {
     ],
     LEASE_STEP4("'"),
   ],
-  chiswick: [["no stress or hassle on your end..</p>", "no stress or hassle on your end.</p>"], LEASE_STEP4("’")],
   ealing: [["no stress or hassle on your end..</p>", "no stress or hassle on your end.</p>"], LEASE_STEP4("’")],
   "mobile-car-valeting-hammersmith": [
     [
@@ -131,7 +130,7 @@ const wrapTables = (html: string) =>
  * and answer in the schema matches the visible text word for word. Used on the pages listed here instead of
  * the FAQPage schema stored with the page.
  */
-const FAQ_FROM_HTML = new Set(["car-lease-return-valet-in-london"]);
+const FAQ_FROM_HTML = new Set(["car-lease-return-valet-in-london", "chiswick", "mobile-car-wash", "mobile-car-wash-acton"]);
 const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', "#39": "'", apos: "'", nbsp: " ", rsquo: "’", lsquo: "‘", ndash: "–", mdash: "—", pound: "£" };
 const plainText = (h: string) =>
   h

@@ -5,7 +5,9 @@ excerpt: Mobile car valeting in Chiswick W4 — services, street parking tips, p
 cover: /images/john-muriel-founder-ecoverde-van.webp
 published: 2026-10-09T09:00:00.000Z
 ---
-Chiswick is one of our busiest areas. Tree-lined streets, period terraces, riverside flats around Strand-on-the-Green and offices near Chiswick Business Park — plenty of beautiful cars, and very few places to wash them. That is exactly where **mobile car valeting in Chiswick** comes in.
+For the full Chiswick detailing service, see our [Chiswick page](/chiswick).
+
+If you are a busy professional in Chiswick, or you own a luxury car, a supercar or a classic, you want the car looked after properly without losing half a day to it. That is exactly where **mobile car valeting in Chiswick** comes in: paint-safe valeting and detailing where the car is parked, from the tree-lined streets and period terraces to the riverside flats around Strand-on-the-Green and the offices near Chiswick Business Park.
 
 We cover all of W4 from our nearby [Brentford (TW8) base](/areas/brentford), so we are usually just a few minutes away.
 
@@ -67,7 +69,7 @@ Yes. We work on your car where it is parked. We just need safe access around it,
 Our Brentford base is close by, so we can often offer flexible slots, including early mornings and weekends. Get in touch and we will find a time that suits.
 
 ### Do you offer mobile car washes in Chiswick?
-Yes — from a quick exterior wash to a full refresh. See our [mobile car wash packages](/services/mobile-car-wash).
+Yes — an [exterior hand wash](/mobile-car-wash) from £45, as maintenance between valets or details. It is a hand wash, not a detail: it will not remove scratches or swirl marks. For scratch removal, the next step is paint correction.
 
 ### How do I get a price for my car?
 [Request a free quote](/#quote) or WhatsApp a few photos to 07495 400369. John will call you with a tailored price.

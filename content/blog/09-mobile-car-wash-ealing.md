@@ -1,13 +1,13 @@
 ---
 title: "Mobile Car Wash Ealing: Eco-Friendly Washes at Home"
 slug: mobile-car-wash-ealing-eco-friendly
-excerpt: Eco-friendly mobile car wash in Ealing — water use compared, our four wash packages and how to book a wash at home, at work or on the street.
+excerpt: Eco-friendly mobile car wash in Ealing — water use compared, our maintenance washes and how to book a wash at home, at work or on the street.
 cover: /images/snow-foam-pre-wash-cta.webp
 published: 2026-10-03T09:00:00.000Z
 ---
 Ealing has some of London's most car-heavy streets — and a growing number of drivers who would rather not queue at a hand car wash or drive to a jet-wash bay. A **mobile car wash in Ealing** brings everything to you: at home, outside the office or wherever the car is parked.
 
-Here is how an eco-friendly mobile wash works, why it is gentler on your car and the planet, and which package to book.
+Here is how an eco-friendly mobile wash works, why it is gentler on your car and the planet, and when your car needs a detail instead.
 
 ![Snow foam being sprayed over a car before a hand wash](/images/snow-foam-pre-wash-cta.webp "pH-neutral snow foam lifts dirt before anything touches the paint.")
 
@@ -28,16 +28,15 @@ At Ecoverde we use **low-water and waterless techniques, steam and biodegradable
 
 > **Good to know:** "eco-friendly" is not a regulated term. Ask what products a valeter uses and what happens to the waste water — not just how many litres they use.
 
-## Our mobile car wash packages
+## Our maintenance washes
 
-| Package | What's included | Best for |
+| Maintenance wash | What's included | Best for |
 |---|---|---|
-| Exterior basic wash | Snow foam and hand wash, wheels and tyres, hand dry | A quick, safe exterior clean |
-| Exterior + interior wash | Basic wash + interior vacuum, dash and glass wipe | Weekly or fortnightly upkeep |
-| Premium wash & shine | Exterior + interior + tyre dressing and spray sealant | Extra gloss and protection |
-| Full wash & refresh | Premium + door shuts, sills, mats and interior refresh | The most complete wash |
+| Maintenance wash with protection | Hand wash with tyre dressing and a protective finish | Extra gloss and protection between details |
+| Exterior + interior maintenance | Hand wash + interior vacuum and wipe-down | Regular upkeep, inside and out |
+| Exterior maintenance wash | Snow foam and hand wash, wheels and glass, hand dry | A car that is already in good condition |
 
-Every package is quoted to your car — [see our mobile car wash service](/services/mobile-car-wash) or [request a free quote](/#quote).
+If the interior needs a proper clean, book a [valet](/valeting-service) instead. Every wash is quoted to your car — [see our mobile car wash service](/mobile-car-wash) or [request a free quote](/#quote).
 
 ## Why a hand wash is safer than a brush wash
 
@@ -49,7 +48,11 @@ Automatic brush washes and shared sponges drag grit across the clear coat, which
 4. **Separate tools for wheels** so brake dust never touches the bodywork.
 5. **Microfibre drying** for a spot-free finish.
 
-If your paint is already swirled, ask about [paint correction](/services/paint-correction).
+## When a wash is not enough
+
+A wash is maintenance. For a luxury car, a supercar or a classic, or for paint that is already swirled, the next step is [detailing](/car-detailing) or [paint correction](/paint-correction-london), not another wash.
+
+If your car has a [ceramic coating](/car-ceramic-coating), regular maintenance washes keep it working. We use pH-neutral shampoo, two buckets and a clean mitt, never a brush, so the wash does not strip the coating.
 
 ## Where we wash in Ealing
 

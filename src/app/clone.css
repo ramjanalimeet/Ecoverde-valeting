@@ -1014,3 +1014,21 @@
 .lv .prose-narrow{max-width:860px}
 .lv .prose-narrow .feat-list a,.lv #maintenance-packages a{color:var(--emerald);font-weight:600}
 .lv .inc-col .inc-note{margin:12px 0 0;font-size:.9rem;color:var(--ink-soft)}
+
+/* Text sections of the detailing pages (Chiswick, Acton, mobile car wash): prose, lists, sub-headings and price tables */
+.lv .narrow-body{margin-top:18px}
+.lv .narrow-body > p{line-height:1.75;color:var(--ink-soft);margin:0 0 16px}
+.lv .narrow-body > p:last-child{margin-bottom:0}
+.lv .narrow-body > h3{font-size:1.35rem;margin:34px 0 12px}
+.lv .narrow-body > h3:first-child{margin-top:0}
+.lv .narrow-body .feat-list,.lv .narrow-body .table-wrap,.lv .narrow-body .tbl-scroll,.lv .narrow-body .area-tags,.lv .narrow-body .steplist{margin:18px 0 22px}
+.lv .narrow-body .map-embed{margin-top:24px}
+.lv .narrow-body td:nth-child(2),.lv .narrow-body th:nth-child(2){white-space:nowrap}
+.lv .narrow-body li a,.lv .narrow-body td a{color:var(--emerald);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:640px){
+  .lv .narrow-body .tbl-scroll table:has(tr > :nth-child(3)):not(:has(tr > :nth-child(4))){min-width:0}
+  .lv .narrow-body .tbl-scroll th,.lv .narrow-body .tbl-scroll td{padding:12px 10px;font-size:.86rem}
+}
+.lv .article-prose .book-box{font-style:normal}
+.lv .article-prose .book-box p{margin:0 0 6px}
+.lv .article-prose .book-box p:last-child{margin-bottom:0}
