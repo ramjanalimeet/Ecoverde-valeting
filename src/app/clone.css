@@ -1032,3 +1032,4 @@
 .lv .article-prose .book-box{font-style:normal}
 .lv .article-prose .book-box p{margin:0 0 6px}
 .lv .article-prose .book-box p:last-child{margin-bottom:0}
+.lv #mould-prices p + p{margin-top:14px}
